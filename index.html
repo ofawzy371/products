@@ -3731,9 +3731,10 @@ function topicsFor(st,sb,grade){
   if(any.length)return any;
   return TOPICS.filter(function(t){return t.st===st&&t.sb===sb&&!t.g});
 }
-function curTopic(){return findTopic(S.stage,S.subject,S.topicId)}
+function curTopic(){var l=topicsFor(S.stage,S.subject,S.grade);for(var i=0;i<l.length;i++)if(l[i].id===S.topicId)return l[i];return l.length?l[0]:(findTopic(S.stage,S.subject,S.topicId)||null)}
 
 SUBJ_NAME_MAP=[
+  {re:/التربية الدينية/,k:'religion'},
   {re:/اللغة العربية/,k:'arabic'},
   {re:/اللغة الأجنبية الثانية/,k:'lang2'},
   {re:/اللغة الأجنبية الأولى|اللغة الإنجليزية/,k:'english'},
@@ -3757,6 +3758,8 @@ function subjKeyOf(name){for(var i=0;i<SUBJ_NAME_MAP.length;i++)if(SUBJ_NAME_MAP
 
 /* خطوة ٢: مواد الصف الرسمية */
 function step2(){
+  var _l=topicsFor(S.stage,S.subject,S.grade);
+  if(_l.length&&!_l.some(function(t){return t.id===S.topicId}))S.topicId=_l[0].id;
   var st=stageObj(S.stage),subs=[],note='',tps=topicsFor(S.stage,S.subject,S.grade);
   var h='<h1 class="h">لمين المنتج؟</h1><p class="sub">المرحلة ← السنة ← المادة ← الموضوع. المواد نفسها اللي في القرارات الرسمية.</p>';
   h+='<div class="card"><h2><span class="n">١</span> المرحلة</h2><div class="chips">'
@@ -3780,7 +3783,8 @@ function step2(){
   }
   h+=trackRow;
   h+='<div class="card"><h2><span class="n">'+num+'</span> المادة</h2><div class="chips">'
-    +subs.map(function(o){var lab=o.n||SUBJECTS[o.k]||o.k;return '<button class="chip '+(S.subject===o.k?'on':'')+'" data-act="subject" data-v="'+o.k+'">'+esc(lab)+(o.total===false?'':'')+'</button>'}).join('')+'</div>'
+    +subs.map(function(o){var lab=o.n||SUBJECTS[o.k]||o.k;var cur=topicsFor(S.stage,o.k,S.grade).some(function(t){return t.gradeTopic});return '<button class="chip '+(S.subject===o.k?'on':'')+'" data-act="subject" data-v="'+o.k+'">'+esc(lab)+(cur?'':' · عام')+'</button>'}).join('')+'</div>'
+    +'<div class="hint">المواد المعلّمة «عام» مالهاش وحدات منهج للصف ده لسه — محتواها بنك عام مش منهج، والمنتج بيوضح كده على الغلاف.</div>'
     +(note?'<div class="hint">'+esc(note)+'</div>':'')+'</div>';
   h+='<div class="card"><h2><span class="n">'+(num+1)+'</span> الموضوع</h2>';
   if(tps.length){
@@ -3837,9 +3841,16 @@ function genGradeProduct(cfg,tp){
   return P;
 }
 generateProduct=function(cfg){
-  var tp=findTopic(cfg.stage,cfg.subject,cfg.topicId);
+  var list=topicsFor(cfg.stage,cfg.subject,cfg.grade);
+  var tp=null;
+  for(var i=0;i<list.length;i++)if(list[i].id===cfg.topicId){tp=list[i];break}
+  if(!tp&&list.length)tp=list[0];
+  if(!tp)tp=findTopic(cfg.stage,cfg.subject,cfg.topicId);
   if(tp&&tp.gradeTopic)return genGradeProduct(cfg,tp);
-  return GEN0(cfg);
+  var c2={};Object.keys(cfg).forEach(function(k){c2[k]=cfg[k]});
+  if(tp)c2.topicId=tp.id;
+  c2.subtitle=(cfg.subtitle?cfg.subtitle+' · ':'')+'محتوى عام — مش مبني على وحدات المنهج';
+  return GEN0(c2);
 };
 v2BuildTopics();
 
@@ -3855,11 +3866,10 @@ v2BuildTopics();
 function eqWrap(s){
   s=String(s==null?'':s);
   var out='',last=0,m;
-  var re=/(=?\s*\(?[٠-٩0-9][٠-٩0-9\s+−×÷=.,%\/()\-]*[٠-٩0-9]\)?)/g;
+  var re=/(=?\s*\(?[٠-٩0-9][٠-٩0-9\s+−×÷=.,%\/()\-٬٫٪]*[٠-٩0-9]\)?|[٠-٩0-9])/g;
   while((m=re.exec(s))){
     var seg=m[1];
-    if(!/[+−×÷=\/]/.test(seg))continue;
-    if((seg.match(/[٠-٩0-9]/g)||[]).length<2)continue;
+    if(!/[٠-٩0-9]/.test(seg))continue;
     out+=esc(s.slice(last,m.index));
     out+='<span class="eq" dir="ltr" style="direction:ltr;unicode-bidi:bidi-override">'+esc(seg.replace(/^\s+|\s+$/g,''))+'</span>';
     last=m.index+seg.length;
