@@ -287,15 +287,15 @@ footer.f{text-align:center;font-size:11px;color:#8b968f;padding:26px 0 10px}
 .sheet .mapl{display:flex;gap:2mm;font-size:8.4pt;line-height:1.5;color:#26332f}
 .sheet .mapid{flex:0 0 auto;font-family:var(--ui);font-size:8pt;color:#6b7772;min-width:8mm}
 .sheet .enote{font-size:9pt;color:#6d5312;background:#fdf7e6;border:.3mm solid #ecdfb8;border-radius:2mm;padding:2mm 3mm;margin-bottom:2mm}
-.sheet .exlist{display:flex;flex-direction:column;gap:2.5mm}
-.sheet .exq{border:.4mm solid #e4ded0;border-radius:2.5mm;padding:2.5mm 3.5mm;background:#fffdf8}
+.sheet .exlist{display:flex;flex-direction:column;gap:2mm}
+.sheet .exq{border:.35mm solid #e4ded0;border-radius:2mm;padding:2mm 3mm;background:#fffdf8}
 .sheet .exqh{display:flex;align-items:center;gap:2.5mm;margin-bottom:1.2mm}
 .sheet .exqh .exn{width:5mm;height:5mm;border-radius:50%;background:var(--pa,#0f4c46);color:#fff;font-family:var(--ui);font-size:7.5pt;display:flex;align-items:center;justify-content:center}
 .sheet .ext{font-family:var(--ui);font-size:8.5pt;color:var(--pa,#0f4c46);font-weight:700}
 .sheet .exm{font-family:var(--ui);font-size:8pt;color:#6b7772;margin-right:auto}
-.sheet .exqt{font-size:11pt;line-height:1.85;color:#1d2b27;white-space:pre-line}
-.sheet .exch{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 3mm;margin-top:1.5mm}
-.sheet .exci{display:flex;gap:2mm;font-size:10pt;line-height:1.7;color:#26332f;align-items:flex-start}
+.sheet .exqt{font-size:10pt;line-height:1.7;color:#1d2b27;white-space:pre-line}
+.sheet .exch{display:grid;grid-template-columns:1fr 1fr;gap:1mm 3mm;margin-top:1.2mm}
+.sheet .exci{display:flex;gap:2mm;font-size:9.2pt;line-height:1.6;color:#26332f;align-items:flex-start}
 .sheet .exci .cir{flex:0 0 auto;width:4.6mm;height:4.6mm;border:.35mm solid #b9b2a0;border-radius:50%;font-family:var(--ui);font-size:7.5pt;display:flex;align-items:center;justify-content:center;color:#4a5651;margin-top:.8mm}
 .sheet .extf{display:flex;gap:8mm;margin-top:1.5mm;font-size:10pt;color:#26332f}
 .sheet .exln{margin-top:1.5mm}
@@ -304,6 +304,7 @@ footer.f{text-align:center;font-size:11px;color:#8b968f;padding:26px 0 10px}
 .sheet .akn{flex:0 0 auto;width:5mm;font-family:var(--ui);font-size:9pt;color:var(--pa,#0f4c46);font-weight:700}
 .sheet .akt{font-family:var(--ui);font-size:8pt;color:#6b7772}
 .sheet .aka{font-size:9.5pt;line-height:1.7;color:#1d2b27;margin-top:.5mm}
+.sheet .codeln{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.6pt;background:#f4f2e9;border-radius:1mm;padding:.8mm 2mm;margin:.7mm 0;text-align:left;direction:ltr;unicode-bidi:isolate;color:#1d2b27}
 </style>
 </head>
 <body>
@@ -1405,11 +1406,11 @@ var PROG_BANK=[
  {type:'صح وغلط',mark:1,q:'إضافة متغيرات تفسيرية أكثر إلى نموذج الانحدار تُحسّن دقته بالضرورة.',a:'غلط — يجب اختيار المتغيرات المناسبة وفق الغرض'},
  {type:'صح وغلط',mark:1,q:'التحقق الثنائي يجمع بين شيء يعرفه المستخدم وشيء يملكه.',a:'صح'},
  {type:'صح وغلط',mark:1,q:'إذا كانت الخوارزمية سليمة فإن النتائج تكون عادلة حتى لو كانت بيانات التدريب منحازة.',a:'غلط — الانحياز في البيانات ينتقل إلى النتائج'},
- {type:'تتبع كود',mark:2,q:'ماذا يظهر في الصفحة عند تنفيذ الكود التالي؟\n<div id="x">مرحبا</div>\n<script>document.getElementById("x").textContent="أهلا";<\/script>',lines:3,a:'يظهر «أهلا» بدل «مرحبا»، لأن JavaScript غيّرت محتوى العنصر ذي المعرف x بعد تحميل الصفحة.'},
- {type:'تتبع كود',mark:2,q:'ما ناتج الحلقة التالية؟\nlet s=0;\nfor(let i=1;i<=5;i++){s+=i;}\nconsole.log(s);',lines:3,a:'الناتج 15، لأن الحلقة تجمع الأعداد من 1 إلى 5.'},
- {type:'تصحيح خطأ',mark:2,q:'الكود التالي لا يغيّر لون العنوان. اذكر الخطأ وصحّحه:\n<h1 class="t">عنوان</h1>\n<style>.t{colour:red;}</style>',lines:3,a:'الخطأ في اسم الخاصية: «colour» غير صحيحة، والصواب «color: red;»'},
- {type:'تصحيح خطأ',mark:2,q:'الكود التالي يسبب خطأ عند التنفيذ. صحّحه:\nconst x = 5;\nx = 7;\nconsole.log(x);',lines:3,a:'لا يمكن إعادة إسناد قيمة لمتغير معرّف بـ const؛ نستخدم let بدل const.'},
- {type:'كتابة كود',mark:3,q:'اكتب صفحة HTML فيها عنوان وقائمة من ثلاث نقاط، مع CSS يجعل لون العنوان أزرق، ثم زر عند الضغط عليه يظهر رسالة ترحيب.',lines:8,a:'<h1 id="t">عنواني</h1><ul><li>أولًا</li><li>ثانيًا</li><li>ثالثًا</li></ul><button onclick="alert(\'أهلًا بك\')">اضغط</button> مع <style>#t{color:blue}</style>'}
+ {type:'تتبع كود',mark:2,q:'ماذا يظهر في الصفحة عند تنفيذ الكود التالي؟\n<div id="x">مرحبا</div>\n<script>document.getElementById("x").textContent="أهلا";<\/script>',lines:4,a:'يظهر «أهلا» بدل «مرحبا»، لأن JavaScript غيّرت محتوى العنصر ذي المعرف x بعد تحميل الصفحة.'},
+ {type:'تتبع كود',mark:2,q:'ما ناتج الحلقة التالية؟\nlet s=0;\nfor(let i=1;i<=5;i++){s+=i;}\nconsole.log(s);',lines:4,a:'الناتج 15، لأن الحلقة تجمع الأعداد من 1 إلى 5.'},
+ {type:'تصحيح خطأ',mark:2,q:'الكود التالي لا يغيّر لون العنوان. اذكر الخطأ وصحّحه:\n<h1 class="t">عنوان</h1>\n<style>.t{colour:red;}</style>',lines:4,a:'الخطأ في اسم الخاصية: «colour» غير صحيحة، والصواب «color: red;»'},
+ {type:'تصحيح خطأ',mark:2,q:'الكود التالي يسبب خطأ عند التنفيذ. صحّحه:\nconst x = 5;\nx = 7;\nconsole.log(x);',lines:4,a:'لا يمكن إعادة إسناد قيمة لمتغير معرّف بـ const؛ نستخدم let بدل const.'},
+ {type:'كتابة كود',mark:3,q:'اكتب صفحة HTML فيها عنوان وقائمة من ثلاث نقاط، مع CSS يجعل لون العنوان أزرق، ثم زر عند الضغط عليه يظهر رسالة ترحيب.',lines:10,a:'<h1 id="t">عنواني</h1><ul><li>أولًا</li><li>ثانيًا</li><li>ثالثًا</li></ul><button onclick="alert(\'أهلًا بك\')">اضغط</button> مع <style>#t{color:blue}</style>'}
 ];
 (function(){
   SUBJECTS.prog='البرمجة والذكاء الاصطناعي';
@@ -1457,8 +1458,9 @@ function generateProduct(cfg){
     while(bank.length&&extras.length<10){
       var chunk=[],w=0;
       while(bank.length){
-        var q0=bank[0],qw=1+(q0.choices?1.1:0)+(q0.lines?q0.lines*0.22:0)+(String(q0.q||'').length>110?0.6:0);
-        if(chunk.length&&w+qw>6.4)break;
+        var q0=bank[0];
+        var qw=18+(q0.choices?16:0)+(q0.lines?q0.lines*7:0)+(String(q0.q||'').length>110?7:0);
+        if(chunk.length&&w+qw>158)break;
         chunk.push(bank.shift());w+=qw;
       }
       extras.push({k:'exam',title:'بنك أسئلة — صفحة '+bn,note:'توزيع الدرجات استرشادي وليس ورقة امتحان رسمية.',items:chunk});bn++;
@@ -1680,6 +1682,12 @@ function eqWrap(s){
   out+=esc(s.slice(last));
   return out;
 }
+function qBody(s){
+  return String(s==null?'':s).split('\n').map(function(ln){
+    var isCode=/^\s*[<{)]|;\s*$|^\s*(let|const|var|for|while|if|document|console|function)\b/.test(ln);
+    return isCode?'<div class="codeln" dir="ltr">'+esc(ln)+'</div>':'<div>'+esc(ln)+'</div>';
+  }).join('');
+}
 function exStep(x){
   if(typeof x==='string')return eqWrap(x);
   var t=eqWrap(x.tx||'');
@@ -1713,7 +1721,7 @@ function bodyOf(P,pg,idx){
     h+='<div class="exlist">';
     pg.items.forEach(function(q,i){
       h+='<div class="exq"><div class="exqh"><span class="exn">'+arNum(i+1)+'</span><span class="ext">'+esc(q.type)+'</span><span class="exm">'+arNum(q.mark)+' درجة</span></div>';
-      h+='<div class="exqt" dir="auto">'+esc(q.q)+'</div>';
+      h+='<div class="exqt" dir="auto">'+qBody(q.q)+'</div>';
       if(q.choices)h+='<div class="exch">'+q.choices.map(function(c,j){return '<div class="exci"><span class="cir">'+['أ','ب','ج','د'][j]+'</span><div dir="auto">'+esc(c)+'</div></div>'}).join('')+'</div>';
       if(q.type==='صح وغلط')h+='<div class="extf"><span>صح ☐</span><span>غلط ☐</span></div>';
       if(q.lines)h+='<div class="exln">'+rep('<div class="line" style="height:7mm"></div>',q.lines)+'</div>';
@@ -2072,7 +2080,13 @@ function wire(){
     else if(act==='pages'){S.pages=+v;save();render()}
     else if(act==='theme'){S.theme=v;save();render()}
     else if(act==='stage'){S.stage=v;S.grade=stageObj(v).g[0];S.subject=SUBJ_BY_STAGE[v][0];var t0=topicsFor(S.stage,S.subject)[0];S.topicId=t0?t0.id:'';save();render()}
-    else if(act==='grade'){S.grade=v;save();render()}
+    else if(act==='grade'){S.grade=v;
+      if(S.stage==='S'&&v!=='الأول'){
+        if(!S.track)S.track='bac-med';
+        var ss0=SEC_TRACK_SUBJECTS(S.grade,S.track);
+        if(!ss0.some(function(o){return o.k===S.subject})){S.subject=ss0.length?ss0[0].k:'general';S.subjectName=ss0.length?ss0[0].n:'';var t3=topicsFor(S.stage,S.subject)[0];S.topicId=t3?t3.id:''}
+      }
+      save();render()}
     else if(act==='track'){S.track=v;var ss=SEC_TRACK_SUBJECTS(S.grade,S.track);S.subject=ss.length?ss[0].k:'general';S.subjectName=ss.length?ss[0].n:'';var t2=topicsFor(S.stage,S.subject)[0];S.topicId=t2?t2.id:'';save();render()}
     else if(act==='subject'){S.subject=v;S.subjectName=(S.stage==='S'&&S.grade!=='الأول')?SEC_TRACK_LABEL(S.grade,S.track,v):'';var t1=topicsFor(S.stage,S.subject)[0];S.topicId=t1?t1.id:'';save();render()}
     else if(act==='topic'){S.topicId=v;S.customTopic='';S.source='bank';S.title=autoTitle();save();render()}
