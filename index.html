@@ -7883,10 +7883,10 @@ GC['S|الأول|philosophy'].lessons=GC['S|الأول|philosophy'].lessons.conc
      {type:'فهم وتطبيق',q:'ماذا يحدث لو وصلنا طرفي البطارية بسلك فقط؟',a:'تيار كبير وحرارة خطر (قصر كهربي).',mark:2,lines:2},
      {type:'مقالي قصير',q:'اكتب أجزاء دائرة كهربية بسيطة.',a:'بطارية، أسلاك، مصباح، مفتاح في مسار مغلق.',mark:3,lines:3}
     ]}},
-  {h:'التكيف والبيئة',d:'التكيف صفة تساعد الكائن على البقاء في بيئته: الجمل يخزن الماء ويتحمل الحرارة، والنبات الصحراوي له جذور طويلة وأوراق صغيرة. والبيئة تشمل العوامل الحية وغير الحية، وتغيرها يؤثر في الكائنات.',
+  {h:'التكيف والبيئة',d:'التكيف صفة تساعد الكائن على البقاء في بيئته: سنام الجمل يخزن الدهون لا الماء، والجمل يتحمل العطش بترشيد الماء (بول مركّز، وتحمل ارتفاع حرارة جسمه، وأوراق صغيرة للنبات الصحراوي وجذور طويلة). والبيئة تشمل العوامل الحية وغير الحية، وتغيرها يؤثر في الكائنات.',
    deep:{steps:['حدد البيئة: صحراء، ماء، غابة.','حدد التحدي: حرارة، قلة ماء، مفترسات.','حدد التكيف المناسب.','اربط التكيف بالبقاء.','اذكر أثر تغير البيئة.'],
     mistakes:'الخطأ الشائع الظن أن التكيف يحدث في يوم واحد، أو أن كل الحيوانات تتكيف بالطريقة نفسها، أو إغفال أثر التلوث.',
-    map:[{a:'التكيف',b:'صفة للبقاء'},{a:'الجمل',b:'سنام وترشيد ماء'},{a:'النبات الصحراوي',b:'جذور طويلة'},{a:'البيئة',b:'عوامل حية وغير حية'}],
+    map:[{a:'التكيف',b:'صفة للبقاء'},{a:'الجمل',b:'سنام دهن وترشيد ماء'},{a:'النبات الصحراوي',b:'جذور طويلة'},{a:'البيئة',b:'عوامل حية وغير حية'}],
     ex2:['جمل يعيش في الصحراء.','قلة الماء والحرارة تحدٍ.','النتيجة: سنام يخزن الدهون ويتحمل العطش أيامًا.'],
     tr2:'اذكر تكيفًا لحيوان وتكيفًا لنبات في بيئتك.',
     q:[
@@ -13283,6 +13283,112 @@ genGradeProduct=function(cfg,tp){
 })();
 
 
+/* ==== 9L2-pages-titles.js ==== */
+/* ==== src/9L2-pages-titles.js ==== */
+/* (١) عنوان الغلاف يتبع الاختيار الحالي (صف/مسار/مادة)  (٢) منع صفحات الحشو وتحويلها لمحتوى حقيقي */
+(function(){
+  if(typeof genGradeProduct!=='function')return;
+  var STN={KG:'KG',P:'ابتدائي',M:'إعدادي',S:'ثانوي'};
+  function trName(g,t){
+    var L=(typeof SEC_TRACK_LIST!=='undefined'&&SEC_TRACK_LIST[g])||[];
+    for(var i=0;i<L.length;i++)if(L[i].k===t)return L[i].n;
+    return '';
+  }
+  function subjLabel(cfg,tp){
+    var s=String(cfg.subjectName||(tp?tp.t:'')||'').split(' · ')[0];
+    s=s.replace(/\s*—.*$/,'').replace(/\s*\(مستوى متقدم\)/g,'').trim();
+    return s;
+  }
+  function buildTitle(cfg,tp){
+    var raw=String(cfg.subjectName||(tp?tp.t:'')||'');
+    var s=subjLabel(cfg,tp);
+    if(!s)return '';
+    if(cfg.stage==='S'){
+      var t=cfg.track||'';
+      if(!t&&typeof S!=='undefined')t=S.track||'';
+      var tn=trName(cfg.grade,t);
+      var isBac=!t||/^bac-/.test(t);
+      if(isBac&&/مستوى متقدم/.test(raw))s=s+' (مستوى متقدم)';
+      return s+' — ثانوي '+cfg.grade+(tn?' · '+tn:'');
+    }
+    return s+' — '+(STN[cfg.stage]||'')+' '+cfg.grade;
+  }
+  var AR='\u0621-\u065F\u0670-\u06D3',DG='0-9\u0660-\u0669';
+  var RA=new RegExp('(['+AR+'])(['+DG+'])','g'),RB=new RegExp('(['+DG+'])(['+AR+'])','g');
+  var UN=/(ضلع|طول|عرض|نق|قطر|ارتفاع|مساحة|محيط|حجم|وتر|قاعدة|سم|كم|دسم|مل|لتر|م)([٢٣])(?![0-9\u0660-\u0669])/g;
+  function nz(s){return String(s).replace(UN,function(_,u,d){return u+(d==='٢'?'²':'³')}).replace(RA,'$1\u00A0$2').replace(RB,'$1\u00A0$2')}
+  function walk(v){
+    if(typeof v==='string')return nz(v);
+    if(Array.isArray(v))return v.map(walk);
+    if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){o[k]=walk(v[k])});return o}
+    return v;
+  }
+  var GENP=genGradeProduct;
+  genGradeProduct=function(cfg,tp){
+    var P=GENP(cfg,tp);
+    if(!P||!P.pages)return P;
+    /* ——— العنوان ——— */
+    var title=buildTitle(cfg,tp);
+    if(title){
+      P.title=title;
+      P.pages.forEach(function(x){
+        if(x.k==='cover'){x.title=title;x.meta=[(STN[cfg.stage]||'')+' · '+(cfg.grade||''),subjLabel(cfg,tp)].filter(Boolean);
+          x.sub='تدريب مبني على منهج '+((STN[cfg.stage]||'')+' '+(cfg.grade||''))+' — مش بنك أسئلة صادر من الوزارة، وأي مطابقة للمنهج غير مؤكدة إن لم يُذكر مصدرها.';}
+        if(x.k==='intro')x.title='كيف تستخدم '+title;
+      });
+    }
+    /* ——— إزالة الحشو المتكرر ——— */
+    var BOIL='اكتب أهم ما تعلمته';
+    P.pages=P.pages.filter(function(x){
+      if(x.k==='qa'){
+        var q0=String((x.items&&x.items[0]&&x.items[0].q)||'');
+        if(q0.indexOf(BOIL)>=0)return false;
+        if(q0.indexOf('اشرح الفكرة بأسلوبك')>=0)return false;
+      }
+      return true;
+    });
+    var seenNotes=false;
+    P.pages=P.pages.filter(function(x){
+      if(x.k!=='notes')return true;
+      if(seenNotes)return false;
+      seenNotes=true;x.title='مساحتي: اكتب مثال من عندك';x.lines=16;return true;
+    });
+    /* ——— محتوى حقيقي لبقية الصفحات ——— */
+    var L=(tp&&tp.c)?tp.c.filter(function(x){return x[4]}):[];
+    var allQ=[];L.forEach(function(x){(x[4].q||[]).forEach(function(q){allQ.push(q)})});
+    var target=Math.max(6,Math.min(120,cfg.pages||16));
+    var cardI=0,selfI=0,planUsed=false,examUsed=false;
+    var guard=0;
+    while(P.pages.length<target&&guard++<60){
+      var rem=target-P.pages.length;
+      if(L.length&&cardI<L.length&&rem>=1){
+        var grp=L.slice(cardI,cardI+4);cardI+=4;
+        P.pages.push({k:'cards',title:'بطاقة ملخص — '+(grp.length>1?'دروس '+grp[0][0]+' وما بعدها':grp[0][0]),
+          items:grp.map(function(x){var st=(x[4].steps&&x[4].steps[0])||'';return {big:x[0],sm:String(st).slice(0,60)}})});
+      }
+      else if(L.length&&selfI<L.length){
+        var grp2=L.slice(selfI,selfI+4);selfI+=4;
+        P.pages.push({k:'qa',title:'تقييم ذاتي — '+(grp2.length>1?'أربعة دروس':grp2[0][0]),
+          items:grp2.map(function(x){return {q:'درس «'+x[0]+'»: اكتب فكرة واحدة فهمتها، وسؤالًا واحدًا ما زال غامضًا، ثم راجع الخطوات قبل الحصة.'}})});
+      }
+      else if(!examUsed&&allQ.length>=8){
+        examUsed=true;
+        var pick=[],step=Math.max(1,Math.floor(allQ.length/12));
+        for(var i=0;i<allQ.length&&pick.length<12;i+=step)pick.push(allQ[i]);
+        P.pages.push({k:'exam',title:'مراجعة شاملة — أسئلة مختلطة من كل الدروس',note:'توزيع الدرجات استرشادي على نمط امتحان المادة، وليس ورقة امتحان رسمية.',items:pick});
+      }
+      else if(!planUsed){
+        planUsed=true;P.pages.push({k:'planner-week',title:'خطة المراجعة الأسبوعية',week:''});
+      }
+      else break;
+    }
+    P.pages=P.pages.map(walk);
+    P.pageCount=P.pages.length;
+    return P;
+  };
+})();
+
+
 /* ==== 9M-answerkey.js ==== */
 /* ==== src/9M-answerkey.js ==== */
 /* نموذج إجابة كامل ومتساوٍ الصفحات لكل منتج: يُبنى من صفحات الأسئلة نفسها بترتيبها */
@@ -13308,6 +13414,31 @@ genGradeProduct=function(cfg,tp){
     P.pageCount=P.pages.length;
     return P;
   };
+})();
+
+
+/* ==== 9N-digit-space.js ==== */
+/* ==== src/9N-digit-space.js ==== */
+/* مسافة غير قابلة للانهيار بين النص العربي والأرقام، حتى عند حدود عناصر LTR */
+(function(){
+  var AR='\u0621-\u065F\u0670-\u06D3',DG='0-9\u0660-\u0669';
+  var R1=new RegExp('(['+AR+'])(['+DG+'])','g'),R2=new RegExp('(['+DG+'])(['+AR+'])','g');
+  function nz(s){s=String(s==null?'':s);return s.replace(R1,'$1\u00A0$2').replace(R2,'$1\u00A0$2')}
+  if(typeof esc==='function'){var E=esc;esc=function(s){return nz(E(s))}}
+  if(typeof eqWrap==='function'){
+    var Q=eqWrap;
+    eqWrap=function(s){
+      var out=Q(nz(s));
+      out=out.replace(/ (<span class="(?:eq|lat)")/g,'\u00A0$1');
+      out=out.replace(/(<\/span>) /g,'$1\u00A0');
+      out=out.replace(/(<\/span>)([0-9\u0660-\u0669])/g,'$1\u00A0$2');
+      out=out.replace(/([0-9\u0660-\u0669])(<span class="(?:eq|lat)")/g,'$1\u00A0$2');
+      out=out.replace(/([\u0621-\u065F\u0670-\u06D3])(<span class="(?:eq|lat)")/g,'$1\u00A0$2');
+      out=out.replace(/(<\/span>)([\u0621-\u065F\u0670-\u06D3])/g,'$1\u00A0$2');
+      out=nz(out);
+      return out;
+    };
+  }
 })();
 
 </script>
