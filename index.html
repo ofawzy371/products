@@ -3705,6 +3705,33 @@ GC['S|الثالث|biology'].bank=[
 ];
 
 
+/* ==== 32-c-extra.js ==== */
+/* ==== src/32-c-extra.js ==== */
+/* استكمال وحدات عربي ورياضيات رابع لخمس وحدات كاملة */
+GC['P|الرابع|arabic'].lessons=GC['P|الرابع|arabic'].lessons.concat([
+ {h:'المثنى والجمع',d:'المثنى يدل على اثنين بزيادة «ان» في الرفع و«ين» في النصب والجر: كتابان، كتابين. جمع المذكر السالم بزيادة «ون» أو «ين»: معلمون، معلمين. جمع المؤنث السالم بزيادة «ات»: معلمات. وجمع التكسير يغيّر صورة المفرد: كتاب ← كتب، قلم ← أقلام.',
+  ex:['معلم ← معلمان ← معلمون.','معلمة ← معلمتان ← معلمات.','كتاب ← كتابان ← كتب.','النتيجة: لكل نوع جمع علامته، والتكسير يغيّر البنية.'],
+  tr:'اجمع الكلمات: (تلميذ — مدرسة — بيت)، واذكر نوع الجمع في كل واحدة.'},
+ {h:'الهمزة المتوسطة',d:'الهمزة المتوسطة تُكتب على حرف يناسب أقوى الحركتين: الكسرة أقوى ثم الضمة ثم الفتحة، والسكون أضعف. فإذا كانت الكسرة في أحد الجانبين كُتبت على نبرة (بِئر، سُئل)، وإذا غلبت الضمة كُتبت على واو (مُؤَدَّب)، وإذا غلبت الفتحة كُتبت على ألف (سَأَل).',
+  ex:['سُئل: الكسرة أقوى ← على نبرة.','مؤمن: الضمة أقوى ← على واو.','سأل: الفتحة ← على ألف.','النتيجة: أقوى الحركتين تحدد شكل الهمزة.'],
+  tr:'اكتب الهمزة المتوسطة في: (م-س-أ-لة)، (ي-ؤ-دي)، (ب-ئ-ر)، مع بيان السبب.'},
+ {h:'التعبير الكتابي',d:'التعبير الكتابي نقل أفكار مرتبة إلى فقرات. نبدأ بمقدمة تعرّف الموضوع، ثم فقرات العرض كل فقرة لفكرة واحدة مع مثال أو دليل، ثم خاتمة تلخص. نستخدم أدوات الربط (و، ثم، لذلك، لكن)، ونراعي علامات الترقيم، ونكتب في زمن مناسب ثابت.',
+  ex:['المقدمة: موضوعي «يوم في المزرعة».','العرض: ما رأيته ثم ما فعلته.','الخاتمة: ما تعلمته.','النتيجة: ثلاث فقرات مرتبة بعلامات ترقيم.'],
+  tr:'اكتب موضوعًا من ثلاث فقرات عن «يوم في المدرسة»، بعلامات ترقيم وأدوات ربط.'}
+]);
+GC['P|الرابع|math'].lessons=GC['P|الرابع|math'].lessons.concat([
+ {h:'المحيط والمساحة',d:'المحيط طول الحدود الخارجية ويُقاس بالسنتيمتر أو المتر، والمساحة مقدار السطح ويُقاس بالسنتيمتر المربع. محيط المستطيل = ٢ × (الطول + العرض)، ومساحته = الطول × العرض. محيط المربع = ٤ × الضلع، ومساحته = الضلع × الضلع.',
+  ex:['مستطيل ٩ سم × ٤ سم.','المحيط = ٢ × (٩ + ٤) = ٢٦ سم.','المساحة = ٩ × ٤ = ٣٦ سم².','النتيجة: محيط ٢٦ سم ومساحة ٣٦ سم².'],
+  tr:'حديقة مستطيلة ١٢ م × ٧ م. احسب محيطها ومساحتها.'},
+ {h:'الزوايا',d:'الزاوية تتكون من شعاعين لهما نقطة بداية واحدة، وتُقاس بالدرجات. الزاوية الحادة أقل من ٩٠°، والقائمة تساوي ٩٠°، والمنفرجة أكبر من ٩٠° وأقل من ١٨٠°، والمستقيمة ١٨٠°. مجموع زوايا المثلث ١٨٠°، ومجموع زوايا الشكل الرباعي ٣٦٠°.',
+  ex:['زاوية ٤٥° ← حادة.','زاوية ٩٠° ← قائمة.','زاوية ١٢٠° ← منفرجة.','النتيجة: نوع الزاوية من قياسها بالدرجات.'],
+  tr:'صنّف الزوايا: ٣٠°، ٩٠°، ١٥٠°، ١٨٠°، ثم اذكر نوع كل واحدة.'},
+ {h:'الضرب والقسمة على عدد من رقمين',d:'لضرب عدد في عدد من رقمين نضرب في الآحاد أولًا ثم في العشرات وننزل الناتج خانة واحدة يسارًا ثم نجمع. وللقسمة على عدد من رقمين نقدّر الناتج ثم نضرب ونتحقق: المقسوم = المقسوم عليه × الناتج + الباقي.',
+  ex:['٢٣ × ١٤','٢٣ × ٤ = ٩٢','٢٣ × ١٠ = ٢٣٠ (منزاحة خانة)','المجموع = ٣٢٢','النتيجة: ٢٣ × ١٤ = ٣٢٢.'],
+  tr:'احسب ٣٤ × ٢١، ثم ٩٦ ÷ ١٢، وتحقّق من كل ناتج.'}
+]);
+
+
 /* ==== 90-patch.js ==== */
 /* ==== src/v2-patch.js ==== */
 /* ترقيع الواجهة والمولد: مواد لكل صف + خطة مقرر + بنك أسئلة + نموذج إجابة */
@@ -3719,7 +3746,7 @@ function v2BuildTopics(){
     if(p.length!==3)return;
     TOPICS.push({st:p[0],g:p[1],sb:p[2],id:'g-'+p[0]+'-'+p[2]+'-'+p[1],t:c.t,kind:'concept',deep:true,d:c.d||'',
       c:(c.lessons||[]).map(function(l){return [l.h,l.d,l.ex||[],l.tr||'']}),
-      q:[],bank:c.bank||[],units:c.units||[],gradeTopic:true,src:c.src||''});
+      q:[],bank:c.bank||[],units:(c.lessons||[]).map(function(l){return l.h}),declared:c.units||[],gradeTopic:true,src:c.src||''});
   });
   var pr=TOPICS.filter(function(t){return t.id==='prog'});
   pr.forEach(function(t){t.g='الثاني'});
@@ -3756,10 +3783,17 @@ SUBJ_NAME_MAP=[
 ];
 function subjKeyOf(name){for(var i=0;i<SUBJ_NAME_MAP.length;i++)if(SUBJ_NAME_MAP[i].re.test(name))return SUBJ_NAME_MAP[i].k;return 'general'}
 
+function needPages(tp){
+  if(!tp||!tp.gradeTopic)return 12;
+  var u=(tp.c||[]).length,b=(tp.bank||[]).length;
+  return 1+u+Math.max(1,Math.ceil(b/3))+1+1;
+}
 /* خطوة ٢: مواد الصف الرسمية */
 function step2(){
   var _l=topicsFor(S.stage,S.subject,S.grade);
   if(_l.length&&!_l.some(function(t){return t.id===S.topicId}))S.topicId=_l[0].id;
+  var _tp=_l.filter(function(t){return t.id===S.topicId})[0];
+  if(_tp&&_tp.gradeTopic){var _n=needPages(_tp);if(S.pages<_n)S.pages=_n;}
   var st=stageObj(S.stage),subs=[],note='',tps=topicsFor(S.stage,S.subject,S.grade);
   var h='<h1 class="h">لمين المنتج؟</h1><p class="sub">المرحلة ← السنة ← المادة ← الموضوع. المواد نفسها اللي في القرارات الرسمية.</p>';
   h+='<div class="card"><h2><span class="n">١</span> المرحلة</h2><div class="chips">'
@@ -3789,7 +3823,7 @@ function step2(){
   h+='<div class="card"><h2><span class="n">'+(num+1)+'</span> الموضوع</h2>';
   if(tps.length){
     h+='<div class="items-list">'+tps.map(function(t){
-      return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.t)+'</b><span>'+esc(t.d||'')+'</span></button>';
+      return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.t)+'</b><span>'+esc(t.d||'')+(t.gradeTopic?' — '+arNum((t.c||[]).length)+' وحدات · التغطية الكاملة '+arNum(needPages(t))+' صفحة':'')+'</span></button>';
     }).join('')+'</div>';
   } else {
     h+='<div class="note">مفيش محتوى مدمج للمادة دي في السنة دي — اكتب موضوعًا أو استخدم الموديل.</div>';
@@ -3807,8 +3841,10 @@ function genGradeProduct(cfg,tp){
     type:cfg.type,stage:cfg.stage,grade:cfg.grade,subject:cfg.subject,subjectName:cfg.subjectName||SUBJECTS[cfg.subject]||'',
     topicId:cfg.topicId,topicTitle:tp.t,theme:cfg.theme||'teal',version:cfg.version||'1.0',date:cfg.date||todayISO(),source:'bank',pages:[],notes:''};
   var th=THEMES.filter(function(x){return x.k===P.theme})[0]||THEMES[0];P.accent=th.c;
-  var target=Math.max(6,Math.min(80,cfg.pages||16));
+  var target=Math.max(6,Math.min(120,cfg.pages||16));
+  var _need=needPages(tp);if(target<_need)target=_need;
   P.pages.push(coverPage(P,cfg));
+  P.pages[0].meta=(P.pages[0].meta||[]).concat(['تغطية: '+arNum((tp.c||[]).length)+' من '+arNum((tp.units||[]).length)+' وحدة']);
   if(tp.units&&tp.units.length>=9){
     P.pages.push({k:'map',title:'خطة المقرر',groups:[{ch:tp.t,term:'',lessons:tp.units.map(function(u,i){return {id:arNum(i+1),n:u}})}]});
   }
