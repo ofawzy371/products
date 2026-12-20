@@ -280,6 +280,30 @@ footer.f{text-align:center;font-size:11px;color:#8b968f;padding:26px 0 10px}
 .sheet .isteps{display:flex;flex-direction:column;gap:1.2mm}
 .sheet .imeta{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9pt;color:#6b7772;border-top:.3mm solid #e4ded0;padding-top:2mm}
 .sheet .unitgap{height:5mm;border-bottom:.4mm solid #e4ded0;margin-bottom:2mm}
+.sheet .maplist{display:flex;flex-direction:column;gap:1.4mm}
+.sheet .mapg{border:.35mm solid #e0d9c9;border-radius:2mm;padding:1.4mm 2.5mm;background:#fffdf8}
+.sheet .maph{font-family:var(--ui);font-size:8.8pt;font-weight:700;color:var(--pa,#0f4c46);display:flex;justify-content:space-between;align-items:center;margin-bottom:1mm}
+.sheet .mapt{font-size:8pt;font-weight:400;color:#7b8782}
+.sheet .mapl{display:flex;gap:2mm;font-size:8.4pt;line-height:1.5;color:#26332f}
+.sheet .mapid{flex:0 0 auto;font-family:var(--ui);font-size:8pt;color:#6b7772;min-width:8mm}
+.sheet .enote{font-size:9pt;color:#6d5312;background:#fdf7e6;border:.3mm solid #ecdfb8;border-radius:2mm;padding:2mm 3mm;margin-bottom:2mm}
+.sheet .exlist{display:flex;flex-direction:column;gap:2.5mm}
+.sheet .exq{border:.4mm solid #e4ded0;border-radius:2.5mm;padding:2.5mm 3.5mm;background:#fffdf8}
+.sheet .exqh{display:flex;align-items:center;gap:2.5mm;margin-bottom:1.2mm}
+.sheet .exqh .exn{width:5mm;height:5mm;border-radius:50%;background:var(--pa,#0f4c46);color:#fff;font-family:var(--ui);font-size:7.5pt;display:flex;align-items:center;justify-content:center}
+.sheet .ext{font-family:var(--ui);font-size:8.5pt;color:var(--pa,#0f4c46);font-weight:700}
+.sheet .exm{font-family:var(--ui);font-size:8pt;color:#6b7772;margin-right:auto}
+.sheet .exqt{font-size:11pt;line-height:1.85;color:#1d2b27;white-space:pre-line}
+.sheet .exch{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 3mm;margin-top:1.5mm}
+.sheet .exci{display:flex;gap:2mm;font-size:10pt;line-height:1.7;color:#26332f;align-items:flex-start}
+.sheet .exci .cir{flex:0 0 auto;width:4.6mm;height:4.6mm;border:.35mm solid #b9b2a0;border-radius:50%;font-family:var(--ui);font-size:7.5pt;display:flex;align-items:center;justify-content:center;color:#4a5651;margin-top:.8mm}
+.sheet .extf{display:flex;gap:8mm;margin-top:1.5mm;font-size:10pt;color:#26332f}
+.sheet .exln{margin-top:1.5mm}
+.sheet .aklist{display:flex;flex-direction:column;gap:2mm}
+.sheet .akrow{display:flex;gap:2.5mm;border-bottom:.25mm dashed #e4ded0;padding-bottom:1.5mm}
+.sheet .akn{flex:0 0 auto;width:5mm;font-family:var(--ui);font-size:9pt;color:var(--pa,#0f4c46);font-weight:700}
+.sheet .akt{font-family:var(--ui);font-size:8pt;color:#6b7772}
+.sheet .aka{font-size:9.5pt;line-height:1.7;color:#1d2b27;margin-top:.5mm}
 </style>
 </head>
 <body>
@@ -1201,6 +1225,200 @@ firstwords:[
   });
 })();
 
+/* ==== src/data-tree.js ==== */
+/* شجرة النظام المصري — مبنية على مصادر رسمية.
+   المصادر:
+   - وزارة التربية والتعليم، القرار الوزاري 234 لسنة 2025 (تعديل 138 لسنة 2024): مواد أولى ثانوي وثانية ثانوي (عام/بكالوريا).
+   - رئاسة مجلس الوزراء 8 يناير 2025: هيكل شهادة البكالوريا المصرية (المرحلة التمهيدية والرئيسية والمسارات).
+   - القرار الوزاري 150 لسنة 2026 (18/8/2026) ونص 213 لسنة 2025: الإطار التنفيذي والفرص الامتحانية.
+   ما ليس من مصدر رسمي مُعلَّم بـ verified:false ولا يُستخدم في تثبيت المواد. */
+var EDU_TREE={
+  stages:[
+    {k:'P',n:'ابتدائي',grades:['الأول','الثاني','الثالث','الرابع','الخامس','السادس']},
+    {k:'M',n:'إعدادي',grades:['الأول','الثاني','الثالث']},
+    {k:'S',n:'ثانوي',grades:['الأول','الثاني','الثالث']}
+  ],
+  /* ثانوي: مساران — بكالوريا (4 مسارات) وثانوية عامة (شعبتان) */
+  secTracks:[
+    {k:'bac',n:'البكالوريا المصرية',note:'قرار 213 لسنة 2025 وقرار 150 لسنة 2026',verified:true,paths:[
+      {k:'med',n:'الطب وعلوم الحياة',g2opt:['الفيزياء','الرياضيات'],g3:['الأحياء (مستوى متقدم)','الكيمياء (مستوى متقدم)']},
+      {k:'eng',n:'الهندسة وعلوم الحاسب',g2opt:['الكيمياء','البرمجة والذكاء الاصطناعي'],g3:['الرياضيات (مستوى متقدم)','الفيزياء (مستوى متقدم)']},
+      {k:'biz',n:'الأعمال',g2opt:['المحاسبة','إدارة الأعمال'],g3:['الاقتصاد (مستوى متقدم)','الرياضيات']},
+      {k:'art',n:'الآداب والفنون',g2opt:['علم النفس','اللغة الأجنبية الثانية'],g3:['الجغرافيا (مستوى متقدم)','الإحصاء']}
+    ]},
+    {k:'gen',n:'الثانوية العامة',note:'قرار 234 لسنة 2025 — شعبتان',verified:true,paths:[
+      {k:'sci',n:'علمي',g2:['اللغة العربية','اللغة الأجنبية الأولى','الرياضيات','التاريخ','الكيمياء','الفيزياء']},
+      {k:'lit',n:'أدبي',g2:['اللغة العربية','اللغة الأجنبية الأولى','التاريخ','الجغرافيا','علم النفس','الرياضيات']}
+    ]}
+  ],
+  /* أولى ثانوي: مشتركة بين النظامين (قرار 234 لسنة 2025) */
+  s1:{verified:true,
+    total:['اللغة العربية','اللغة الأجنبية الأولى','التاريخ المصري','الرياضيات','العلوم المتكاملة','الفلسفة والمنطق'],
+    pass:['التربية الدينية','اللغة الأجنبية الثانية','التربية الرياضية','البرمجة والذكاء الاصطناعي']},
+  /* ثانية بكالوريا: أساسي لكل المسارات + مادة تخصص واحدة + مواد خارج المجموع */
+  b2:{verified:true,
+    total:['اللغة العربية','اللغة الأجنبية الأولى','التاريخ المصري'],
+    pickOne:true,
+    out:['الثقافة المالية','التربية الرياضية (عملي)']},
+  /* ثالثة بكالوريا: مادتان تخصصيتان + التربية الدينية (نجاح ورسوب) */
+  b3:{verified:true,total:[],out:['التربية الدينية (نجاح ورسوب)']},
+  /* إعدادي: مصدر غير رسمي (تقرير صحفي عن قرار وزاري) — لم يُثبَّت بعد */
+  prep:{verified:false,note:'محتاج تأكيد من نص رسمي قبل تثبيت الدرجات',
+    total:[{n:'اللغة العربية والخط العربي',mark:80},{n:'اللغة الإنجليزية',mark:60},{n:'الدراسات الاجتماعية',mark:40},{n:'الرياضيات',mark:60},{n:'العلوم',mark:40}],
+    out:[{n:'التربية الدينية',mark:40},{n:'التربية الرياضية',mark:20},{n:'التربية الفنية',mark:20},{n:'التربية الموسيقية',mark:20},{n:'الكمبيوتر وتكنولوجيا المعلومات',mark:20}]},
+  /* قواعد لا تُعرض كأرقام مؤكدة */
+  rules:{examSessions:true,assessmentsGate:'60% من التقييمات شرط دخول الفرصة الأولى (مصدر رسمي)',feeNote:'الرسوم غير مؤكدة من نص رسمي — لا تُعرض'}
+};
+/* المواد المتاحة لمنتج: (مرحلة، صف، مسار، شعبة) */
+function treeSubjects(stage,grade,track,path){
+  var T=EDU_TREE;
+  if(stage==='S'){
+    if(grade==='الأول')return {total:T.s1.total.slice(),out:T.s1.pass.slice(),verified:true};
+    if(track==='bac'){
+      var p=(T.secTracks[0].paths.filter(function(x){return x.k===path})[0])||T.secTracks[0].paths[0];
+      if(grade==='الثاني')return {total:T.b2.total.concat([p.g2opt[0]+' أو '+p.g2opt[1]]),out:T.b2.out.slice(),verified:true,options:p.g2opt};
+      return {total:p.g3.slice(),out:T.b3.out.slice(),verified:true};
+    }
+    var q=(T.secTracks[1].paths.filter(function(x){return x.k===path})[0])||T.secTracks[1].paths[0];
+    if(grade==='الثاني')return {total:q.g2.slice(),out:['التربية الدينية','اللغة الأجنبية الثانية','التربية الرياضية','التربية الوطنية'],verified:true};
+    return {total:[],out:[],verified:false,note:'مواد ثالثة ثانوي عام غير مؤكدة من مصدر رسمي بعد'};
+  }
+  if(stage==='M')return {total:T.prep.total.map(function(x){return x.n}),out:T.prep.out.map(function(x){return x.n}),verified:T.prep.verified};
+  return {total:[],out:[],verified:false,note:'مواد المرحلة الابتدائية محتاجة تأكيد رسمي'};
+}
+/* ——— مساعدات واجهة: النظام والمسار والمواد الرسمية ——— */
+var SUBJ_NAME_MAP=[
+  {re:/اللغة العربية/,k:'arabic'},
+  {re:/اللغة الأجنبية/,k:'english'},
+  {re:/الرياضيات|الإحصاء/,k:'math'},
+  {re:/الفيزياء|الكيمياء|الأحياء|العلوم/,k:'science'},
+  {re:/البرمجة/,k:'prog'},
+  {re:/./,k:'social'}
+];
+function subjKeyOf(name){for(var i=0;i<SUBJ_NAME_MAP.length;i++)if(SUBJ_NAME_MAP[i].re.test(name))return SUBJ_NAME_MAP[i].k;return 'general'}
+function SEC_TRACK_OPTS(){
+  var out=[];
+  EDU_TREE.secTracks[0].paths.forEach(function(p){out.push({k:'bac-'+p.k,n:'بكالوريا — '+p.n})});
+  EDU_TREE.secTracks[1].paths.forEach(function(p){out.push({k:'gen-'+p.k,n:'عام — '+p.n})});
+  return out;
+}
+function trackNote(k){
+  if(!k)return 'اختار النظام والمسار الأول عشان المواد تظهر زي ما هي في القرارات الرسمية.';
+  if(k.indexOf('bac-')===0)return 'البكالوريا المصرية — قرار 213 لسنة 2025 وقرار 150 لسنة 2026. الدرجات والتوزيع استرشادية.';
+  return 'الثانوية العامة — قرار 234 لسنة 2025.';
+}
+function SEC_TRACK_SUBJECTS(grade,k){
+  if(!k)return [];
+  var bac=k.indexOf('bac-')===0,pid=k.slice(4);
+  var r=treeSubjects('S',grade,bac?'bac':'gen',pid);
+  var list=(r.total||[]).concat(r.out||[]),seen={},out=[];
+  list.forEach(function(nm){
+    if(/ أو /.test(nm)){nm.split(' أو ').forEach(function(x){push1(x)})}else push1(nm);
+    function push1(x){var key=subjKeyOf(x);if(seen[key])return;seen[key]=1;out.push({k:key,n:x})}
+  });
+  return out;
+}
+function SEC_TRACK_LABEL(grade,k,key){
+  var l=SEC_TRACK_SUBJECTS(grade,k).filter(function(o){return o.k===key});
+  return l.length?l[0].n:(SUBJECTS[key]||key);
+}
+
+/* ==== src/data-prog.js ==== */
+/* مادة البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا (مسار الهندسة وعلوم الحاسب)
+   المصدر الرسمي: كتاب الوزارة «البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا» (وزارة التربية والتعليم، 2026)
+   الجزء الأول: https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part1.pdf
+   الجزء الثاني: https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part2.pdf
+   ترتيب الفصول والدروس منقول حرفيًا من فهرس الكتاب الرسمي. */
+var PROG_MAP=[
+ {ch:'الفصل الأول — تكنولوجيا المعلومات والمجتمع',term:'الترم الأول',lessons:[
+   {id:'1-1',n:'تطور تكنولوجيا المعلومات والتحول الاجتماعي'},
+   {id:'1-2',n:'كيف يعمل الذكاء الاصطناعي'},
+   {id:'1-3',n:'الذكاء الاصطناعي في الحياة اليومية والصناعة'},
+   {id:'1-4',n:'القضايا الأخلاقية للذكاء الاصطناعي'}]},
+ {ch:'الفصل الثاني — الأمن السيبراني',term:'الترم الأول',lessons:[
+   {id:'2-1',n:'تقنيات التشفير والمصادقة'},
+   {id:'2-2',n:'تصميم أمن الشبكات'},
+   {id:'2-3',n:'الاستجابة للحوادث وإدارة المخاطر'}]},
+ {ch:'الفصل الثالث — تطبيقات الويب',term:'الترم الأول',lessons:[
+   {id:'3-1',n:'البنية العامة لتطبيقات الويب'},
+   {id:'3-2',n:'طرق الاتصال في تطبيقات الويب'},
+   {id:'3-3',n:'أساسيات تكنولوجيا الواجهة الأمامية'}]},
+ {ch:'الفصل الرابع — تصميم الويب والوسائط',term:'الترم الأول',lessons:[
+   {id:'4-1',n:'أنواع الوسائط وخصائصها'},
+   {id:'4-2',n:'تصميم المعلومات وتجربة المستخدم للمواقع'},
+   {id:'4-3',n:'أساليب تقييم المواقع الإلكترونية'},
+   {id:'4-4',n:'عملية التحسين التكراري للمواقع'}]},
+ {ch:'الفصل الخامس — جمع البيانات وتنقيتها',term:'الترم الثاني',lessons:[
+   {id:'5-1',n:'طرق جمع البيانات'},
+   {id:'5-2',n:'تنقية البيانات وتحويلها'},
+   {id:'5-3',n:'البيانات المفتوحة وواجهات برمجة التطبيقات'}]},
+ {ch:'الفصل السادس — التحليل والتواصل',term:'الترم الثاني',lessons:[
+   {id:'6-1',n:'الاستدلال الإحصائي'},
+   {id:'6-2',n:'استخدام تحليل الانحدار وتقييمه'},
+   {id:'6-3',n:'تمثيل البيانات المرئي والتواصل'}]},
+ {ch:'الفصل السابع — التعلم الآلي والذكاء الاصطناعي',term:'الترم الثاني',lessons:[
+   {id:'7-1',n:'أساسيات التعلم الآلي'},
+   {id:'7-2',n:'الشبكات العصبية والتعلم العميق'},
+   {id:'7-3',n:'نماذج اللغة الكبيرة (LLM) والذكاء الاصطناعي التوليدي'}]}
+];
+/* محتوى الدروس: شرح + مثال + تدريب — مبني على عناوين الكتاب الرسمية */
+var PROG_UNITS=[
+ {h:'تطور تكنولوجيا المعلومات والتحول الاجتماعي (1-1)',
+  d:'مرّت تكنولوجيا المعلومات بمراحل متتابعة: الحواسيب الإلكترونية الأولى في الأربعينيات والخمسينيات، ثم الحواسب الشخصية في السبعينيات والثمانينيات، ثم إتاحة الإنترنت للاستخدام التجاري وظهور الويب في التسعينيات، ثم الهواتف الذكية والحوسبة السحابية. في كل مرحلة أضافت التكنولوجيا جهازًا أو خدمة جديدة وغيّرت طريقة تواصل الناس وعملهم وتعلمهم ودفعهم. قانون مور يصف تسارع القدرة الحاسوبية وانخفاض تكلفتها مع الوقت.',
+  ex:['الأربعينيات–الستينيات: حواسيب ضخمة للجيش والبحث العلمي.','السبعينيات–الثمانينيات: الحاسب الشخصي يدخل البيوت.','التسعينيات: الويب والبريد الإلكتروني يصلان للجميع.','النتيجة: كل مرحلة أضافت جهازًا وغيّرت نمط الحياة.'],
+  tr:'رتّب مراحل تطور تكنولوجيا المعلومات من الأقدم إلى الأحدث، ثم اذكر خدمة واحدة من كل مرحلة ما زالت مستخدمة اليوم.'},
+ {h:'كيف يعمل الذكاء الاصطناعي (1-2)',
+  d:'الذكاء الاصطناعي هو أنظمة تنفذ مهامًا تحتاج عادةً إلى ذكاء بشري مثل التعرّف على الصور وفهم اللغة واتخاذ القرار. يعمل غالبًا على ثلاث خطوات: جمع بيانات، ثم تدريب نموذج يكتشف الأنماط داخل البيانات، ثم استخدام النموذج للتوقع أو القرار على بيانات جديدة. جودة البيانات وكميتها تحدد جودة النتائج، ولهذا فإن النموذج الجيد يحتاج بيانات مناسبة لا مجرد خوارزمية قوية.',
+  ex:['الخطوة الأولى: جمع بيانات (صور، نصوص، أرقام).','الخطوة الثانية: تدريب نموذج يكتشف الأنماط.','الخطوة الثالثة: توقع أو قرار على بيانات جديدة.','النتيجة: جودة البيانات تحدد جودة القرار.'],
+  tr:'اشرح بثلاث خطوات كيف يتعرّف تطبيق على صورة قطة، واذكر ماذا يحدث لو كانت صور التدريب قليلة أو غير واضحة.'},
+ {h:'القضايا الأخلاقية للذكاء الاصطناعي (1-4)',
+  d:'للاستخدام المسؤول للذكاء الاصطناعي مبادئ أساسية: العدالة وعدم التمييز ضد فئة، والشفافية بمعرفة كيف اتُخذ القرار، وحماية الخصوصية، والمسؤولية عن المخرجات. النموذج الذي دُرّب على بيانات منحازة يعطي نتائج منحازة حتى لو كانت خوارزميته سليمة. لذلك يجب مراجعة البيانات والمخرجات، وإتاحة الاعتراض والتصحيح، وعدم ترك القرار النهائي في قضايا حساسة للآلة وحدها.',
+  ex:['بيانات منحازة: نتائج غير عادلة.','نموذج بلا تفسير: صعوبة الثقة والمساءلة.','بيانات شخصية بلا إذن: خرق للخصوصية.','النتيجة: العدالة والشفافية والخصوصية مسؤولية المطوّر.'],
+  tr:'اذكر أربعة مبادئ للاستخدام المسؤول للذكاء الاصطناعي، ثم مثّل لكل مبدأ بمثال من تطبيق تستخدمه.'},
+ {h:'تقنيات التشفير والمصادقة (2-1)',
+  d:'التشفير يحوّل البيانات إلى صيغة لا تُقرأ إلا بمفتاح، وهو أساس حماية البيانات أثناء النقل والتخزين. التشفير المتماثل يستخدم مفتاحًا واحدًا للطرفين، وغير المتماثل يستخدم مفتاحين: عام للتشفير وخاص لفك التشفير. المصادقة تتحقق من هوية المستخدم بثلاث طرق: شيء يعرفه (كلمة مرور)، شيء يملكه (رمز على الهاتف)، شيء يمثله (بصمة). الجمع بين طريقتين يسمى التحقق الثنائي وهو أقوى من كلمة المرور وحدها.',
+  ex:['كلمة مرور وحدها: حماية ضعيفة.','كلمة مرور + رمز على الهاتف: تحقق ثنائي.','تشفير متماثل: مفتاح واحد للطرفين.','تشفير غير متماثل: مفتاح عام ومفتاح خاص.','النتيجة: التشفير يحمي البيانات، والمصادقة تحمي الحساب.'],
+  tr:'قارن بين التشفير المتماثل وغير المتماثل في جدول من عمودين، ثم اشرح لماذا يعتبر التحقق الثنائي أقوى.'},
+ {h:'البنية العامة لتطبيقات الويب وأساسيات الواجهة الأمامية (3-1 و3-3)',
+  d:'تطبيق الويب يعمل على ثلاثة أجزاء: الواجهة الأمامية التي يراها المستخدم في المتصفح، والخادم الذي ينفذ المنطق ويستجيب للطلبات، وقاعدة البيانات التي تحفظ المعلومات. الواجهة الأمامية تُبنى بـ HTML للبنية وCSS للتنسيق وJavaScript للتفاعل. المتصفح يرسل طلبًا إلى الخادم، والخادم يرد بالبيانات أو بالصفحة، ثم تعرض الواجهة النتيجة للمستخدم.',
+  ex:['HTML: يحدد عناصر الصفحة (عنوان، فقرة، صورة).','CSS: يحدد الشكل والألوان والمسافات.','JavaScript: يضيف التفاعل والتحقق من المدخلات.','النتيجة: بنية + تنسيق + تفاعل = واجهة كاملة.'],
+  tr:'اكتب صفحة HTML بسيطة فيها عنوان وفقرة وقائمة، ثم أضف CSS يغير لون العنوان وحجم الخط، واشرح دور JavaScript في الصفحة.'},
+ {h:'طرق جمع البيانات وتنقيتها (5-1 و5-2)',
+  d:'تبدأ كل دراسة جيدة بتحديد الغرض ثم جمع البيانات المناسبة له. البيانات الأولية تُجمع مباشرة للدراسة الحالية، والثانوية موجودة مسبقًا وتُعاد استخدامها لغرض جديد. عند تعذّر فحص المجتمع كله نستخدم عينة، وجودة الاختيار تقلّل التحيز. بعد الجمع تأتي التنقية: حذف التكرار، ومعالجة القيم الناقصة، وتصحيح الأخطاء، وتحويل الأنواع، لأن البيانات غير النظيفة تعطي نتائج مضللة مهما كان التحليل دقيقًا.',
+  ex:['استبيان جديد: بيانات أولية.','إحصاءات منشورة: بيانات ثانوية.','عينة من ٢٠٠ طالب من ٢٠٠٠: تعميم بحذر.','حذف التكرار والقيم الناقصة: تنقية.','النتيجة: جمع سليم + تنقية = تحليل موثوق.'],
+  tr:'حدد نوع البيانات (أولية أم ثانوية) في ثلاث حالات، ثم اذكر ثلاث خطوات لتنقية جدول بيانات به أخطاء وتكرار.'},
+ {h:'الاستدلال الإحصائي وتمثيل البيانات (6-1 و6-3)',
+  d:'الاستدلال الإحصائي يستخدم نتائج عينة لاستنتاج حكم عن المجتمع كله، مع بيان درجة الثقة وهامش الخطأ. المتوسط يصف المركز، والانحراف المعياري يصف التشتت. تمثيل البيانات المرئي يحوّل الأرقام إلى رسم يسهّل المقارنة: الأعمدة للمقارنة بين فئات، والخطوط للتغير عبر الزمن، والدائري للنسب. الرسم الجيد له عنوان ومحاور معنونة ووحدة قياس، ولا يبالغ في تكبير الفروق الصغيرة.',
+  ex:['عينة ٢٠٠ من ٢٠٠٠: نتيجة تقديرية مع هامش خطأ.','متوسط ٧٠ وانحراف ٥: أداء متقارب.','مقارنة فئات: أعمدة.','تغير زمني: خط.','النتيجة: اختر نوع الرسم حسب السؤال.'],
+  tr:'اختر نوع الرسم المناسب لثلاث حالات (مقارنة صفوف، تطور سنوي، نسب مكونات)، ثم اشرح لماذا لا يصح تعميم نتيجة عينة صغيرة على الجميع.'},
+ {h:'أساسيات التعلم الآلي والشبكات العصبية (7-1 و7-2 و7-3)',
+  d:'التعلم الآلي طريقة تجعل الحاسوب يتعلم من الأمثلة بدل كتابة القواعد يدويًا. في التعلم المُشرَف ندرّب النموذج على بيانات لها إجابات صحيحة، ثم نقيس دقته على بيانات لم يرها. الشبكات العصبية طبقات من وحدات متصلة بأوزان تُعدّل أثناء التدريب حتى تقل الأخطاء، والتعلم العميق شبكة بعدة طبقات. نماذج اللغة الكبيرة تتعلم من كميات ضخمة من النصوص وتولّد نصًا محتملًا، وقد تخطئ أو تهلوس، فيجب التحقق من مخرجاتها.',
+  ex:['بيانات تدريب بإجابات صحيحة: تعلم مُشرَف.','اختبار على بيانات جديدة: قياس الدقة.','تعديل الأوزان عند كل خطأ: تدريب الشبكة.','نموذج لغوي كبير: توليد نص محتمل قد يخطئ.','النتيجة: تحقق دائمًا من مخرجات النموذج.'],
+  tr:'اشرح الفرق بين التعلم المُشرَف وغير المُشرَف بمثال، ثم اذكر سببين لوجوب مراجعة أي نص ينتجه نموذج لغوي كبير.'}
+];
+/* بنك أسئلة بنمط المادة: اختيار من متعدد، صح وغلط، تتبع كود، تصحيح خطأ، كتابة كود */
+var PROG_BANK=[
+ {type:'اختيار من متعدد',mark:1,q:'أي الأجزاء التالية يمثل الواجهة الأمامية في تطبيق الويب؟',choices:['قاعدة البيانات','HTML وCSS وJavaScript في المتصفح','خادم الاستضافة','بروتوكول البريد'],a:'HTML وCSS وJavaScript في المتصفح'},
+ {type:'اختيار من متعدد',mark:1,q:'التشفير الذي يستخدم مفتاحًا عامًا للتشفير ومفتاحًا خاصًا لفك التشفير يسمى:',choices:['تشفيرًا متماثلًا','تشفيرًا غير متماثل','تجزئة (Hashing)','ضغطًا للبيانات'],a:'تشفيرًا غير متماثل'},
+ {type:'اختيار من متعدد',mark:1,q:'البيانات التي تُجمع مباشرة لغرض الدراسة الحالية تسمى:',choices:['بيانات ثانوية','بيانات أولية','بيانات مفتوحة','بيانات وصفية'],a:'بيانات أولية'},
+ {type:'اختيار من متعدد',mark:1,q:'أي مما يلي يقلل دقة نموذج تعلم آلي بغض النظر عن قوة الخوارزمية؟',choices:['زيادة عدد الطبقات','بيانات تدريب قليلة أو منحازة','استخدام حاسب أسرع','زيادة حجم الشاشة'],a:'بيانات تدريب قليلة أو منحازة'},
+ {type:'صح وغلط',mark:1,q:'إضافة متغيرات تفسيرية أكثر إلى نموذج الانحدار تُحسّن دقته بالضرورة.',a:'غلط — يجب اختيار المتغيرات المناسبة وفق الغرض'},
+ {type:'صح وغلط',mark:1,q:'التحقق الثنائي يجمع بين شيء يعرفه المستخدم وشيء يملكه.',a:'صح'},
+ {type:'صح وغلط',mark:1,q:'إذا كانت الخوارزمية سليمة فإن النتائج تكون عادلة حتى لو كانت بيانات التدريب منحازة.',a:'غلط — الانحياز في البيانات ينتقل إلى النتائج'},
+ {type:'تتبع كود',mark:2,q:'ماذا يظهر في الصفحة عند تنفيذ الكود التالي؟\n<div id="x">مرحبا</div>\n<script>document.getElementById("x").textContent="أهلا";<\/script>',lines:3,a:'يظهر «أهلا» بدل «مرحبا»، لأن JavaScript غيّرت محتوى العنصر ذي المعرف x بعد تحميل الصفحة.'},
+ {type:'تتبع كود',mark:2,q:'ما ناتج الحلقة التالية؟\nlet s=0;\nfor(let i=1;i<=5;i++){s+=i;}\nconsole.log(s);',lines:3,a:'الناتج 15، لأن الحلقة تجمع الأعداد من 1 إلى 5.'},
+ {type:'تصحيح خطأ',mark:2,q:'الكود التالي لا يغيّر لون العنوان. اذكر الخطأ وصحّحه:\n<h1 class="t">عنوان</h1>\n<style>.t{colour:red;}</style>',lines:3,a:'الخطأ في اسم الخاصية: «colour» غير صحيحة، والصواب «color: red;»'},
+ {type:'تصحيح خطأ',mark:2,q:'الكود التالي يسبب خطأ عند التنفيذ. صحّحه:\nconst x = 5;\nx = 7;\nconsole.log(x);',lines:3,a:'لا يمكن إعادة إسناد قيمة لمتغير معرّف بـ const؛ نستخدم let بدل const.'},
+ {type:'كتابة كود',mark:3,q:'اكتب صفحة HTML فيها عنوان وقائمة من ثلاث نقاط، مع CSS يجعل لون العنوان أزرق، ثم زر عند الضغط عليه يظهر رسالة ترحيب.',lines:8,a:'<h1 id="t">عنواني</h1><ul><li>أولًا</li><li>ثانيًا</li><li>ثالثًا</li></ul><button onclick="alert(\'أهلًا بك\')">اضغط</button> مع <style>#t{color:blue}</style>'}
+];
+(function(){
+  SUBJECTS.prog='البرمجة والذكاء الاصطناعي';
+  if(SUBJ_BY_STAGE.S.indexOf('prog')<0)SUBJ_BY_STAGE.S.push('prog');
+  TOPICS.push({st:'S',sb:'prog',id:'prog',t:'البرمجة والذكاء الاصطناعي — الثاني بكالوريا',kind:'lesson',deep:true,
+    d:'مقرر الصف الثاني بكالوريا (مسار الهندسة وعلوم الحاسب) وفق كتاب الوزارة: تكنولوجيا المعلومات والمجتمع، الأمن السيبراني، تطبيقات الويب، تصميم الويب والوسائط، جمع البيانات وتنقيتها، التحليل والتواصل، التعلم الآلي والذكاء الاصطناعي.',
+    c:PROG_UNITS.map(function(o){return [o.h,o.d,o.ex||[],o.tr||'']})});
+})();
+
 /* ==== src/gen.js ==== */
 /* مولّد المنتج: إعدادات → صفحات */
 function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id&&TOPICS[i].st===arguments[1])return TOPICS[i];return null}
@@ -1217,7 +1435,7 @@ function generateProduct(cfg){
   var kind=tp?tp.kind:(cfg.freeKind||'concept');
   var seed=hashStr((cfg.title||'')+'|'+(cfg.topicId||'')+'|'+(cfg.grade||'')+'|'+cfg.pages);
   var P={id:cfg.id||(slugify(cfg.title)+'-'+slugify(cfg.grade||'')),title:cfg.title||(tp?tp.t:'منتج'),author:cfg.author||'Osama Fawzy',
-    type:cfg.type,stage:cfg.stage,grade:cfg.grade,subject:cfg.subject,subjectName:SUBJECTS[cfg.subject]||'',
+    type:cfg.type,stage:cfg.stage,grade:cfg.grade,subject:cfg.subject,subjectName:cfg.subjectName||SUBJECTS[cfg.subject]||'',
     topicId:cfg.topicId||'',topicTitle:tp?tp.t:(cfg.freeTopic||''),theme:cfg.theme||'teal',version:cfg.version||'1.0',
     date:cfg.date||todayISO(),source:cfg.source||'bank',pages:[],notes:cfg.notes||''};
   var t=THEMES.filter(function(x){return x.k===P.theme})[0]||THEMES[0];P.accent=t.c;
@@ -1232,14 +1450,32 @@ function generateProduct(cfg){
   else if(kind==='planner')content=plannerUnits(target,P,tp);
   else {var c=conceptUnits(target,P,tp);content=c.pages;answers=c.answers}
   P.pages.push(coverPage(P,cfg));
+  var extras=[],extrasHead=[];
+  if(P.topicId==='prog'&&typeof PROG_MAP!=='undefined'){
+    extrasHead.push({k:'map',title:'خطة المقرر الرسمية',groups:PROG_MAP});
+    var bank=PROG_BANK.slice(),bn=1;
+    while(bank.length&&extras.length<10){
+      var chunk=[],w=0;
+      while(bank.length){
+        var q0=bank[0],qw=1+(q0.choices?1.1:0)+(q0.lines?q0.lines*0.22:0)+(String(q0.q||'').length>110?0.6:0);
+        if(chunk.length&&w+qw>6.4)break;
+        chunk.push(bank.shift());w+=qw;
+      }
+      extras.push({k:'exam',title:'بنك أسئلة — صفحة '+bn,note:'توزيع الدرجات استرشادي وليس ورقة امتحان رسمية.',items:chunk});bn++;
+    }
+    extras.push({k:'lesson',title:'ملحق اختياري: بايثون — المتغيرات والطباعة (خارج كتاب الوزارة)',d:'الملحق ده إضافة اختيارية، مش جزء من كتاب الوزارة الرسمي، ومكتوب عشان الطالب يبدأ برمجة عملية. في بايثون نعرّف المتغير باسم ثم نضع فيه قيمة: الاسم = ٥. الأنواع الأساسية: العدد الصحيح int، والعدد العشري float، والنص str، والمنطقي bool. الدالة print تطبع على الشاشة، والدالة input تقرأ من المستخدم وتُرجع نصًا، ولو أردنا رقمًا نحوّله بـ int.',ex:['الاسم = ٥ يخزن عددًا صحيحًا.','السعر = ١٢.٥ يخزن عددًا عشريًا.','العنوان = «مدرسة» يخزن نصًا.','النتيجة: print تعرض، input تقرأ، int تحوّل النص إلى رقم.'],tr:'اكتب برنامجًا يقرأ اسم الطالب وعمره، ثم يطبع رسالة ترحيب و«عمرك بعد سنة كذا».'});
+    extras.push({k:'lesson',title:'ملحق اختياري: بايثون — الشروط والحلقات (خارج كتاب الوزارة)',d:'الشرط if ينفذ كودًا إذا تحققت الحالة، وelif يضيف حالة بديلة، وelse للحالة الأخيرة. الحلقة for تكرر عددًا معروفًا من المرات، وwhile تكرر ما دام الشرط صحيحًا. يجب أن تتوقف حلقة while عند حد معين وإلا صارت حلقة لا نهائية. المسافة البادئة (indent) جزء من بناء اللغة وليست تنسيقًا فقط.',ex:['إذا كانت الدرجة ٥٠: النتيجة «راسب» لأن الشرط أقل من ٦٠.','for i in range(5): تطبع الأرقام من ٠ إلى ٤.','while يعدّ حتى ٣ ثم يتوقف عند الشرط.','النتيجة: الشروط تختار، والحلقات تكرر، والمسافة البادئة تحدد الكتلة.'],tr:'اكتب برنامجًا يطبع الأعداد الزوجية من ١ إلى ٢٠ بحلقة for وشرط if، ثم اشرح متى نستخدم while بدل for.'});
+    extras.push({k:'answerkey',title:'نموذج الإجابة',items:PROG_BANK.map(function(q,i){return {n:arNum(i+1),t:q.type,a:q.a}})});
+  }
   var wantIntro=(P.type!=='cards'&&target>=12);
   if(P.type==='booklet'&&content.length>4)P.pages.push(tocPage(P,content));
-  var room=target-P.pages.length-(answers.length?Math.ceil(answers.length/28):0)-(wantIntro?1:0);
+  if(extrasHead.length)P.pages=P.pages.concat(extrasHead);
+  var room=target-P.pages.length-(answers.length?Math.ceil(answers.length/28):0)-(wantIntro?1:0)-extras.length;
   if(content.length>room)content=content.slice(0,Math.max(3,room));
   P.pages=P.pages.concat(content);
   if(answers.length)P.pages=P.pages.concat(answersPages(P,answers));
   var guard=0,lessons=P.pages.filter(function(p){return p.k==='lesson'}),ci=0,qi=0,notesN=0;
-  var stopAt=target-(wantIntro?1:0);
+  var stopAt=target-(wantIntro?1:0)-extras.length;
   while(P.pages.length<stopAt&&guard++<90){
     if(P.type==='planner')P.pages.push(notesPage(P,'ملاحظات',16));
     else if(P.type==='cards')P.pages.push(cardsPage(P,'كروت',P.pages.length));
@@ -1256,6 +1492,7 @@ function generateProduct(cfg){
     else if(notesN<2){notesN++;P.pages.push(notesPage(P,'مساحة للكتابة',14));}
     else P.pages.push({k:'qa',title:'أسئلة مراجعة',items:[{q:'اكتب أهم ما تعلمته من '+P.title+' في خمس نقاط.'},{q:'أي فكرة كانت أصعب؟ اشرحها بأسلوبك.'}]});
   }
+  if(extras.length)P.pages=P.pages.concat(extras);
   if(wantIntro&&P.pages.length<target)P.pages.push(introPage(P,cfg,tp));
   P.pageCount=P.pages.length;
   return P;
@@ -1460,6 +1697,34 @@ function bodyOf(P,pg,idx){
     h+='</div>';
     if(pg.unit){h+='<div class="unitgap"></div>'+bodyOf(P,pg.unit,idx);}
     return h;
+  }
+  if(k==='map'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="maplist">';
+    pg.groups.forEach(function(g2){
+      h+='<div class="mapg"><div class="maph">'+esc(g2.ch)+'<span class="mapt">'+esc(g2.term||'')+'</span></div>';
+      h+=g2.lessons.map(function(l){return '<div class="mapl"><span class="mapid" dir="ltr">'+esc(l.id)+'</span><div>'+esc(l.n)+'</div></div>'}).join('');
+      h+='</div>';
+    });
+    return h+'</div>';
+  }
+  if(k==='exam'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    if(pg.note)h+='<div class="enote">'+esc(pg.note)+'</div>';
+    h+='<div class="exlist">';
+    pg.items.forEach(function(q,i){
+      h+='<div class="exq"><div class="exqh"><span class="exn">'+arNum(i+1)+'</span><span class="ext">'+esc(q.type)+'</span><span class="exm">'+arNum(q.mark)+' درجة</span></div>';
+      h+='<div class="exqt" dir="auto">'+esc(q.q)+'</div>';
+      if(q.choices)h+='<div class="exch">'+q.choices.map(function(c,j){return '<div class="exci"><span class="cir">'+['أ','ب','ج','د'][j]+'</span><div dir="auto">'+esc(c)+'</div></div>'}).join('')+'</div>';
+      if(q.type==='صح وغلط')h+='<div class="extf"><span>صح ☐</span><span>غلط ☐</span></div>';
+      if(q.lines)h+='<div class="exln">'+rep('<div class="line" style="height:7mm"></div>',q.lines)+'</div>';
+      h+='</div>';
+    });
+    return h+'</div>';
+  }
+  if(k==='answerkey'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="aklist">';
+    h+=pg.items.map(function(o){return '<div class="akrow"><span class="akn">'+esc(o.n)+'</span><div><span class="akt">'+esc(o.t||'')+'</span><div class="aka">'+esc(o.a||'')+'</div></div></div>'}).join('');
+    return h+'</div>';
   }
   if(k==='toc'){
     h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="box" style="flex:1"><div class="items" style="gap:1.5mm">';
@@ -1764,9 +2029,9 @@ function callAI(cfg){
 /* ==== src/ui1.js ==== */
 /* الواجهة — الحالة والخطوات */
 var LS_D='pf_draft_v1',LS_A='pf_ai_v1',LS_V='pf_versions_v1';
-var S={step:1,type:'workbook',title:'',author:'Osama Fawzy',stage:'KG',grade:'KG1',subject:'arabic',topicId:'letters',
+var S={step:1,type:'workbook',title:'',author:'Osama Fawzy',stage:'KG',grade:'KG1',subject:'arabic',topicId:'letters',track:'',subjectName:'',
   customTopic:'',pages:20,theme:'teal',version:'1.0',source:'bank',ai:{provider:'kilo',key:'',model:'deepseek/deepseek-chat-v3-0324:free'},product:null,aiResult:null,aiError:'',aiNote:'',busy:false,cur:0,ver:false};
-function save(){try{var d={};['step','type','title','author','stage','grade','subject','topicId','customTopic','pages','theme','version','source'].forEach(function(k){d[k]=S[k]});localStorage.setItem(LS_D,JSON.stringify(d))}catch(e){}}
+function save(){try{var d={};['step','type','title','author','stage','grade','subject','topicId','customTopic','pages','theme','version','source','track','subjectName'].forEach(function(k){d[k]=S[k]});localStorage.setItem(LS_D,JSON.stringify(d))}catch(e){}}
 function load(){
   try{var d=JSON.parse(localStorage.getItem(LS_D)||'null');if(d&&typeof d==='object'){Object.keys(d).forEach(function(k){if(d[k]!==undefined&&S[k]!==undefined)S[k]=d[k]})}}catch(e){}
   try{var a=JSON.parse(localStorage.getItem(LS_A)||'null');if(a&&typeof a==='object'){S.ai=Object.assign(S.ai,a)}}catch(e){}
@@ -1808,7 +2073,8 @@ function wire(){
     else if(act==='theme'){S.theme=v;save();render()}
     else if(act==='stage'){S.stage=v;S.grade=stageObj(v).g[0];S.subject=SUBJ_BY_STAGE[v][0];var t0=topicsFor(S.stage,S.subject)[0];S.topicId=t0?t0.id:'';save();render()}
     else if(act==='grade'){S.grade=v;save();render()}
-    else if(act==='subject'){S.subject=v;var t1=topicsFor(S.stage,S.subject)[0];S.topicId=t1?t1.id:'';save();render()}
+    else if(act==='track'){S.track=v;var ss=SEC_TRACK_SUBJECTS(S.grade,S.track);S.subject=ss.length?ss[0].k:'general';S.subjectName=ss.length?ss[0].n:'';var t2=topicsFor(S.stage,S.subject)[0];S.topicId=t2?t2.id:'';save();render()}
+    else if(act==='subject'){S.subject=v;S.subjectName=(S.stage==='S'&&S.grade!=='الأول')?SEC_TRACK_LABEL(S.grade,S.track,v):'';var t1=topicsFor(S.stage,S.subject)[0];S.topicId=t1?t1.id:'';save();render()}
     else if(act==='topic'){S.topicId=v;S.customTopic='';S.source='bank';S.title=autoTitle();save();render()}
     else if(act==='source'){S.source=v;save();render()}
     else if(act==='next'){go(Math.min(4,S.step+1))}
@@ -1867,9 +2133,19 @@ function step2(){
     +STAGES.map(function(s){return '<button class="chip '+(S.stage===s.k?'on':'')+'" data-act="stage" data-v="'+s.k+'">'+s.n+'</button>'}).join('')+'</div>';
   h+='<label class="f">السنة / الصف</label><div class="chips">'
     +st.g.map(function(g){return '<button class="chip '+(S.grade===g?'on':'')+'" data-act="grade" data-v="'+g+'">'+g+'</button>'}).join('')+'</div></div>';
-  h+='<div class="card"><h2><span class="n">٢</span> المادة</h2><div class="chips">'
-    +subs.map(function(k){return '<button class="chip '+(S.subject===k?'on':'')+'" data-act="subject" data-v="'+k+'">'+SUBJECTS[k]+'</button>'}).join('')+'</div></div>';
-  h+='<div class="card"><h2><span class="n">٣</span> الموضوع</h2>';
+  var trackRow='';
+  if(S.stage==='S'&&S.grade!=='الأول'){
+    var tks=SEC_TRACK_OPTS();
+    trackRow='<div class="card"><h2><span class="n">٢</span> النظام والمسار</h2><div class="chips">'
+      +tks.map(function(o){return '<button class="chip '+(S.track===o.k?'on':'')+'" data-act="track" data-v="'+o.k+'">'+esc(o.n)+'</button>'}).join('')+'</div>'
+      +'<div class="hint">'+esc(trackNote(S.track))+'</div></div>';
+    subs=SEC_TRACK_SUBJECTS(S.grade,S.track).map(function(o){return o.k});
+  }
+  var num=S.stage==='S'&&S.grade!=='الأول'?'٣':'٢';
+  h+=trackRow;
+  h+='<div class="card"><h2><span class="n">'+num+'</span> المادة</h2><div class="chips">'
+    +subs.map(function(k){var lab=(S.stage==='S'&&S.grade!=='الأول')?SEC_TRACK_LABEL(S.grade,S.track,k):SUBJECTS[k];return '<button class="chip '+(S.subject===k?'on':'')+'" data-act="subject" data-v="'+k+'">'+esc(lab)+'</button>'}).join('')+'</div></div>';
+  h+='<div class="card"><h2><span class="n">'+(S.stage==='S'&&S.grade!=='الأول'?'٤':'٣')+'</span> الموضوع</h2>';
   if(tps.length){
     h+='<div class="items-list">'+tps.map(function(t){
       return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.t)+'</b><span>'+esc(t.d||'')+'</span></button>';
@@ -1921,7 +2197,7 @@ function step3(){
 function makeProduct(){
   if(S.source==='ai'&&!S.aiResult){toast('ابنِ المحتوى بالموديل الأول');return}
   var cfg={id:slugify(S.title||autoTitle())+'-'+slugify(S.grade||''),title:(S.title||autoTitle()).replace(/\s+/g,' ').trim(),author:S.author||'Osama Fawzy',
-    type:S.type,stage:S.stage,grade:S.grade,subject:S.subject,topicId:S.topicId,theme:S.theme,pages:+S.pages,
+    type:S.type,stage:S.stage,grade:S.grade,subject:S.subject,topicId:S.topicId,theme:S.theme,pages:+S.pages,subjectName:S.subjectName||'',
     version:S.version,source:S.source,freeTopic:S.customTopic};
   var P=generateProduct(cfg);
   if(S.source==='ai'&&S.aiResult){
