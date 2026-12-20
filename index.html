@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f4c46">
+<title>مصنع المنتجات</title>
+<style id="appcss">/* ===== مصنع المنتجات — واجهة + قوالب طباعة A4 ===== */
+:root{
+  --ink:#14211f; --ink2:#3d4f4b; --line:#e3ddcf; --paper:#fffdf8; --bg:#f2ede2;
+  --accent:#0f4c46; --accent2:#0b3733; --gold:#b48a3c; --gold-soft:#efe2c6;
+  --ok:#1c6b47; --warn:#8a5a12; --bad:#8f2f2f;
+  --ui:"Noto Kufi Arabic","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  --body:"Noto Naskh Arabic","Amiri","Traditional Arabic","Times New Roman",serif;
+  --r:16px; --sh:0 2px 10px rgba(20,33,31,.07),0 10px 30px rgba(20,33,31,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.7;
+  background-image:radial-gradient(circle at 100% 0,#e9e1cf 0,transparent 45%),radial-gradient(circle at 0 100%,#eae3d2 0,transparent 40%);
+  background-attachment:fixed}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(242,237,226,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,var(--accent),var(--accent2));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 12px rgba(15,76,70,.28)}
+.brand{font-weight:700;font-size:16px;line-height:1.2}
+.brand small{display:block;font-weight:400;font-size:11.5px;color:var(--ink2)}
+.top .sp{flex:1}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-family:var(--ui);font-size:13px;color:var(--ink);cursor:pointer}
+.iconbtn:active{transform:scale(.97)}
+.steps{display:flex;gap:6px;padding:8px 14px 12px;max-width:760px;margin:0 auto;overflow:auto}
+.st{flex:1;min-width:62px;text-align:center;font-size:10.5px;color:#8b968f;position:relative}
+.st b{display:block;width:26px;height:26px;line-height:25px;border-radius:50%;margin:0 auto 3px;border:1.5px solid #cfc7b5;background:#fff;font-size:12px;color:#8b968f}
+.st.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+.st.on{color:var(--ink);font-weight:700}
+.st.done b{background:#dff0e7;border-color:#9ecdb4;color:var(--ok)}
+h1.h{font-size:23px;margin:18px 0 4px;line-height:1.35;letter-spacing:-.2px}
+p.sub{margin:0 0 16px;color:var(--ink2);font-size:13.5px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 .n{width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:#7a5a18;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px}
+label.f{display:block;font-size:12.5px;color:var(--ink2);margin:12px 0 5px;font-weight:700}
+input[type=text],input[type=number],select,textarea{width:100%;font-family:var(--ui);font-size:15px;padding:11px 12px;border:1.5px solid var(--line);
+  border-radius:11px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,76,70,.1)}
+textarea{min-height:90px;line-height:1.8;resize:vertical}
+.hint{font-size:11.5px;color:#7d8a84;margin-top:5px;line-height:1.6}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:13px;border:0;
+  background:linear-gradient(160deg,var(--accent),var(--accent2));color:#fff;font-family:var(--ui);font-size:15.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 16px rgba(15,76,70,.26)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;box-shadow:none}
+.btn.alt{background:#fff;color:var(--accent);border:1.5px solid #cfe0da;box-shadow:none}
+.btn.gold{background:linear-gradient(160deg,#c79a45,#9c7429);box-shadow:0 6px 16px rgba(156,116,41,.25)}
+.btn.sm{padding:10px;font-size:13.5px;border-radius:11px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13.5px;cursor:pointer;font-family:var(--ui);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.chip.on .dot{background:#fff}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px;cursor:pointer;text-align:right;font-family:var(--ui);color:var(--ink)}
+.type .ic{font-size:20px;line-height:1;margin-bottom:7px;display:block}
+.type b{display:block;font-size:14px;margin-bottom:2px}
+.type span{font-size:11.5px;color:var(--ink2);line-height:1.5;display:block}
+.type.on{border-color:var(--accent);background:#eef5f2;box-shadow:0 0 0 3px rgba(15,76,70,.08)}
+.type.on b{color:var(--accent)}
+.badge{display:inline-block;font-size:10.5px;padding:3px 9px;border-radius:999px;background:#eef5f2;color:var(--accent);font-weight:700;border:1px solid #d2e6df}
+.badge.gold{background:#fdf3dc;color:#7a5a18;border-color:#ecdcb4}
+.badge.gray{background:#f0eee7;color:#6d7873;border-color:#e2ded2}
+.note{background:#fdf7e6;border:1px solid #ecdfb8;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#6d5312;line-height:1.75}
+.ok{background:#eef7f1;border-color:#cfe7d9;color:#1c5c3c}
+.err{background:#fbeeee;border-color:#eccfcf;color:#8f2f2f}
+.mini{font-size:11.5px;color:#7d8a84;line-height:1.7}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}
+.kv b{font-weight:700}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:38px;height:38px;border-radius:11px;border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 2.5px var(--accent)}
+/* ====== معاينة الصفحات ====== */
+.stagewrap{background:#dcd5c6;border-radius:14px;padding:12px 8px;overflow:auto;max-height:70vh}
+.stagewrap .sheet{margin:0 auto 14px;box-shadow:0 6px 22px rgba(0,0,0,.16)}
+.stagewrap .sheet:last-child{margin-bottom:0}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.pgbar{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.pgbar input{width:64px;padding:8px;text-align:center}
+.thumbs{display:flex;gap:8px;overflow:auto;padding:6px 2px 10px}
+.thumb{flex:0 0 auto;width:66px;cursor:pointer;text-align:center}
+.thumb .box{width:66px;height:93px;border-radius:7px;background:#fff;border:1.5px solid var(--line);overflow:hidden;position:relative}
+.thumb .box iframe,.thumb .box .mini-pg{width:210mm;height:297mm;transform:scale(.1165);transform-origin:top right;border:0;position:absolute;top:0;right:0;background:#fff}
+.thumb.on .box{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,76,70,.15)}
+.thumb span{font-size:10px;color:var(--ink2);display:block;margin-top:3px}
+.pgact{position:absolute;top:8px;left:8px;display:flex;gap:5px;opacity:0;transition:.15s}
+.sheet:hover .pgact,.sheet:focus-within .pgact{opacity:1}
+.pgact button{border:0;background:rgba(20,33,31,.82);color:#fff;border-radius:8px;padding:5px 8px;font-size:11px;font-family:var(--ui);cursor:pointer}
+@media(hover:none){.pgact{opacity:1}}
+.modal{position:fixed;inset:0;background:rgba(16,26,24,.55);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal .box{background:var(--paper);width:100%;max-width:620px;border-radius:18px 18px 0 0;padding:16px 16px 22px;max-height:88vh;overflow:auto}
+.modal h3{margin:2px 0 10px;font-size:16px}
+@media(min-width:700px){.modal{align-items:center}.modal .box{border-radius:18px}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14211f;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:120;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+footer.f{text-align:center;font-size:11px;color:#8b968f;padding:26px 0 10px}
+
+/* ================= قوالب المنتج المطبوع ================= */
+.sheet{width:210mm;height:296mm;background:#fff;color:#101c1a;position:relative;overflow:hidden;
+  font-family:var(--body);direction:rtl;padding:20mm;display:flex;flex-direction:column;box-sizing:border-box;
+  break-after:page;page-break-after:always}
+.sheet *{box-sizing:border-box}
+.sheet .shead{display:flex;align-items:center;justify-content:space-between;gap:8mm;border-bottom:.6mm solid var(--pa,#0f4c46);padding-bottom:2.5mm;margin-bottom:6mm;font-family:var(--ui);font-size:9pt;color:#4a5a56;flex:0 0 auto}
+.sheet .shead .t{font-weight:700;color:#22322e;font-size:9.5pt}
+.sheet .sbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5mm}
+.sheet .sfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6mm;
+  border-top:.4mm solid #d8d3c6;padding-top:2mm;margin-top:5mm;font-family:var(--ui);font-size:8pt;color:#6b7a75}
+.sheet .sfoot .nm{letter-spacing:.3px}
+.sheet h2.pt{font-size:20pt;line-height:1.35;margin:0;color:#12211f;font-weight:700}
+.sheet p.lead{font-size:12pt;line-height:2;margin:0;color:#2b3a36}
+.sheet .rule{height:.5mm;background:linear-gradient(90deg,var(--pa,#0f4c46),#e6e0d2 70%);border-radius:1mm}
+.sheet .box{border:.5mm solid #ded8ca;border-radius:3mm;padding:4mm 5mm;background:#fdfcf8}
+.sheet .box.tint{background:#f6f3ea;border-color:#e8e2d4}
+.sheet .items{display:flex;flex-direction:column;gap:2.5mm}
+.sheet .item{display:flex;gap:3mm;align-items:flex-start;font-size:11.5pt;line-height:1.95}
+.sheet .item .b{flex:0 0 auto;width:6mm;height:6mm;border-radius:50%;border:.5mm solid var(--pa,#0f4c46);display:flex;align-items:center;justify-content:center;font-size:8pt;color:var(--pa,#0f4c46);font-family:var(--ui);margin-top:1.2mm}
+.sheet .lines{display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.sheet .line{border-bottom:.3mm dotted #b9b2a1;height:11mm}
+.sheet .write{flex:1 1 auto;border:.4mm dashed #cdc6b4;border-radius:3mm;background:repeating-linear-gradient(#fff 0 10.5mm,#e9e4d6 10.5mm 10.8mm);min-height:40mm}
+/* الغلاف */
+.sheet.cover{padding:0;display:block;background:#fff}
+.sheet.cover .cband{position:absolute;inset:0 0 auto 0;height:104mm;background:var(--pa,#0f4c46)}
+.sheet.cover .cpat{position:absolute;inset:0;opacity:.14;
+  background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 9mm),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 9mm)}
+.sheet.cover .cin{position:relative;padding:22mm 20mm 0;color:#fff}
+.sheet.cover .kick{font-family:var(--ui);font-size:10pt;letter-spacing:2px;opacity:.9;margin-bottom:6mm}
+.sheet.cover .ctitle{font-size:38pt;line-height:1.25;font-weight:700;margin:0;text-shadow:0 1mm 0 rgba(0,0,0,.08)}
+.sheet.cover .csub{font-family:var(--ui);font-size:13pt;margin-top:7mm;opacity:.95;line-height:1.8}
+.sheet.cover .cmeta{position:absolute;top:112mm;right:20mm;left:20mm;display:flex;gap:6mm;flex-wrap:wrap}
+.sheet.cover .pill{border:.5mm solid #dcd6c7;border-radius:999px;padding:2.5mm 6mm;font-family:var(--ui);font-size:10.5pt;color:#3a4a46;background:#fbf9f3}
+.sheet.cover .cauthor{position:absolute;bottom:24mm;right:20mm;left:20mm;text-align:center;border-top:.6mm solid #e4ddcc;padding-top:6mm}
+.sheet.cover .cauthor .lbl{font-family:var(--ui);font-size:9pt;color:#8a968f;letter-spacing:1px}
+.sheet.cover .cauthor .nm{font-family:var(--ui);font-size:17pt;font-weight:700;color:#16241f;letter-spacing:.5px;margin-top:1mm}
+.sheet.cover .cver{position:absolute;bottom:9mm;left:20mm;font-family:var(--ui);font-size:8pt;color:#9aa49e}
+/* حروف وأرقام */
+.sheet .glyphwrap{display:flex;gap:8mm;align-items:stretch}
+.sheet .glyph{border:.5mm solid #e2dbcb;border-radius:4mm;background:#fbf8f0;display:flex;align-items:center;justify-content:center;min-width:74mm;min-height:74mm;position:relative}
+.sheet .glyph .g{font-size:110pt;line-height:1;color:var(--pa,#0f4c46);font-weight:700}
+.sheet .glyph .num{font-size:96pt;line-height:1;color:var(--pa,#0f4c46);font-weight:700;font-family:var(--ui)}
+.sheet .forms{flex:1;display:flex;flex-direction:column;gap:3mm;justify-content:center}
+.sheet .frow{display:flex;align-items:center;gap:4mm;border-bottom:.3mm dotted #ccc5b3;padding-bottom:2mm}
+.sheet .frow .lb{font-family:var(--ui);font-size:9pt;color:#6b7a75;min-width:22mm}
+.sheet .frow .fm{font-size:26pt;line-height:1.3;color:#1d2c28}
+.sheet .trace{border:.4mm dashed #d6cfbd;border-radius:3mm;padding:2mm 4mm;display:flex;flex-direction:column;gap:0;background:#fffdf7}
+.sheet .trace .tr{font-size:46pt;line-height:1.42;color:#d9d2c0;letter-spacing:6mm;white-space:nowrap;overflow:hidden}
+.sheet .words{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.sheet .word{border:.4mm solid #e4ddcc;border-radius:3mm;padding:3mm;text-align:center;background:#fff}
+.sheet .word .w{font-size:15pt;font-weight:700;color:#182621}
+.sheet .word .l{font-family:var(--ui);font-size:8pt;color:#8b968f;margin-top:1mm}
+/* حساب */
+.sheet .mathgrid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.sheet .mcard{border:.4mm solid #e0d9c9;border-radius:3mm;padding:4mm;background:#fffdf8}
+.sheet .prob{font-family:var(--ui);font-size:16pt;direction:ltr;text-align:left;color:#16241f;letter-spacing:1px}
+.sheet .ansline{border-bottom:.4mm solid #cfc8b6;height:8mm;margin-top:3mm}
+.sheet .mtab{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.sheet .mtab .c{border:.4mm solid #e4ddcc;border-radius:2.5mm;padding:2.5mm;text-align:center;font-family:var(--ui);font-size:13pt;background:#fff}
+/* بلانر */
+.sheet .pday{display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.sheet .prow{display:flex;align-items:stretch;border-bottom:.3mm solid #ddd6c6;min-height:14mm}
+.sheet .prow .tm{flex:0 0 22mm;font-family:var(--ui);font-size:10pt;color:var(--pa,#0f4c46);border-left:.3mm solid #e7e1d3;padding:2mm 0 0 3mm;text-align:left;direction:ltr}
+.sheet .prow .ln{flex:1}
+.sheet .wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm;flex:1 1 auto}
+.sheet .wd{border:.4mm solid #e0d9c9;border-radius:2.5mm;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.sheet .wd .hd{background:#f6f2e7;font-family:var(--ui);font-size:8.5pt;padding:1.5mm;text-align:center;color:#3c4b47;border-bottom:.3mm solid #e6e0d1}
+.sheet .wd .bd{flex:1;background:repeating-linear-gradient(#fff 0 8mm,#dcd5c4 8mm 8.25mm)}
+.sheet .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1.6mm;flex:1 1 auto}
+.sheet .md{border:.35mm solid #e2dbcb;border-radius:2mm;min-height:22mm;padding:1.5mm;font-family:var(--ui);font-size:8pt;color:#9aa49e}
+/* كروت */
+.sheet .cards{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1 1 auto;border:.5mm dashed #cfc8b6}
+.sheet .cd{border:.4mm dashed #cfc8b6;padding:5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2mm}
+.sheet .cd .big{font-size:34pt;font-weight:700;color:var(--pa,#0f4c46);line-height:1.2}
+.sheet .cd .sm{font-family:var(--ui);font-size:10pt;color:#4b5a56}
+/* أسئلة */
+.sheet .qa{border:.4mm solid #e2dbcb;border-radius:3mm;padding:4mm 5mm;background:#fffdf8;display:flex;flex-direction:column;gap:2mm}
+.sheet .qa .q{font-size:12pt;line-height:1.9;font-weight:700}
+.sheet .qa .al{border-bottom:.3mm dotted #bdb6a4;height:9mm}
+.sheet .ans{border:.4mm solid #d9e6de;border-radius:3mm;padding:4mm 5mm;background:#f5faf7}
+.sheet .ans .q{font-size:10.5pt;color:#2d4a3d;line-height:1.9}
+/* طباعة */
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important;background-image:none!important}
+  .noprint,.pgact,.toast,.modal,header.top,.steps,.toolbar,.thumbs,.btn,.h,.sub,.note,footer.f,.pgbar,.badge,.hint,.pgtop,.pgmid{display:none!important}
+  .wrap{max-width:none;padding:0;margin:0}
+  .wrap>.card{display:none!important}
+  #prevCard{display:block!important}
+  .wrap .card{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:#fff!important;border-radius:0!important}
+  .stagewrap{background:#fff!important;padding:0!important;max-height:none!important;overflow:visible!important;border-radius:0!important}
+  .sheetwrap{margin:0!important;padding:0!important;width:auto!important;height:auto!important;overflow:visible!important;display:block!important;background:#fff!important}
+  .sheetwrap .sheet{position:static!important;transform:none!important}
+  .sheet{transform:none!important;zoom:1!important;margin:0!important;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+  .sheetwrap:last-child .sheet{break-after:auto!important;page-break-after:auto!important}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+
+.sheet .cgrid{display:flex;flex-direction:column;gap:4mm;flex:1 1 auto;min-height:0}
+.sheet .cgrid>.cbox{flex:1 1 0}
+.sheet .cbox{flex:0 0 auto;display:flex;flex-direction:column;justify-content:flex-start;padding:4mm 6mm}
+.sheet .cbox .ch{font-size:14pt;font-weight:700;color:var(--pa,#0f4c46);margin-bottom:2mm}
+.sheet .cbox .cd2{font-size:12.5pt;line-height:2.05;color:#26332f}
+.sheet .qalist{display:flex;flex-direction:column;gap:4mm;flex:1 1 auto;min-height:0}
+.sheet .qalist .qa{flex:1 1 0;justify-content:center;min-height:0}
+.sheet .mathgrid{flex:1 1 auto;grid-auto-rows:1fr;min-height:0}
+.sheet .mcard{display:flex;flex-direction:column;justify-content:center}
+.sheet .prob{font-size:19pt;direction:ltr;unicode-bidi:isolate;text-align:left}
+
+.sheet .fill{flex:1 1 auto;min-height:26mm;border:.4mm dashed #ded7c6;border-radius:3mm;padding:3mm 5mm;display:flex;flex-direction:column;background:#fffef9}
+.sheet .fill .fillh{font-family:var(--ui);font-size:9pt;color:#8b968f;margin-bottom:1mm}
+.sheet .fill .lines{flex:1 1 auto}
+/* عناصر إضافية داخل الصفحات */
+.sheet .wshead{display:flex;justify-content:space-between;gap:4mm;font-family:var(--ui);font-size:9pt;color:#5c6b66;border-bottom:.3mm dashed #d5cebd;padding-bottom:2mm;margin-bottom:1mm}
+.sheet .dots{display:flex;flex-wrap:wrap;gap:1.5mm;max-width:80mm}
+.sheet .dots i{display:inline-block;width:6.5mm;height:6.5mm;border:.5mm solid var(--pa,#0f4c46);border-radius:50%;background:#f2f7f5}
+.sheet .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;flex:1 1 auto;width:100%}
+.sheet .mini-c{border:.4mm solid #e2dbcb;border-radius:3mm;padding:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;background:#fffdf8}
+.sheet .mini-c .mg{font-size:44pt;line-height:1.1;color:var(--pa,#0f4c46);font-weight:700}
+.sheet .mini-c .mn{font-family:var(--ui);font-size:9pt;color:#6b7a75}
+.sheet .mini-c .mw{font-size:11pt;color:#26332f}
+.sheet .mini-c .mtrace{font-size:20pt;color:#ddd6c4;letter-spacing:4mm;margin-top:1mm;white-space:nowrap;overflow:hidden}
+.sheet .wlist{display:flex;flex-direction:column;gap:2mm;flex:1 1 auto}
+.sheet .wrow{display:flex;align-items:center;gap:4mm;border-bottom:.3mm solid #e6e0d1;padding-bottom:1.5mm}
+.sheet .wrow .ww{font-size:14pt;font-weight:700;min-width:42mm;color:#1b2a25}
+.sheet .wrow .wln{flex:1;border-bottom:.3mm dotted #c3bcaa;height:8mm}
+.sheet .ansgrid{display:grid;grid-template-columns:1fr 1fr;gap:2mm 5mm}
+.sheet .ansrow{display:flex;justify-content:space-between;gap:2mm;font-size:10pt;border-bottom:.25mm dotted #dfd8c8;padding-bottom:1mm;line-height:1.7}
+.sheet .ansrow .aq{color:#3a4a46;direction:ltr;unicode-bidi:isolate;flex:1;text-align:right}
+.sheet .ansrow .an{color:#8b968f;font-size:9pt;min-width:6mm}
+.sheet .ansrow .aa{font-weight:700;color:var(--pa,#0f4c46);white-space:nowrap}
+.sheet .tbl{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--ui);font-size:9pt;flex:1 1 auto}
+.sheet .tbl th{background:#f4f0e5;border:.35mm solid #ddd6c6;padding:2mm 1.5mm;font-weight:700;color:#3c4b47;font-size:8.5pt}
+.sheet .tbl td{border:.35mm solid #e3dccb;padding:0;height:13mm}
+.sheet .tasks{display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.sheet .task{display:flex;align-items:center;gap:4mm;border-bottom:.3mm dotted #c9c2b0;height:13mm}
+.sheet .task .cb{width:6mm;height:6mm;border:.5mm solid var(--pa,#0f4c46);border-radius:1.2mm;flex:0 0 auto}
+.sheet .task .tl{flex:1}
+
+.pgtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pgtop .iconbtn{white-space:nowrap}
+.pgmid{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.pgmid input{width:56px;padding:7px 4px;text-align:center;font-size:14px}
+
+.sheet .fm.nc{font-size:12pt;color:#8b968f;font-family:var(--ui)}
+.sheet .lead2{font-size:12.5pt;line-height:2.1;color:#22302c;border-right:.8mm solid var(--pa,#0f4c46);padding-right:5mm;margin-bottom:1mm}
+.sheet .exbox{border:.4mm solid #dcd6c6;border-radius:3mm;background:#f8f6ee;padding:4mm 5mm;display:flex;flex-direction:column;gap:2mm}
+.sheet .exh{font-family:var(--ui);font-size:9.5pt;font-weight:700;color:var(--pa,#0f4c46);letter-spacing:.3px}
+.sheet .exl{display:flex;flex-direction:column;gap:1.5mm}
+.sheet .exr{display:flex;gap:3mm;font-size:11.5pt;line-height:1.95;color:#26332f}
+.sheet .exr .exn{flex:0 0 auto;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--pa,#0f4c46);color:#fff;font-family:var(--ui);font-size:7.5pt;display:flex;align-items:center;justify-content:center;margin-top:1mm}
+.sheet .trbox{border:.4mm dashed #d5cebd;border-radius:3mm;padding:4mm 5mm;display:flex;flex-direction:column;gap:2mm;flex:1 1 auto;min-height:34mm}
+.sheet .trbox .trt{font-size:12pt;line-height:1.9;color:#1d2b27;font-weight:700}
+
+.sheet .mex{padding:3mm 4mm;gap:1.2mm}
+.sheet .mex .mexq{font-family:var(--ar);font-size:12.5pt;font-weight:700;color:var(--pa,#0f4c46);text-align:right;line-height:1.6}
+.sheet .mex .exr{font-size:10.5pt;line-height:1.75;gap:2.5mm}
+.sheet .mex .exr .exn{width:4.8mm;height:4.8mm;font-size:7pt;margin-top:.6mm}
+.sheet .eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600;color:#1d2b27}
+.sheet .eqsep{color:#8a968f}
+.sheet .mex{align-self:flex-end;max-width:80%;min-width:60%}
+.sheet .mex.tall{padding:2.5mm 4mm;gap:.8mm}
+.sheet .mex.tall .mexq{font-size:11.5pt;line-height:1.4}
+.sheet .mex.tall .exr{font-size:9.8pt;line-height:1.6}
+.sheet .mex.tall .exr .exn{width:4.2mm;height:4.2mm;font-size:6.5pt;margin-top:.5mm}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">▤</div>
+  <div class="brand">مصنع المنتجات<small>منتج A4 جاهز للطباعة والبيع</small></div>
+  <div class="sp"></div>
+  <button class="iconbtn" id="btnVer">الإصدارات</button>
+</div></header>
+<div class="steps" id="steps"></div>
+<div class="wrap" id="app"></div>
+<footer class="f">مصنع المنتجات · كل الحقوق لصاحب المنتج · <span id="fver"></span></footer>
+<script>/* ==== src/data-core.js ==== */
+/* بيانات أساسية: المراحل، المواد، الحروف، الأرقام، الإنجليزي، كلمات، الحساب، الألوان */
+var STAGES=[
+ {k:'KG',n:'رياض أطفال',g:['KG1','KG2']},
+ {k:'P',n:'ابتدائي',g:['الأول','الثاني','الثالث','الرابع','الخامس','السادس']},
+ {k:'M',n:'إعدادي',g:['الأول','الثاني','الثالث']},
+ {k:'S',n:'ثانوي',g:['الأول','الثاني','الثالث']},
+ {k:'T',n:'مدرسين وإداريين',g:['عام']},
+ {k:'G',n:'عام / كبار',g:['عام']}
+];
+var SUBJECTS={arabic:'عربي',math:'حساب ورياضيات',english:'إنجليزي',science:'علوم',social:'دراسات',general:'مهارات عامة'};
+var SUBJ_BY_STAGE={KG:['arabic','math','english','general'],P:['arabic','math','english','science','social'],M:['arabic','math','english','science','social'],S:['arabic','math','english','science','social'],T:['general'],G:['general']};
+var THEMES=[
+ {k:'teal',c:'#0f4c46',n:'أخضر غامق'},
+ {k:'navy',c:'#1e3a5f',n:'كحلي'},
+ {k:'maroon',c:'#7a2e3a',n:'نبيتي'},
+ {k:'olive',c:'#4c5a2a',n:'زيتي'},
+ {k:'indigo',c:'#3b3a6b',n:'بنفسجي'},
+ {k:'brown',c:'#6b4a2a',n:'بني'},
+ {k:'slate',c:'#37474f',n:'رمادي مزرق'}
+];
+var TYPES=[
+ {k:'booklet',n:'كتاب',d:'محتوى مرتب بفصول وصفحات قراءة',ic:'▤'},
+ {k:'workbook',n:'مذكرة تدريبات',d:'شرح مختصر + تدريبات ومساحات كتابة',ic:'✎'},
+ {k:'planner',n:'بلانر',d:'خطة يوم/أسبوع/شهر وأهداف',ic:'▦'},
+ {k:'worksheets',n:'أوراق عمل',d:'ورقة لكل مهارة + اسم وتاريخ',ic:'▭'},
+ {k:'cards',n:'كروت',d:'٨ كروت في الصفحة للقص',ic:'▩'}
+];
+/* الحروف: [الحرف، اسمه، كلمات، أشكاله (منفصل|أول|وسط|آخر)] */
+var AR_L=[
+ ['أ','ألف','أسد،أرنب،أناناس','أ|—|—|ـأ'],
+ ['ب','باء','بطة،باب،بيت','ب|بـ|ـبـ|ـب'],
+ ['ت','تاء','تفاحة،تمساح،تمر','ت|تـ|ـتـ|ـت'],
+ ['ث','ثاء','ثعلب،ثلج،ثمرة','ث|ثـ|ـثـ|ـث'],
+ ['ج','جيم','جمل،جبل،جزر','ج|جـ|ـجـ|ـج'],
+ ['ح','حاء','حصان،حوت،حقيبة','ح|حـ|ـحـ|ـح'],
+ ['خ','خاء','خروف،خيار،خبز','خ|خـ|ـخـ|ـخ'],
+ ['د','دال','دب،ديك،دجاجة','د|—|—|ـد'],
+ ['ذ','ذال','ذئب،ذرة،ذيل','ذ|—|—|ـذ'],
+ ['ر','راء','رمان،ريشة،رمل','ر|—|—|ـر'],
+ ['ز','زاي','زرافة،زيتون،زهرة','ز|—|—|ـز'],
+ ['س','سين','سمكة،ساعة،سرير','س|سـ|ـسـ|ـس'],
+ ['ش','شين','شمس،شجرة،شمعة','ش|شـ|ـشـ|ـش'],
+ ['ص','صاد','صقر،صاروخ،صندوق','ص|صـ|ـصـ|ـص'],
+ ['ض','ضاد','ضفدع،ضرس،ضوء','ض|ضـ|ـضـ|ـض'],
+ ['ط','طاء','طائر،طماطم،طبل','ط|طـ|ـطـ|ـط'],
+ ['ظ','ظاء','ظرف،ظل،ظبي','ظ|ظـ|ـظـ|ـظ'],
+ ['ع','عين','عين،عنب،عصفور','ع|عـ|ـعـ|ـع'],
+ ['غ','غين','غزال،غيمة،غرفة','غ|غـ|ـغـ|ـغ'],
+ ['ف','فاء','فيل،فراولة،فانوس','ف|فـ|ـفـ|ـف'],
+ ['ق','قاف','قمر،قلم،قطة','ق|قـ|ـقـ|ـق'],
+ ['ك','كاف','كتاب،كوب،كلب','ك|كـ|ـكـ|ـك'],
+ ['ل','لام','ليمون،لؤلؤ،لسان','ل|لـ|ـلـ|ـل'],
+ ['م','ميم','موز،مفتاح،مدرسة','م|مـ|ـمـ|ـم'],
+ ['ن','نون','نحلة،نمر،نجمة','ن|نـ|ـنـ|ـن'],
+ ['ه','هاء','هلال،هدهد،هاتف','ه|هـ|ـهـ|ـه'],
+ ['و','واو','ورد،ولد،وجه','و|—|—|ـو'],
+ ['ي','ياء','يد،ياسمين،يمامة','ي|يـ|ـيـ|ـي']
+];
+var AR_NUM=[['٠','صفر'],['١','واحد'],['٢','اثنان'],['٣','ثلاثة'],['٤','أربعة'],['٥','خمسة'],['٦','ستة'],['٧','سبعة'],['٨','ثمانية'],['٩','تسعة'],['١٠','عشرة'],['١١','أحد عشر'],['١٢','اثنا عشر'],['١٣','ثلاثة عشر'],['١٤','أربعة عشر'],['١٥','خمسة عشر'],['١٦','ستة عشر'],['١٧','سبعة عشر'],['١٨','ثمانية عشر'],['١٩','تسعة عشر'],['٢٠','عشرون']];
+var EN_L=[['A','Apple','تفاحة'],['B','Ball','كرة'],['C','Cat','قطة'],['D','Dog','كلب'],['E','Egg','بيضة'],['F','Fish','سمكة'],['G','Goat','ماعز'],['H','Hat','قبعة'],['I','Ink','حبر'],['J','Jam','مربى'],['K','Key','مفتاح'],['L','Lion','أسد'],['M','Moon','قمر'],['N','Nest','عش'],['O','Orange','برتقالة'],['P','Pen','قلم'],['Q','Queen','ملكة'],['R','Rabbit','أرنب'],['S','Sun','شمس'],['T','Tree','شجرة'],['U','Umbrella','شمسية'],['V','Van','عربة'],['W','Water','ماء'],['X','Box','صندوق'],['Y','Yak','ثور'],['Z','Zebra','حمار وحشي']];
+var WORD_SETS=[
+ {n:'حيوانات',w:['أسد','قطة','كلب','حصان','بقرة','خروف','ديك','بطة','أرنب','جمل','فيل','قرد','نمر','زرافة','سمكة','عصفور']},
+ {n:'فواكه',w:['تفاح','موز','عنب','برتقال','مانجو','جوافة','بطيخ','فراولة','خوخ','رمان','ليمون','تمر']},
+ {n:'مدرسة',w:['كتاب','قلم','كشكول','مقلمة','سبورة','مدرس','فصل','حقيبة','مسطرة','ممحاة','جرس','مكتب']},
+ {n:'بيت',w:['باب','شباك','سرير','كرسي','طاولة','مفتاح','سجادة','مرآة','مطبخ','حمام','صالة','سلم']},
+ {n:'طعام',w:['خبز','جبن','لبن','بيض','أرز','شوربة','سلطة','فول','طماطم','بطاطس','دجاج','عصير']},
+ {n:'ألوان',w:['أحمر','أزرق','أخضر','أصفر','أسود','أبيض','بني','وردي','برتقالي','رمادي','بنفسجي','سماوي']},
+ {n:'طبيعة',w:['شمس','قمر','نجمة','شجرة','زهرة','بحر','جبل','نهر','مطر','سحاب','ريح','رمل']},
+ {n:'مهن',w:['طبيب','مهندس','مدرس','نجار','حداد','خباز','سائق','فلاح','تاجر','طيار','شرطي','صيدلي']}
+];
+/* حساب: توليد تمارين حسب الصف */
+function mulberry(seed){var a=seed>>>0;return function(){a+=0x6D2B79F5;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+var LRM='\u200E';
+function eqStr(a,op,b){return arNum(a)+LRM+' '+op+LRM+' '+arNum(b)+LRM+' ='}
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function mathLevel(stage,grade){
+  var gi=STAGES.filter(function(s){return s.k===stage})[0];var idx=gi?gi.g.indexOf(grade):0;if(idx<0)idx=0;
+  if(stage==='KG')return {max:10,ops:['+','-'],rows:5,cols:2};
+  if(stage==='P'){return [{max:10,ops:['+','-']},{max:20,ops:['+','-']},{max:50,ops:['+','-']},{max:100,ops:['+','-','×']},{max:100,ops:['+','-','×','÷']},{max:200,ops:['+','-','×','÷']}][idx]||{max:100,ops:['+','-']}}
+  if(stage==='M')return [{max:100,ops:['+','-','×','÷'],alg:true},{max:200,ops:['×','÷'],alg:true,frac:true},{max:200,ops:['×','÷'],alg:true,frac:true}][idx]||{max:100,ops:['+','-']};
+  return {max:200,ops:['×','÷'],alg:true,frac:true};
+}
+function genProblems(seed,stage,grade,count){
+  var r=mulberry(seed),lv=mathLevel(stage,grade),out=[],guard=0;
+  while(out.length<count&&guard++<count*40){
+    var op=lv.ops[Math.floor(r()*lv.ops.length)],a,b,q,ans;
+    if(lv.alg&&r()<0.25){
+      var x=2+Math.floor(r()*9),c=1+Math.floor(r()*9);
+      if(r()<0.5){q='س'+LRM+' +'+LRM+' '+arNum(c)+LRM+' ='+LRM+' '+arNum(x+c);ans=x;out.push({q:q,a:ans,alg:true,plus:true,c:c});continue}
+      else{q='س'+LRM+' −'+LRM+' '+arNum(c)+LRM+' ='+LRM+' '+arNum(Math.max(1,x-c));ans=x;out.push({q:q,a:ans,alg:true,plus:false,c:c});continue}
+    }
+    if(op==='+'){a=2+Math.floor(r()*(lv.max-2));b=2+Math.floor(r()*(lv.max-a));q=eqStr(a,'+',b);ans=a+b}
+    else if(op==='-'){a=3+Math.floor(r()*(lv.max-3));b=1+Math.floor(r()*(a-1));q=eqStr(a,'−',b);ans=a-b}
+    else if(op==='×'){a=2+Math.floor(r()*Math.min(12,Math.max(3,Math.floor(lv.max/10))));b=2+Math.floor(r()*Math.min(12,Math.max(3,Math.floor(lv.max/10))));q=eqStr(a,'×',b);ans=a*b}
+    else{b=2+Math.floor(r()*9);ans=2+Math.floor(r()*9);a=b*ans;q=eqStr(a,'÷',b)}
+    if(out.some(function(o){return o.q===q}))continue;
+    out.push({q:q,a:ans,op:op,a1:a,a2:b});
+  }
+  return out;
+}
+/* مثال محلول: خطوات الحل بطريقة المدرسة. كل رقم متبوع بـ LRM عشان الأرقام ما تتعكش في RTL */
+function mathExample(p){
+  if(!p)return null;
+  var A=arNum,N=function(v){return arNum(v)+LRM};
+  if(p.alg){
+    var plus=p.plus,st=[];
+    st.push({tx:'المجهول س مش لوحده، فبنستخدم العملية العكسية للرقم '+N(p.c)+'.'});
+    if(plus)st.push({tx:'نطرح '+N(p.c)+' من الطرفين، فيبقى س لوحده والطرف التاني '+N(p.a)+'.'});
+    else st.push({tx:'نجمع '+N(p.c)+' على الطرفين، فيبقى س لوحده والطرف التاني '+N(p.a)+'.'});
+    if(plus)st.push({tx:'التحقق: نجمع '+N(p.a)+' على '+N(p.c)+' فيطلع '+N(p.a+p.c)+'، وده اللي في المسألة.'});
+    else st.push({tx:'التحقق: نطرح '+N(p.c)+' من '+N(p.a)+' فيطلع '+N(p.a-p.c)+'، وده اللي في المسألة.'});
+    return {q:p.q,steps:st};
+  }
+  var a=p.a1,b=p.a2,op=p.op,ua=a%10,ub=b%10,ta=Math.floor(a/10),tb=Math.floor(b/10);
+  if(op==='+'){
+    var s1=ua+ub,carry=s1>=10?1:0,st1=[];
+    st1.push({tx:'نفكك العددين بالمكان:',eq:[N(a)+' = '+N(ta*10)+' + '+N(ua),N(b)+' = '+N(tb*10)+' + '+N(ub)]});
+    st1.push({tx:'الآحاد:',eq:[N(ua)+' + '+N(ub)+' = '+N(s1)]});
+    if(carry)st1.push({tx:'الآحاد طلعت أكبر من '+N(9)+'، فنكتب '+N(s1%10)+' ونحمل '+N(1)+' على العشرات.'});
+    st1.push({tx:'العشرات:',eq:[N(ta)+' + '+N(tb)+(carry?' + '+N(1):'')+' = '+N(ta+tb+carry)]});
+    st1.push({tx:'الناتج:',eq:[N(a+b)]});
+    return {q:p.q,steps:st1};
+  }
+  if(op==='−'){
+    var st2=[];
+    st2.push({tx:'نفكك العددين بالمكان:',eq:[N(a)+' = '+N(ta*10)+' + '+N(ua),N(b)+' = '+N(tb*10)+' + '+N(ub)]});
+    if(ua>=ub){
+      st2.push({tx:'الآحاد:',eq:[N(ua)+' − '+N(ub)+' = '+N(ua-ub)]});
+      st2.push({tx:'العشرات:',eq:[N(ta)+' − '+N(tb)+' = '+N(ta-tb)]});
+    } else {
+      st2.push({tx:'الآحاد '+N(ua)+' أصغر من '+N(ub)+'، فبنستلف '+N(1)+' من العشرات فتبقى '+N(ua+10)+'.'});
+      st2.push({tx:'الآحاد:',eq:[N(ua+10)+' − '+N(ub)+' = '+N(ua+10-ub)]});
+      st2.push({tx:'العشرات بعد الاستلاف:',eq:[N(ta-1)+' − '+N(tb)+' = '+N(ta-1-tb)]});
+    }
+    st2.push({tx:'الناتج:',eq:[N(a-b)]});
+    return {q:p.q,steps:st2};
+  }
+  if(op==='×'){
+    return {q:p.q,steps:[
+      {tx:'الضرب جمع متكرر: العدد '+N(a)+' متكرر '+N(b)+' مرات.',eq:[N(a)+' × '+N(b)]},
+      {tx:'نجمع:',eq:[N(a)+' + '+N(a)+(b>2?' + '+N(a)+' …':'')]},
+      {tx:'الناتج:',eq:[N(a*b)]}
+    ]};
+  }
+  return {q:p.q,steps:[
+    {tx:'القسمة عكس الضرب، فبندور على رقم لو ضربناه في '+N(b)+' يطلع '+N(a)+'.'},
+    {tx:'نجرب:',eq:[N(b)+' × '+N(p.a)+' = '+N(a)]},
+    {tx:'الناتج:',eq:[N(p.a)]}
+  ]};
+}
+
+/* ==== src/data-topics-1.js ==== */
+/* مواضيع مدمجة — رياض أطفال وابتدائي */
+var TOPICS=[
+{st:'KG',sb:'arabic',id:'letters',t:'الحروف العربية من أ إلى ي',kind:'letters',d:'حرف في صفحة: شكله وأشكاله وكلماته وتدريب كتابة'},
+{st:'KG',sb:'math',id:'numbers',t:'الأرقام من ٠ إلى ٢٠',kind:'numbers',d:'رقم في صفحة: شكله واسمه وعدّ وتدريب كتابة'},
+{st:'KG',sb:'english',id:'abc',t:'حروف الإنجليزي A – Z',kind:'english',d:'حرف وكلمة وصورة بالخط'},
+{st:'KG',sb:'general',id:'colors',t:'الألوان',kind:'concept',d:'أسماء الألوان ومعانيها',
+ c:[['الأحمر','لون الدم والطماطم والتفاحة.'],
+    ['الأزرق','لون السماء والبحر.'],
+    ['الأصفر','لون الشمس والليمون.'],
+    ['الأخضر','لون العشب والورق.'],
+    ['الأسود','لون الليل والفحم.'],
+    ['الأبيض','لون اللبن والقطن.'],
+    ['البرتقالي','بين الأحمر والأصفر، لون البرتقال.'],
+    ['البني','لون الشوكولاتة وجذع الشجرة.']],
+ q:[['إيه لون السماء؟','أزرق.'],['إيه لون العشب؟','أخضر.'],['إيه لون الموزة؟','أصفر.'],['إيه لون اللبن؟','أبيض.'],['لو خلطنا أحمر وأصفر يطلع إيه؟','برتقالي.'],['إيه لون الفحم؟','أسود.']]},
+{st:'KG',sb:'general',id:'shapes',t:'الأشكال',kind:'concept',d:'أشكال بسيطة حولنا',
+ c:[['الدائرة','شكل مستدير مفيش فيه زوايا، زي الكورة والعجلة.'],
+    ['المربع','أربع أضلاع متساوية وأربع زوايا.'],
+    ['المثلث','ثلاثة أضلاع وثلاث زوايا.'],
+    ['المستطيل','أربع أضلاع، كل ضلعين متقابلين متساويين.'],
+    ['النجمة','شكل بيتعمل من خمس خطوط متقاطعة.']],
+ q:[['الشكل اللي زي الكورة اسمه إيه؟','دائرة.'],['المربع له كام ضلع؟','أربعة.'],['المثلث له كام زاوية؟','ثلاثة.'],['الباب غالباً شكله إيه؟','مستطيل.']]},
+{st:'KG',sb:'general',id:'family',t:'أفراد الأسرة',kind:'concept',d:'أسماء أهل البيت',
+ c:[['أبي','اللي بيشتغل عشان البيت.'],
+    ['أمي','اللي بتهتم بالبيت والأولاد.'],
+    ['أخي','ولد في نفس البيت.'],
+    ['أختي','بنت في نفس البيت.'],
+    ['جدي','أبو أبي أو أبو أمي.'],
+    ['جدتي','أم أبي أو أم أمي.']],
+ q:[['مين أبو أبوك؟','جدي.'],['مين أمك؟','أمي.'],['أخوك الكبير مين؟','أخي.']]},
+{st:'KG',sb:'general',id:'animals',t:'الحيوانات وأصواتها',kind:'concept',d:'حيوانات حوالينا',
+ c:[['القطة','بتقول مياو، وبتحب اللبن.'],
+    ['الكلب','بيقول هاو هاو، وبيساعد في الحراسة.'],
+    ['البقرة','بتقول موو، وبتدينا لبن.'],
+    ['الديك','بيصحي الناس بالصبح بكوكوكو.'],
+    ['الحصان','بينهق، وبيجري بسرعة.'],
+    ['الخروف','بيقول ماع، وشعره صوف.']],
+ q:[['مين اللي بيدينا اللبن؟','البقرة.'],['القطة بتقول إيه؟','مياو.'],['مين بيصحّي الناس الصبح؟','الديك.']]},
+{st:'KG',sb:'general',id:'fruits',t:'الفواكه',kind:'concept',d:'فواكه وألوانها',
+ c:[['التفاحة','فاكهة حمرا أو خضرا، فيها فيتامين.'],
+    ['الموزة','فاكهة صفرا، سهلة التقشير.'],
+    ['العنب','حبوب صغيرة في عنقود.'],
+    ['البرتقال','فاكهة برتقالية فيها فيتامين سي.'],
+    ['البطيخ','فاكهة كبيرة حمرا من جوه.'],
+    ['الفراولة','فاكهة حمرا صغيرة بحبوب على سطحها.']],
+ q:[['إيه لون الموزة؟','أصفر.'],['إيه الفاكهة اللي من جوه حمرا؟','البطيخ.'],['إيه الفاكهة اللي فيها فيتامين سي؟','البرتقال.']]},
+{st:'P',sb:'arabic',id:'words',t:'الكلمات والقراءة',kind:'words',d:'كلمات مصنفة بالحركات والقراءة'},
+{st:'P',sb:'arabic',id:'harakat',t:'الحركات والمدود',kind:'concept',d:'فتحة وضمة وكسرة وسكون ومد',
+ c:[['الفتحة','شرطة صغيرة فوق الحرف، بتخلي الحرف ينطق (أَ) زي: كَتَبَ.'],
+    ['الضمة','واو صغيرة فوق الحرف (أُ) زي: كُتُب.'],
+    ['الكسرة','شرطة صغيرة تحت الحرف (إِ) زي: كِتَاب.'],
+    ['السكون','دايرة صغيرة فوق الحرف، الحرف ينطق ساكن زي: مَدْرَسَة.'],
+    ['المد بالألف','ألف بعد الفتحة بتطوّل الصوت: كَاتِب.'],
+    ['المد بالواو','واو بعد الضمة: يَقُول.'],
+    ['المد بالياء','ياء بعد الكسرة: كَبِير.']],
+ q:[['إيه الحركة اللي فوق الحرف زي الشرطة؟','الفتحة.'],['إيه الحركة اللي شكلها زي الواو الصغيرة؟','الضمة.'],['إيه اللي بيطوّل الصوت بالألف؟','المد بالألف.'],['في كلمة «كَتَبَ» إيه حركة التاء؟','فتحة.']]},
+{st:'P',sb:'math',id:'math',t:'تمارين حساب',kind:'math',d:'جمع وطرح وضرب حسب الصف'},
+{st:'P',sb:'math',id:'fractions',t:'الكسور البسيطة',kind:'concept',d:'نصف وربع وثلث',
+ c:[['الكسر','جزء من شيء كامل، بيتكتب بسط فوق ومقام تحت.'],
+    ['النصف','١/٢ يعني الشيء اتقسم جزئين متساويين وأخدنا جزء.'],
+    ['الربع','١/٤ يعني أربع أجزاء متساوية وأخدنا جزء.'],
+    ['الثلث','١/٣ يعني تلات أجزاء متساوية وأخدنا جزء.'],
+    ['البسط','الرقم اللي فوق، بيقولنا أخدنا كام جزء.'],
+    ['المقام','الرقم اللي تحت، بيقولنا اتقسم كام جزء.']],
+ q:[['نصف التفاحة يعني اتقسمت كام جزء؟','جزئين.'],['في ٣/٤ إيه المقام؟','٤.'],['إيه الكسر اللي معناه جزء من تلاتة؟','١/٣.'],['ربع الكيكة يعني كام جزء؟','أربعة.']]},
+{st:'P',sb:'english',id:'abc',t:'حروف الإنجليزي A – Z',kind:'english',d:'حرف وكلمة وترجمة'},
+{st:'P',sb:'english',id:'firstwords',t:'أول ١٠٠ كلمة إنجليزي',kind:'words',d:'كلمات شائعة بالمعنى',en:true},
+{st:'P',sb:'science',id:'living',t:'الكائنات الحية وغير الحية',kind:'concept',d:'الفرق بينهم',
+ c:[['الكائن الحي','بياكل، بيشرب، بيتنفس، بينمو، وبيتكاثر زي الإنسان والنبات والحيوان.'],
+    ['غير الحي','مش بياكل ولا بينمو زي الصخر والكرسي.'],
+    ['النبات','كائن حي بيصنع غذاءه بنفسه من ضوء الشمس.'],
+    ['النمو','زيادة في الحجم مع الوقت.'],
+    ['التكاثر','إنتاج كائنات جديدة من نفس النوع.']],
+ q:[['الكرسي كائن حي؟','لأ، غير حي.'],['إيه اللي بيعمل غذاءه من ضوء الشمس؟','النبات.'],['اذكر حاجتين بيعملهم الكائن الحي.','بياكل وبينمو (أو بيتنفس).']]},
+{st:'P',sb:'science',id:'plant',t:'أجزاء النبات',kind:'concept',d:'الجذر والساق والورقة والزهرة',
+ c:[['الجذر','بيثبّت النبات في الأرض وبيشرب الماء والأملاح.'],
+    ['الساق','بينقل الماء والغذاء وبيشيل الورق.'],
+    ['الورقة','فيها الكلوروفيل اللي بيصنع الغذاء بضوء الشمس.'],
+    ['الزهرة','جزء التكاثر، منها بتتكون الثمرة والبذرة.'],
+    ['البذرة','منها بيطلع نبات جديد.']],
+ q:[['إيه اللي بيشرب الماء من الأرض؟','الجذر.'],['فين بيصنع النبات غذاءه؟','في الورقة.'],['إيه وظيفة الزهرة؟','التكاثر وتكوين الثمرة.']]},
+{st:'P',sb:'science',id:'water',t:'الماء وحالاته',kind:'concept',d:'صلب وسائل وغاز',
+ c:[['الحالة السائلة','الماء اللي بنشربه، بياخد شكل الإناء.'],
+    ['الحالة الصلبة','التلج، ليه شكل ثابت.'],
+    ['الحالة الغازية','بخار الماء، بيطلع من الماء السخن.'],
+    ['التبخر','تحول الماء لبخار بالحرارة.'],
+    ['التكاثف','تحول البخار لماء سائل بالبرودة، زي قطرات على الكوب.'],
+    ['التجمد','تحول الماء لتلج عند صفر درجة.']],
+ q:[['إيه اسم تحول الماء لبخار؟','التبخر.'],['القطرات على الكوب البارد سببها إيه؟','التكاثف.'],['الماء بيتجمد عند كام درجة؟','صفر مئوية.']]},
+{st:'P',sb:'science',id:'food',t:'الغذاء الصحي',kind:'concept',d:'إيه اللي نفيد بيه جسمنا',
+ c:[['البروتين','في اللحم والبيض واللبن، بيبني الجسم.'],
+    ['الكربوهيدرات','في الخبز والأرز، بتدي طاقة.'],
+    ['الفيتامينات','في الفواكه والخضار، بتحمي من الأمراض.'],
+    ['الماء','٦ لـ٨ أكواب في اليوم.'],
+    ['الإفطار','أهم وجبة، بتدي طاقة لبداية اليوم.'],
+    ['السكريات الزيادة','بتضر الأسنان وتسبب زيادة وزن.']],
+ q:[['إيه اللي بيبني الجسم؟','البروتين.'],['إيه مصدر الطاقة السريع؟','الكربوهيدرات.'],['كام كوب ماء في اليوم تقريباً؟','٦ لـ٨.']]},
+{st:'P',sb:'science',id:'electric',t:'الكهرباء البسيطة',kind:'concept',d:'الدائرة والمصباح',
+ c:[['الدائرة الكهربائية','مسار مغلق بيمشي فيه التيار.'],
+    ['البطارية','مصدر الطاقة الكهربية.'],
+    ['المصباح','بيضيء لما التيار يعدي فيه.'],
+    ['المفتاح','بيفتح أو بيقفل الدائرة.'],
+    ['الموصل','معدن بيوصل الكهرباء زي النحاس.'],
+    ['العازل','مادة مش بتوصل الكهرباء زي البلاستيك.']],
+ q:[['إيه اللي بيفتح ويقفل الدائرة؟','المفتاح.'],['إيه مصدر الطاقة في الدائرة البسيطة؟','البطارية.'],['البلاستيك موصل ولا عازل؟','عازل.']]},
+{st:'P',sb:'social',id:'egypt',t:'مصر وموقعها',kind:'concept',d:'موقع مصر وأهميته',
+ c:[['موقع مصر','شمال شرق أفريقيا، بين قارتين أفريقيا وآسيا.'],
+    ['البحر المتوسط','في الشمال.'],
+    ['البحر الأحمر','في الشرق.'],
+    ['قناة السويس','بتربط البحر المتوسط بالبحر الأحمر.'],
+    ['الدلتا','شمال مصر، أرض خصبة بين فرعي النيل.'],
+    ['الصحراء الغربية والشرقية','أكبر مساحة من مصر صحراء.']],
+ q:[['مصر بين قارتين إيه هما؟','أفريقيا وآسيا.'],['إيه البحر اللي في شمال مصر؟','المتوسط.'],['قناة السويس بتربط إيه بإيه؟','المتوسط بالأحمر.'],['فين الدلتا؟','شمال مصر.']]},
+{st:'P',sb:'social',id:'nile',t:'نهر النيل',kind:'concept',d:'أهمية النيل لمصر',
+ c:[['النيل','أطول أنهار العالم، بيعدي مصر من الجنوب للشمال.'],
+    ['الروافد','النيل الأزرق والنيل الأبيض.'],
+    ['السد العالي','بيحجز مياه النيل ويحمي من الفيضان.'],
+    ['الفيضان','ارتفاع منسوب المياه في موعده.'],
+    ['الزراعة','أغلب زراعة مصر على مياه النيل.']],
+ q:[['النيل بيعدي مصر في أي اتجاه؟','من الجنوب للشمال.'],['إيه اللي بيحمي مصر من الفيضان؟','السد العالي.'],['إيه أهمية النيل للزراعة؟','بيروي الأراضي الزراعية.']]}
+];
+
+/* ==== src/data-topics-2.js ==== */
+/* مواضيع مدمجة — إعدادي وثانوي ومدرسين وعام */
+var TOPICS2=[
+{st:'M',sb:'arabic',id:'mobtada',t:'المبتدأ والخبر',kind:'concept',d:'الجملة الاسمية',
+ c:[['الجملة الاسمية','جملة تبدأ باسم، وبتتكون من مبتدأ وخبر.'],
+    ['المبتدأ','اسم مرفوع في أول الجملة، بنتكلم عنه.'],
+    ['الخبر','اللي بيكمّل معنى المبتدأ، ومرفوع كمان.'],
+    ['خبر مفرد','كلمة واحدة زي: الطالبُ مجتهدٌ.'],
+    ['خبر جملة','جملة زي: الطالبُ يذاكرُ دروسه.'],
+    ['خبر شبه جملة','جار ومجرور أو ظرف زي: الكتابُ على المكتب.']],
+ q:[['إيه إعراب «الطالبُ» في «الطالبُ مجتهدٌ»؟','مبتدأ مرفوع.'],['إيه أنواع الخبر؟','مفرد وجملة وشبه جملة.'],['«الكتابُ على المكتب» الخبر إيه؟','شبه جملة (جار ومجرور).'],['الجملة الاسمية بتبدأ بإيه؟','باسم.']]},
+{st:'M',sb:'arabic',id:'fail',t:'الفاعل والمفعول به',kind:'concept',d:'إعراب الفعل والفاعل',
+ c:[['الفعل','كلمة بتدل على حدث مرتبط بزمن.'],
+    ['الفاعل','اللي عمل الفعل، ومرفوع دايماً.'],
+    ['المفعول به','اللي وقع عليه الفعل، ومنصوب.'],
+    ['الفعل اللازم','مش بينصب مفعول به زي: جلسَ.'],
+    ['الفعل المتعدي','بينصب مفعول به زي: كتبَ الدرسَ.']],
+ q:[['إيه إعراب الفاعل؟','مرفوع.'],['إعراب المفعول به؟','منصوب.'],['«كتبَ الطالبُ الدرسَ» المفعول إيه؟','الدرسَ.'],['جلسَ فعل لازم ولا متعدي؟','لازم.']]},
+{st:'M',sb:'arabic',id:'hamza',t:'همزة القطع وهمزة الوصل',kind:'concept',d:'الفرق والكتابة',
+ c:[['همزة القطع','بتتنطق دايماً في أول الكلام وفي وسطه، وتتكتب (أ) زي: أحمد، أخذ.'],
+    ['همزة الوصل','بتتنطق في أول الكلام وتسقط في الوصل، وتتكتب (ا) زي: اكتب، استمع.'],
+    ['القاعدة','لو قدرت تحط واو أو فاء قبل الكلمة ونطقت الهمزة فهي قطع، ولو اختفت فهي وصل.'],
+    ['أمثلة وصل','استخرج، انطلق، ابن، امرأة.']],
+ q:[['همزة «اكتب» قطع ولا وصل؟','وصل.'],['همزة «أحمد»؟','قطع.'],['إيه اختبار همزة القطع؟','تحط واو أو فاء قبلها وتنطقها، لو ظهرت فهي قطع.']]},
+{st:'M',sb:'math',id:'math',t:'تمارين رياضيات',kind:'math',d:'حساب ومعادلات بسيطة حسب الصف'},
+{st:'M',sb:'english',id:'present',t:'المضارع البسيط',kind:'concept',d:'Present Simple',
+ c:[['الاستخدام','للعادات والحقائق: I go to school every day.'],
+    ['الفاعل المفرد','بنضيف s للفعل: He plays.'],
+    ['النفي','don\'t / doesn\'t + المصدر: She doesn\'t like tea.'],
+    ['السؤال','Do / Does في الأول: Does he work?'],
+    ['ظروف التكرار','always, usually, often, sometimes, never.']],
+ q:[['إيه الفعل الصح مع He في المضارع البسيط؟','بياخد s.'],['نفي She؟','doesn\'t + مصدر.'],['إيه أداة السؤال مع They؟','Do.']]},
+{st:'M',sb:'science',id:'cell',t:'الخلية',kind:'concept',d:'وحدة بناء الكائن الحي',
+ c:[['الخلية','أصغر وحدة بناء ووظيفة في الكائن الحي.'],
+    ['الغشاء البلازمي','بيحيط بالخلية وبيتحكم في دخول وخروج المواد.'],
+    ['السيتوبلازم','سائل جيلاتيني فيه باقي الأجزاء.'],
+    ['النواة','فيها المادة الوراثية وبتحكم في نشاط الخلية.'],
+    ['الميتوكوندريا','بتنتج الطاقة من الغذاء.'],
+    ['البلاستيدات الخضراء','في الخلية النباتية بس، وفيها الكلوروفيل.'],
+    ['الجدار الخلوي','غلاف صلب حوالين الخلية النباتية.']],
+ q:[['إيه اللي بيحكم نشاط الخلية؟','النواة.'],['إيه الجزء اللي بينتج الطاقة؟','الميتوكوندريا.'],['إيه اللي موجود في الخلية النباتية ومش في الحيوانية؟','البلاستيدات والجدار الخلوي.']]},
+{st:'M',sb:'science',id:'digest',t:'الجهاز الهضمي',kind:'concept',d:'رحلة الطعام',
+ c:[['الهضم','تحويل الطعام لمكونات بسيطة يمتصها الجسم.'],
+    ['الفم','مضغ الطعام وتكسير النشا باللعاب.'],
+    ['المعدة','بتفرم الطعام وبتفرز حمض وإنزيمات.'],
+    ['الأمعاء الدقيقة','فيه بيتم امتصاص معظم الغذاء.'],
+    ['الأمعاء الغليظة','بتمتص الماء وتكوّن الفضلات.'],
+    ['الكبد','بيفرز الصفراء اللي بتساعد هضم الدهون.']],
+ q:[['فين بيتم امتصاص معظم الغذاء؟','الأمعاء الدقيقة.'],['إيه وظيفة الصفراء؟','هضم الدهون.'],['فين بيبدأ هضم النشا؟','الفم.']]},
+{st:'M',sb:'science',id:'force',t:'القوى والحركة',kind:'concept',d:'قوة واتجاه وسرعة',
+ c:[['القوة','مؤثر بيغير حالة الجسم من سكون لحركة أو العكس.'],
+    ['وحدة القوة','النيوتن.'],
+    ['السرعة','المسافة على الزمن، وتُقاس بالمتر لكل ثانية.'],
+    ['التسارع','تغير السرعة على الزمن، ويُقاس بالمتر لكل ثانية مربع.'],
+    ['الاحتكاك','قوة بتقاوم الحركة بين سطحين.'],
+    ['الوزن','قوة جذب الأرض للجسم = الكتلة × ٩٫٨.']],
+ q:[['وحدة قياس القوة؟','النيوتن.'],['إيه اللي بيقاوم الحركة بين سطحين؟','الاحتكاك.'],['إزاي نحسب السرعة؟','المسافة ÷ الزمن.']]},
+{st:'M',sb:'social',id:'surface',t:'سطح مصر ومناخها',kind:'concept',d:'جغرافيا مصر',
+ c:[['وادي النيل','شريط ضيق خصب حوالين النيل.'],
+    ['الدلتا','مثلث خصب شمال القاهرة.'],
+    ['الصحراء الغربية','حوالي تلت مساحة مصر، فيها واحات.'],
+    ['الصحراء الشرقية','فيها جبال وثروات معدنية.'],
+    ['شبه جزيرة سيناء','بين خليجي السويس والعقبة.'],
+    ['المناخ','معتدل على السواحل، حار جاف في الصحراء.']],
+ q:[['إيه أكبر أجزاء مصر مساحة؟','الصحراء الغربية.'],['سيناء بين خليجين إيه هما؟','السويس والعقبة.'],['مناخ السواحل المصرية عامل إزاي؟','معتدل.']]},
+{st:'S',sb:'arabic',id:'balagha',t:'التشبيه والاستعارة',kind:'concept',d:'بلاغة',
+ c:[['التشبيه','مقارنة بين طرفين فيهما صفة مشتركة بأداة زي: الكلمة كالسيف.'],
+    ['أركان التشبيه','المشبه، المشبه به، أداة التشبيه، وجه الشبه.'],
+    ['الاستعارة','تشبيه اتحذف منه أحد طرفيه.'],
+    ['استعارة تصريحية','اتحذف المشبه وصرّح بالمشبه به: رأيت أسداً يخطب.'],
+    ['استعارة مكنية','اتحذف المشبه به وسُبب له شيء من صفاته: تبتسم الأيام.'],
+    ['الكناية','لفظ بيُطلق ويُراد لازم معناه: فلان طويل اليد (قوي).']],
+ q:[['أركان التشبيه كام؟','أربعة.'],['«رأيت أسداً يخطب» إيه نوعها؟','استعارة تصريحية.'],['إيه الفرق بين الاستعارة والكناية؟','الاستعارة تشبيه محذوف الطرف، والكناية لفظ يُراد لازم معناه.'],['«الكلمة كالسيف» أداة التشبيه إيه؟','الكاف.']]},
+{st:'S',sb:'arabic',id:'kana',t:'كان وأخواتها',kind:'concept',d:'النواسخ',
+ c:[['عملها','بترفع المبتدأ (اسمها) وبنتصب الخبر (خبرها).'],
+    ['أخواتها','أصبح، أضحى، أمسى، ظل، بات، صار، ليس، ما زال، ما دام.'],
+    ['مثال','كان الجوُّ جميلاً: الجوُّ اسم كان مرفوع، جميلاً خبر كان منصوب.'],
+    ['ليس','للنفي.'],
+    ['ما زال','لاستمرار الخبر.']],
+ q:[['كان بترفع إيه وتنصب إيه؟','ترفع الاسم وتنصب الخبر.'],['إعراب «جميلاً» في «كان الجو جميلاً»؟','خبر كان منصوب.'],['اذكر تلات من أخوات كان.','أصبح، صار، ليس.']]},
+{st:'S',sb:'math',id:'math',t:'تمارين رياضيات',kind:'math',d:'تمارين حسب الصف'},
+{st:'S',sb:'math',id:'deriv',t:'التفاضل: المشتقة',kind:'concept',d:'مفهوم المشتقة وقواعدها',
+ c:[['المشتقة','معدل التغير في الدالة عند نقطة.'],
+    ['قاعدة القوة','مشتقة س^ن = ن × س^(ن−١).'],
+    ['الثابت','مشتقة أي رقم ثابت = صفر.'],
+    ['الجمع','مشتقة (د + هـ) = مشتقة د + مشتقة هـ.'],
+    ['ميل المماس','المشتقة عند نقطة بتساوي ميل المماس للدالة عندها.'],
+    ['التطبيق','لإيجاد السرعة من دالة الموضع.']],
+ q:[['مشتقة س^٣؟','٣س^٢.'],['مشتقة ٧؟','صفر.'],['المشتقة بتساوي إيه هندسياً؟','ميل المماس.']]},
+{st:'S',sb:'science',id:'newton',t:'الحركة وقوانين نيوتن',kind:'concept',d:'فيزياء',
+ c:[['السرعة','المسافة ÷ الزمن، وتُقاس بالمتر لكل ثانية.'],
+    ['التسارع','تغير السرعة ÷ الزمن، ويُقاس بالمتر لكل ثانية مربع.'],
+    ['القانون الأول','الجسم الساكن يفضل ساكن والمتحرك بسرعة ثابتة يفضل متحرك، إلا لو أثّرت عليه قوة محصلة.'],
+    ['القانون الثاني','القوة المحصلة = الكتلة × التسارع (ق = ك × ت).'],
+    ['القانون الثالث','لكل فعل رد فعل مساوي في المقدار ومضاد في الاتجاه.'],
+    ['الوزن','قوة جذب الأرض للجسم، وحدتها النيوتن.']],
+ q:[['نص القانون الثاني؟','ق = ك × ت.'],['القانون الأول اسمه إيه؟','قانون القصور الذاتي.'],['وحدة التسارع؟','متر لكل ثانية مربع.'],['إيه الفرق بين الكتلة والوزن؟','الكتلة مقدار المادة (كجم)، والوزن قوة جذب الأرض (نيوتن).']]},
+{st:'S',sb:'science',id:'periodic',t:'الجدول الدوري والروابط',kind:'concept',d:'كيمياء',
+ c:[['الجدول الدوري','ترتيب العناصر تصاعدياً بالعدد الذري، وله دورات ومجموعات.'],
+    ['الفلزات','بتفقد إلكترونات وبتميل للتوصيل.'],
+    ['اللافلزات','بتكسب إلكترونات.'],
+    ['الرابطة الأيونية','انتقال إلكترونات بين فلز ولافلز زي كلوريد الصوديوم.'],
+    ['الرابطة التساهمية','مشاركة إلكترونات بين لافلزين زي الماء.'],
+    ['التكافؤ','عدد الإلكترونات اللي العنصر بيكسبها أو يفقدها أو يشاركها.']],
+ q:[['الجدول الدوري مرتب إزاي؟','تصاعدياً بالعدد الذري.'],['كلوريد الصوديوم رابطته إيه؟','أيونية.'],['الماء رابطته إيه؟','تساهمية.'],['إيه الفلز؟','عنصر بيفقد إلكترونات وبيوصل الكهرباء.']]},
+{st:'S',sb:'science',id:'genetics',t:'الوراثة',kind:'concept',d:'أحياء',
+ c:[['الجين','جزء من DNA بيحمل صفة واحدة.'],
+    ['الكروموسوم','خيط في النواة فيه الجينات، الإنسان عنده ٤٦.'],
+    ['الصفة السائدة','بتظهر لو فيه جين سائد واحد.'],
+    ['الصفة المتنحية','بتحتاج جينين متنحيين عشان تظهر.'],
+    ['مندل','أول من وضع قوانين الوراثة بتجارب على البازلاء.'],
+    ['الميتوزي','انقسام بيعمل خلايا مشابهة للنمو.'],
+    ['الميوزي','انقسام بينتج أمشاج فيها نص عدد الكروموسومات.']],
+ q:[['الإنسان عنده كام كروموسوم؟','٤٦.'],['الصفة المتنحية بتظهر إمتى؟','لما يكون الجينين متنحيين.'],['مين أبو علم الوراثة؟','مندل.'],['الميوزي بينتج إيه؟','أمشاج.']]},
+{st:'T',sb:'general',id:'tplan',t:'بلانر المدرس',kind:'planner',d:'خطط أسبوعية وحصص ومتابعة طلاب'},
+{st:'T',sb:'general',id:'lesson',t:'خطة درس ناجحة',kind:'concept',d:'خطوات تحضير الحصة',
+ c:[['الهدف','تحديد اللي الطالب لازم يعرفه في آخر الحصة.'],
+    ['التمهيد','سؤال أو نشاط بيشد انتباه الطلاب.'],
+    ['الشرح','تقديم الفكرة في خطوات صغيرة مع أمثلة.'],
+    ['التدريب','الطلاب يطبقوا لوحدهم وأنت بتتابع.'],
+    ['التقويم','أسئلة سريعة تتأكد إن الهدف اتحقق.'],
+    ['الواجب','مهمة قصيرة مرتبطة بالهدف.']],
+ q:[['أول خطوة في خطة الدرس؟','تحديد الهدف.'],['إيه وظيفة التمهيد؟','جذب انتباه الطلاب.'],['إمتى بتقيس إن الهدف اتحقق؟','في التقويم.']]},
+{st:'G',sb:'general',id:'daily',t:'بلانر يومي',kind:'planner',d:'مواعيد ومهام وملاحظات'},
+{st:'G',sb:'general',id:'weekly',t:'بلانر أسبوعي وأهداف',kind:'planner',d:'أسبوع كامل وأهداف شهرية'},
+{st:'G',sb:'general',id:'habits',t:'بناء العادات',kind:'concept',d:'إزاي تثبّت عادة',
+ c:[['العادة','سلوك بيتكرر تلقائياً بعد وقت.'],
+    ['الإشارة','الموقف اللي بيبدأ العادة.'],
+    ['الروتين','الفعل نفسه.'],
+    ['المكافأة','اللي بيخلي المخ يكرر الفعل.'],
+    ['الاستمرارية','أهم من الشدة: ١٠ دقايق كل يوم أفضل من ساعة كل أسبوع.'],
+    ['التتبع','علّم على يوم كل ما تعمل العادة.']],
+ q:[['إيه مكونات العادة؟','إشارة وروتين ومكافأة.'],['إيه الأهم: الاستمرارية ولا الشدة؟','الاستمرارية.'],['إزاي تتابع عادتك؟','بتتبع يومي.']]}
+];
+TOPICS=TOPICS.concat(TOPICS2);
+
+/* ==== src/data-deep.js ==== */
+/* محتوى معمّق للمواد الثانوية والإعدادية: شرح + مثال محلول + تدريب */
+var DEEP={
+newton:[
+ {h:'السرعة',d:'السرعة هي المسافة التي يقطعها الجسم في وحدة الزمن. تُحسب بقسمة المسافة الكلية على الزمن الكلي، وتُقاس بالمتر لكل ثانية. السرعة كمية متجهة، أي أن لها مقدارًا واتجاهًا، ولهذا نفرّق بين السرعة المتوسطة التي تُحسب على الرحلة كلها والسرعة اللحظية التي تُقاس في لحظة معينة. إذا تحرك الجسم في خط مستقيم بسرعة ثابتة فإن المسافة تساوي السرعة مضروبة في الزمن.',
+  ex:['المعطيات: المسافة ١٨٠ مترًا، والزمن ١٢ ثانية.','القانون: السرعة = المسافة ÷ الزمن.','التعويض: ١٨٠ ÷ ١٢ = ١٥.','النتيجة: السرعة = ١٥ مترًا لكل ثانية.'],
+  tr:'قطع عدّاء مسافة ١٠٠ متر في ٢٠ ثانية. احسب سرعته المتوسطة، ثم احسب المسافة التي يقطعها في ٤٥ ثانية إذا حافظ على نفس السرعة.'},
+ {h:'التسارع',d:'التسارع هو معدل تغير السرعة بالنسبة للزمن. يحدث التسارع عندما يتغير مقدار السرعة أو اتجاهها أو الاثنان معًا. يُحسب بقسمة فرق السرعة على الزمن الذي حدث فيه التغير، ويُقاس بالمتر لكل ثانية مربع. إذا كانت السرعة تزيد فالتسارع موجب، وإذا كانت تقل فالتسارع سالب ويسمى تباطؤًا. الجسم الذي يتحرك بسرعة ثابتة في خط مستقيم تسارعه صفر.',
+  ex:['المعطيات: السرعة الابتدائية ٥ م/ث، والنهائية ٢٥ م/ث، والزمن ١٠ ثوانٍ.','القانون: التسارع = (السرعة النهائية − السرعة الابتدائية) ÷ الزمن.','التعويض: (٢٥ − ٥) ÷ ١٠ = ٢٠ ÷ ١٠ = ٢.','النتيجة: التسارع = ٢ متر لكل ثانية مربع.'],
+  tr:'زادت سرعة سيارة من ٨ م/ث إلى ٢٠ م/ث في ٦ ثوانٍ. احسب تسارعها، ثم احسب المسافة المقطوعة خلال هذه الفترة.'},
+ {h:'القانون الأول لنيوتن (القصور الذاتي)',d:'ينص القانون الأول على أن الجسم الساكن يبقى ساكنًا، والجسم المتحرك يبقى متحركًا بسرعة ثابتة في خط مستقيم، ما لم تؤثر عليه قوة محصلة خارجية. تُسمى هذه الخاصية القصور الذاتي، وهي مقاومة الجسم لتغيير حالته الحركية. القصور الذاتي يعتمد على الكتلة، فكلما زادت كتلة الجسم زاد قصوره الذاتي وصعُب تغيير حالته. لهذا نشعر بالميل إلى الأمام عند توقف الأتوبيس فجأة.',
+  ex:['راكب واقف في أتوبيس يتحرك بسرعة ثابتة.','عند الفرملة المفاجئة تبقى جسم الراكب متحركًا للأمام بسبب قصوره الذاتي.','لذلك يميل الراكب للأمام، ولو بدأ الأتوبيس حركته فجأة لمال إلى الخلف.'],
+  tr:'لماذا يجب ربط حزام الأمان؟ اشرح إجابتك باستخدام القانون الأول لنيوتن، واذكر مثالين من حياتك اليومية يظهر فيهما القصور الذاتي.'},
+ {h:'القانون الثاني لنيوتن',d:'ينص القانون الثاني على أن القوة المحصلة المؤثرة على جسم تساوي حاصل ضرب كتلته في تسارعه، أي أن القوة = الكتلة × التسارع. وحدة القوة هي النيوتن، والنيوتن هو القوة التي تعطي كتلة كيلوجرام واحد تسارعًا مقداره متر لكل ثانية مربع. من القانون نلاحظ أن التسارع يتناسب طرديًا مع القوة وعكسيًا مع الكتلة، فالقوة الأكبر تعطي تسارعًا أكبر، والكتلة الأكبر تعطي تسارعًا أقل لنفس القوة.',
+  ex:['المعطيات: الكتلة ٤ كجم، والقوة ١٢ نيوتن.','القانون: التسارع = القوة ÷ الكتلة.','التعويض: ١٢ ÷ ٤ = ٣.','النتيجة: التسارع = ٣ متر لكل ثانية مربع.'],
+  tr:'أثرت قوة مقدارها ٣٠ نيوتن على جسم كتلته ٦ كجم. احسب تسارع الجسم، ولو تضاعفت الكتلة مع بقاء القوة كما هي فماذا يحدث للتسارع؟'},
+ {h:'القانون الثالث لنيوتن',d:'ينص القانون الثالث على أن لكل فعل رد فعل مساويًا له في المقدار ومضادًا له في الاتجاه. القوى دائمًا تحدث في أزواج، وتؤثر كل قوة على جسم مختلف عن الآخر. عندما تدفع الحائط بيدك فإن الحائط يدفعك بقوة مساوية ومضادة، ولهذا لا يتحرك. ومن الأمثلة أيضًا اندفاع الصاروخ للأمام بسبب اندفاع الغازات للخلف، وسباحة الشخص بدفع الماء للخلف.',
+  ex:['لاعب يقفز من قارب صغير على الماء.','يدفع اللاعب القارب للخلف بقوة.','القارب يدفع اللاعب للأمام بقوة مساوية ومضادة، فيتحرك اللاعب للأمام والقارب للخلف.'],
+  tr:'اشرح كيف يتحرك الصاروخ في الفضاء مستعينًا بالقانون الثالث لنيوتن، ولماذا لا تكفي قوة واحدة فقط لتحريك جسم؟'},
+ {h:'الوزن والكتلة',d:'الكتلة مقدار ما يحتويه الجسم من مادة، وتُقاس بالكيلوجرام، وهي ثابتة لا تتغير بتغير المكان. أما الوزن فهو قوة جذب الأرض للجسم، ويُحسب بضرب الكتلة في عجلة الجاذبية الأرضية التي تساوي ٩٫٨ متر لكل ثانية مربع تقريبًا، ويُقاس بالنيوتن. لذلك يكون وزن الجسم على القمر أقل من وزنه على الأرض، بينما تبقى كتلته كما هي دون تغيير.',
+  ex:['المعطيات: الكتلة ٦٠ كجم، وعجلة الجاذبية ٩٫٨.','القانون: الوزن = الكتلة × عجلة الجاذبية.','التعويض: ٦٠ × ٩٫٨ = ٥٨٨.','النتيجة: الوزن = ٥٨٨ نيوتن.'],
+  tr:'جسم كتلته ٢٥ كجم. احسب وزنه على الأرض، ثم احسب وزنه في مكان عجلة الجاذبية فيه ١٫٦ متر لكل ثانية مربع، واذكر ما تغير وما لم يتغير.'}
+],
+deriv:[
+ {h:'معنى المشتقة',d:'المشتقة تقيس معدل تغير الدالة عند نقطة معينة. هندسيًا، المشتقة عند نقطة تساوي ميل المماس لمنحنى الدالة عند تلك النقطة. وفيزيائيًا، إذا كانت الدالة تعبر عن الموضع فإن مشتقتها تعبر عن السرعة. نرمز لمشتقة الدالة ص بالنسبة للمتغير س بالرمز ص́ أو دص/دس. وجود المشتقة عند نقطة يعني أن الدالة متصلة عندها وليس لها انكسار حاد.',
+  ex:['إذا كانت ص = س^٢، فإن ميل المماس عند س = ٣ يساوي ٢ × ٣ = ٦.','معنى ذلك أن قيمة ص تزيد بمعدل ٦ وحدات لكل وحدة زيادة في س عند هذه النقطة.'],
+  tr:'اشرح معنى أن مشتقة دالة عند نقطة تساوي صفرًا، وماذا يعني ذلك للتمثيل البياني للدالة؟'},
+ {h:'قاعدة القوة',d:'إذا كانت الدالة على الصورة ص = س^ن حيث ن عدد حقيقي، فإن مشتقتها تساوي ن × س^(ن−١). نضرب في الأس ثم ننقص الأس واحدًا. تنطبق القاعدة على الأسس الموجبة والسالبة والكسرية. مثال ذلك أن مشتقة س^٣ هي ٣س^٢، ومشتقة س^٥ هي ٥س^٤، ومشتقة س هي ١.',
+  ex:['ص = س^٤','نضرب في الأس: ٤','ننقص الأس واحدًا: س^٣','النتيجة: ص́ = ٤س^٣'],
+  tr:'أوجد مشتقة كل من: س^٦، س^١٠، ثم أوجد مشتقة س^٣ + س^٢.'},
+ {h:'مشتقة الثابت والجمع',d:'مشتقة أي عدد ثابت تساوي صفرًا، لأن قيمة الدالة لا تتغير فتغيرها معدوم. ومشتقة مجموع أو فرق دالتين تساوي مجموع أو فرق مشتقتيهما، أي أننا نشتق كل حد على حدة. هذه القاعدة تجعل اشتقاق كثيرات الحدود سهلًا: نشتق كل حد بقاعدة القوة ثم نجمع النواتج ونرتبها.',
+  ex:['ص = ٣س^٢ + ٥س − ٧','مشتقة ٣س^٢ هي ٦س','مشتقة ٥س هي ٥','مشتقة ٧ هي صفر','النتيجة: ص́ = ٦س + ٥'],
+  tr:'أوجد مشتقة: ٢س^٣ − ٤س + ٩، ثم أوجد قيمة المشتقة عند س = ١.'},
+ {h:'تطبيق: السرعة من الموضع',d:'إذا كان موضع جسم يتحرك في خط مستقيم معطى بدالة في الزمن، فإن سرعته اللحظية تساوي مشتقة دالة الموضع بالنسبة للزمن. وإذا اشتققنا دالة السرعة حصلنا على التسارع. هذا التطبيق يوضح كيف تُستخدم المشتقة لوصف الحركة بدقة في أي لحظة، وليس فقط حساب السرعة المتوسطة.',
+  ex:['الموضع: ف = ٣ن^٢ + ٢ن','السرعة = مشتقة ف بالنسبة للزمن','= ٦ن + ٢','عند ن = ٢ ثانية: السرعة = ٦ × ٢ + ٢ = ١٤ مترًا لكل ثانية'],
+  tr:'موضع جسم يُعطى بالعلاقة ف = ٢ن^٢ + ٥ن. أوجد سرعته عند ن = ٣ ثوانٍ، ثم أوجد تسارعه.'},
+ {h:'ميل المماس',d:'لإيجاد معادلة المماس لمنحنى عند نقطة، نحسب المشتقة أولًا ثم نعوض بإحداثي س للنقطة لنحصل على الميل، ثم نستخدم صيغة معادلة المستقيم. المماس يلامس المنحنى عند نقطة واحدة، وميله يساوي المشتقة عندها. هذا مهم في تطبيقات كثيرة مثل حساب معدلات التغير وميل المنحنيات.',
+  ex:['ص = س^٢ + ٣س عند س = ١','ص́ = ٢س + ٣','الميل عند س = ١ هو ٢ + ٣ = ٥','قيمة ص عند س = ١ هي ١ + ٣ = ٤','معادلة المماس: ص − ٤ = ٥(س − ١)'],
+  tr:'أوجد معادلة المماس لمنحنى ص = س^٢ عند النقطة (٢، ٤).'}
+]
+};
+(function(){
+  Object.keys(DEEP).forEach(function(id){
+    for(var i=0;i<TOPICS.length;i++){
+      if(TOPICS[i].id===id){
+        TOPICS[i].c=DEEP[id].map(function(o){return [o.h,o.d,o.ex||[],o.tr||'']});
+        TOPICS[i].deep=true;
+      }
+    }
+  });
+})();
+
+/* ==== src/data-deep2.js ==== */
+/* تعميق: كيمياء وأحياء */
+var DEEP2={
+periodic:[
+ {h:'الجدول الدوري',d:'الجدول الدوري ترتيب للعناصر تصاعديًا حسب العدد الذري، وهو عدد البروتونات في نواة العنصر. الصفوف الأفقية تسمى دورات وعددها سبعة، والأعمدة الرأسية تسمى مجموعات وعددها ثمانية عشر. عناصر المجموعة الواحدة تتشابه في خواصها الكيميائية لأن لها نفس عدد إلكترونات المستوى الأخير. موقع العنصر في الجدول يحدد خواصه وسلوكه في التفاعلات.',
+  ex:['عنصر عدده الذري ١١.','التوزيع الإلكتروني: ٢، ٨، ١.','لديه ثلاثة مستويات، إذن يقع في الدورة الثالثة.','لديه إلكترون واحد في المستوى الأخير، إذن يقع في المجموعة الأولى.','النتيجة: العنصر هو الصوديوم، في الدورة الثالثة والمجموعة الأولى.'],
+  tr:'عنصر عدده الذري ١٧. اكتب توزيعه الإلكتروني، ثم حدد دورته ومجموعته، واذكر هل هو فلز أم لافلز.'},
+ {h:'الفلزات واللافلزات',d:'الفلزات عناصر تفقد إلكترونات عند التفاعل، وهي لامعة وموصلة للحرارة والكهرباء وقابلة للطرق والسحب، ومعظمها صلب في درجة حرارة الغرفة ما عدا الزئبق. أما اللافلزات فتميل إلى كسب الإلكترونات، وهي رديئة التوصيل وقد تكون غازية أو صلبة هشة. بينهما مجموعة أشباه الفلزات التي تجمع بعض خواص الاثنين مثل السيليكون، وتُستخدم في صناعة أشباه الموصلات.',
+  ex:['الصوديوم عنصر فلزي، لأنه يفقد إلكترونًا ويتحول إلى أيون موجب.','الكلور عنصر لافلزي، لأنه يكسب إلكترونًا ويتحول إلى أيون سالب.','اتحادهما ينتج ملح الطعام.'],
+  tr:'صنّف العناصر الآتية إلى فلزات ولافلزات: الحديد، الأكسجين، النحاس، الكبريت، السيليكون، ثم اذكر سببًا واحدًا لكل تصنيف.'},
+ {h:'الرابطة الأيونية',d:'الرابطة الأيونية تنشأ بين فلز ولافلز عن طريق انتقال إلكترونات من الفلز إلى اللافلز. يفقد الفلز إلكترونات فيصبح أيونًا موجبًا، ويكتسب اللافلز إلكترونات فيصبح أيونًا سالبًا، ثم يتجاذب الأيونان بقوة كهربائية وينشأ مركب أيوني. المركبات الأيونية صلبة في العادة، ولها درجات انصهار عالية، وتوصل الكهرباء عند إذابتها في الماء.',
+  ex:['الصوديوم عدده الذري ١١، يفقد إلكترونًا واحدًا فيصبح أيونًا موجبًا.','الكلور عدده الذري ١٧، يكسب إلكترونًا واحدًا فيصبح أيونًا سالبًا.','الأيون الموجب والأيون السالب يتجاذبان ويكوّنان كلوريد الصوديوم.'],
+  tr:'اشرح بالخطوات كيف تتكون رابطة في كلوريد الماغنسيوم، مع العلم أن الماغنسيوم يفقد إلكترونين والكلور يحتاج إلكترونًا واحدًا.'},
+ {h:'الرابطة التساهمية',d:'الرابطة التساهمية تنشأ بين ذرتين لافلزيتين تتشاركان في زوج أو أكثر من الإلكترونات، فلا تفقد أي ذرة إلكتروناتها تمامًا ولا تكسبها، بل يشتركان فيها. تنتج عن ذلك جزيئات مثل الماء والغازات مثل الهيدروجين والأكسجين. المركبات التساهمية عادة غازات أو سوائل أو مواد صلبة هشة، ولا توصل الكهرباء لأنها لا تحتوي أيونات حرة.',
+  ex:['ذرة الأكسجين تحتاج إلكترونين لتكمل مستواها الأخير.','كل ذرة هيدروجين تحتاج إلكترونًا واحدًا.','يشارك الأكسجين مع ذرتي هيدروجين بأربعة إلكترونات فينتج جزيء الماء.'],
+  tr:'اشرح كيف تتكون رابطة في جزيء الميثان، ثم قارن بين الرابطة التساهمية والرابطة الأيونية في نقطة واحدة.'},
+ {h:'التكافؤ والصيغة الكيميائية',d:'التكافؤ هو عدد الإلكترونات التي يفقدها العنصر أو يكسبها أو يشاركها عند تكوين الرابطة. الصيغة الكيميائية تعبر عن نوع الذرات وعددها في المركب، وتُكتب بحيث تتوازن تكافؤات العناصر: تكافؤ العنصر الأول مضروبًا في عدده يساوي تكافؤ الثاني مضروبًا في عدده. فهم التكافؤ يجعل كتابة الصيغ وتسمية المركبات أمرًا منظمًا لا حفظًا.',
+  ex:['الكالسيوم تكافؤه ٢، والكلور تكافؤه ١.','نأخذ ذرتين كلور مقابل ذرة كالسيوم ليتوازن التكافؤ.','الصيغة: CaCl٢.'],
+  tr:'اكتب الصيغة الكيميائية لأكسيد الماغنسيوم علمًا بأن تكافؤ الماغنسيوم ٢ وتكافؤ الأكسجين ٢، ثم اكتب صيغة كبريتيد الصوديوم إذا كان تكافؤ الكبريت ٢ وتكافؤ الصوديوم ١.'}
+],
+genetics:[
+ {h:'الجين والكروموسوم',d:'الجين جزء من الحمض النووي DNA يحمل معلومات صفة واحدة مثل لون العين أو شكل البذرة. تترتب الجينات في خيوط طويلة تسمى الكروموسومات الموجودة داخل النواة. يحتوي جسم الإنسان على ٤٦ كروموسومًا في كل خلية جسمية، مرتبة في ٢٣ زوجًا، ويأتي نصفها من الأب ونصفها من الأم. أي تغير في ترتيب الجينات أو عدد الكروموسومات قد يؤدي إلى صفة غير طبيعية.',
+  ex:['كل خلية جسمية في الإنسان تحتوي ٤٦ كروموسومًا.','تنتج الأمشاج بالانقسام الميوزي فتحتوي على ٢٣ كروموسومًا فقط.','عند الإخصاب يجتمع ٢٣ من الأب و٢٣ من الأم فيصبح المجموع ٤٦.'],
+  tr:'اشرح لماذا تحتوي الأمشاج على نصف عدد الكروموسومات، وماذا يحدث لو احتفظت بالعدد الكامل؟'},
+ {h:'الصفة السائدة والمتنحية',d:'لكل صفة جينان، واحد من الأب وواحد من الأم. الصفة السائدة هي التي تظهر إذا وجد جين سائد واحد على الأقل، ويُرمز لها بحرف كبير. أما الصفة المتنحية فلا تظهر إلا إذا كان الجينان متنحيين، ويُرمز لها بحرف صغير. يمكن التنبؤ بنسب ظهور الصفات في الأبناء باستخدام مربع بانيت الذي يوزع الجينات المحتملة من الأبوين.',
+  ex:['الأب هجين لجين الطول: Tt، والأم هجينة كذلك: Tt.','نوزع الجينات في مربع بانيت فنحصل على: TT وTt وTt وtt.','النتيجة: ٣ نباتات طويلة إلى نبات قصير، أي نسبة ٣ : ١.'],
+  tr:'تزوج شخص هجين لصفة سائدة مع شخص متنحٍ لنفس الصفة. استخدم مربع بانيت لتحديد نسب الأبناء المتوقعة، ثم اذكر نسبة الأفراد الذين تظهر عليهم الصفة المتنحية.'},
+ {h:'قوانين مندل',d:'توصل مندل إلى قوانين الوراثة من تجاربه على نبات البازلاء. القانون الأول هو قانون انعزال الصفات، ويعني أن الجينين المسؤولين عن صفة ينفصلان عند تكوين الأمشاج فيحمل كل مشيج جينًا واحدًا. القانون الثاني هو قانون التوزيع الحر، ويعني أن صفات مختلفة تتوزع بصورة مستقلة عن بعضها عند تكوين الأمشاج. هذان القانونان هما أساس فهم انتقال الصفات عبر الأجيال.',
+  ex:['نبات بازلاء هجين لصفة اللون: Rr.','عند تكوين الأمشاج ينفصل الجينان، فيحمل نصف الأمشاج R والنصف الآخر r.','هذا يفسر ظهور الصفة المتنحية مرة أخرى في الجيل الثاني بنسبة ١ : ٣.'],
+  tr:'اشرح الفرق بين قانون انعزال الصفات وقانون التوزيع الحر، ثم اذكر مثالًا يوضح كل قانون.'},
+ {h:'الحمض النووي DNA',d:'الحمض النووي DNA هو المادة الوراثية التي تحمل تعليمات بناء الجسم ووظائفه. يتكون من سلسلتين ملتفتين حول بعضهما على شكل سلم حلزوني، ووحداته تسمى النيوكليوتيدات وتحتوي على أربع قواعد نيتروجينية. ترتيب هذه القواعد هو الشفرة الوراثية التي تحدد نوع البروتين الذي تصنعه الخلية. أي خطأ في هذا الترتيب قد يغير البروتين ويؤثر في الصفة.',
+  ex:['الشفرة الوراثية تُقرأ في مجموعات من ثلاث قواعد.','كل مجموعة تحدد حمضًا أمينيًا واحدًا.','تتابع الأحماض الأمينية يحدد نوع البروتين ووظيفته في الجسم.'],
+  tr:'اشرح كيف يمكن لخطأ في قاعدة نيتروجينية واحدة أن يغيّر صفة كاملة في الكائن الحي.'},
+ {h:'الميتوزي والميوزي',d:'الميتوزي انقسام تنتج عنه خليتان مشابهتان للخلية الأصلية في عدد الكروموسومات، وهدفه النمو وتعويض الخلايا التالفة. أما الميوزي فهو انقسام ينتج عنه أربع خلايا تحتوي كل منها على نصف عدد الكروموسومات، وهدفه تكوين الأمشاج. الاختلاف في عدد الكروموسومات بين الانقسامين هو ما يحفظ ثبات العدد في النوع عند الإخصاب.',
+  ex:['خلية جسمية بها ٤٦ كروموسومًا تنقسم ميتوزيًا.','تنتج خليتان كل منهما ٤٦ كروموسومًا.','لو انقسمت ميوزيًا لنتجت أربع خلايا كل منها ٢٣ كروموسومًا.'],
+  tr:'قارن بين الميتوزي والميوزي في ثلاث نقاط: عدد الخلايا الناتجة، عدد الكروموسومات، والهدف من الانقسام.'}
+]
+};
+(function(){
+  Object.keys(DEEP2).forEach(function(id){
+    for(var i=0;i<TOPICS.length;i++){
+      if(TOPICS[i].id===id){
+        TOPICS[i].c=DEEP2[id].map(function(o){return [o.h,o.d,o.ex||[],o.tr||'']});
+        TOPICS[i].deep=true;
+      }
+    }
+  });
+})();
+
+/* ==== src/data-deep3.js ==== */
+/* تعميق: علوم إعدادي وابتدائي */
+var DEEP3={
+cell:[
+ {h:'الخلية وحدة بناء الكائن الحي',d:'الخلية هي أصغر وحدة بناء ووظيفة في الكائن الحي، وجميع الأحياء تتكون من خلايا. بعض الكائنات تتكون من خلية واحدة مثل البكتيريا، وبعضها يتكون من ملايين الخلايا مثل الإنسان. كل خلية تقوم بوظائف حيوية: التغذية والتنفس والإخراج والنمو. وتختلف أحجام الخلايا وأشكالها حسب وظيفتها، فخلية العصب طويلة، وخلية الدم الحمراء مستديرة ومسطحة.',
+  ex:['الكائن وحيد الخلية: يقوم بكل الوظائف داخل خلية واحدة.','الكائن متعدد الخلايا: تتخصص كل مجموعة خلايا في وظيفة.','خلية عضلية تنقبض، وخلية عصبية تنقل إشارات.','النتيجة: التخصص هو ما يميز الكائنات متعددة الخلايا.'],
+  tr:'اذكر ثلاثة اختلافات بين الكائن وحيد الخلية والكائن متعدد الخلايا، ثم اشرح لماذا تحتاج الكائنات الكبيرة إلى تخصص الخلايا.'},
+ {h:'الغشاء البلازمي والسيتوبلازم',d:'الغشاء البلازمي غلاف رقيق يحيط بالخلية ويتحكم في دخول وخروج المواد منها وإليها، فهو شبه منفذ يسمح بمرور الماء والمواد الصغيرة. السيتوبلازم سائل جيلاتيني يملأ الخلية وتسبح فيه باقي الأجزاء، وفيه تحدث معظم التفاعلات الكيميائية. المحافظة على الغشاء سليمة ضرورية لبقاء الخلية، لأن تلفه يسمح بخروج محتوياتها ودخول مواد ضارة.',
+  ex:['الغشاء يسمح بدخول الأكسجين والجلوكوز إلى الخلية.','يمنع دخول المواد الضارة الكبيرة.','يسمح بخروج الفضلات وثاني أكسيد الكربون.'],
+  tr:'اشرح ماذا يحدث للخلية لو تلف غشاؤها البلازمي، ثم اذكر وظيفتين للسيتوبلازم.'},
+ {h:'النواة',d:'النواة أكبر جزء في الخلية، وتحيط بها غشاء نووي، وتحتوي على المادة الوراثية DNA التي تحمل تعليمات عمل الخلية. النواة هي مركز التحكم في كل أنشطة الخلية، فهي تحدد نوع البروتينات التي تُصنع ومتى تنقسم الخلية. تحتوي النواة أيضًا على النوية المسؤولة عن تكوين الرايبوسومات. الخلية التي تفقد نواتها لا تستطيع الانقسام وتعيش وقتًا محدودًا.',
+  ex:['المادة الوراثية داخل النواة تحمل شفرة تصنيع البروتين.','النواة ترسل التعليمات إلى السيتوبلازم لتنفيذها.','عند انقسام الخلية تتضاعف المادة الوراثية أولًا ثم تنقسم النواة.'],
+  tr:'لماذا تُعتبر النواة مركز التحكم في الخلية؟ ادعم إجابتك بوظيفتين محددتين تقوم بهما.'},
+ {h:'الميتوكوندريا',d:'الميتوكوندريا عضيات صغيرة تعمل كمراكز الطاقة في الخلية، لأن فيها يتم التنفس الخلوي الذي يحول الغذاء والأكسجين إلى طاقة يستخدمها الجسم. تزيد عددها في الخلايا التي تحتاج طاقة كبيرة مثل خلايا العضلات والكبد. تختلف عن باقي العضيات في أنها تحتوي مادة وراثية خاصة بها، وتُورث من الأم فقط في الإنسان.',
+  ex:['خلية عضلية تحتاج طاقة كبيرة للانقباض.','لذلك تحتوي عددًا كبيرًا من الميتوكوندريا.','خلية جلدية تحتاج طاقة أقل، فتحتوي عددًا أقل.'],
+  tr:'لماذا تحتوي خلايا العضلات على عدد أكبر من الميتوكوندريا مقارنة بخلايا الجلد؟ اشرح العلاقة بين الوظيفة والتركيب.'},
+ {h:'الخلية النباتية والحيوانية',d:'تتشابه الخلية النباتية والحيوانية في الغشاء والسيتوبلازم والنواة والميتوكوندريا، وتختلفان في ثلاثة أمور أساسية: الخلية النباتية لها جدار خلوي صلب من السليلوز يعطيها الشكل الثابت، وفيها بلاستيدات خضراء تحتوي الكلوروفيل لصنع الغذاء بضوء الشمس، وفيها فجوة عصارية كبيرة تخزن الماء والغذاء. أما الخلية الحيوانية فليس لها جدار خلوي ولا بلاستيدات، وفجوها العصارية صغيرة ومتعددة.',
+  ex:['نبات: جدار خلوي + بلاستيدات + فجوة كبيرة.','حيوان: لا جدار ولا بلاستيدات، فجوات صغيرة.','النتيجة: النبات يصنع غذاءه بنفسه، والحيوان يعتمد على غذاء جاهز.'],
+  tr:'اعمل جدولًا تقارن فيه بين الخلية النباتية والخلية الحيوانية في أربعة أوجه، ثم اشرح لماذا لا يحتاج الحيوان إلى بلاستيدات خضراء.'}
+],
+digest:[
+ {h:'الهضم وأنواعه',d:'الهضم هو تحويل الطعام من مواد معقدة كبيرة إلى مواد بسيطة يمكن للجسم امتصاصها والاستفادة منها. يحدث الهضم بطريقتين: هضم ميكانيكي يعتمد على المضغ وحركة العضلات وطحن الطعام دون تغيير تركيبه الكيميائي، وهضم كيميائي يعتمد على الإنزيمات التي تكسر الروابط بين جزيئات الغذاء. يبدأ الهضم في الفم وينتهي في الأمعاء الدقيقة، وبقاياه تخرج من الأمعاء الغليظة.',
+  ex:['تقطيع التفاحة بالمضغ هضم ميكانيكي.','تحويل النشا إلى سكر بإنزيم اللعاب هضم كيميائي.','النتيجة: الهضم الكامل يحتاج النوعين معًا.'],
+  tr:'صنّف كلًا من المضغ وتأثير حمض المعدة على الطعام إلى هضم ميكانيكي أو كيميائي، مع ذكر السبب.'},
+ {h:'الفم والبلعوم والمريء',d:'يبدأ الهضم في الفم حيث يقوم الأسنان بتقطيع الطعام ومضغه، ويختلط الطعام باللعاب الذي يحتوي إنزيم الأميليز الذي يبدأ تكسير النشا إلى سكريات أبسط. ثم يتكون اللقمة وتُدفع إلى البلعوم فالمريء بفعل حركة عضلية تسمى الحركة الدودية. المريء أنبوب عضلي لا يحدث فيه هضم كيميائي، لكنه ينقل الطعام إلى المعدة في ثوانٍ.',
+  ex:['الأسنان تقطع الطعام إلى قطع صغيرة.','اللعاب يرطّبه ويبدأ تكسير النشا.','الحركة الدودية تدفع الطعام إلى المعدة.'],
+  tr:'اشرح دور كل من الأسنان واللعاب والمريء في هضم قطعة خبز، ثم اذكر ماذا يحدث لو توقفت الحركة الدودية.'},
+ {h:'المعدة',d:'المعدة كيس عضلي قابل للتوسع، يدخلها الطعام من المريء فيمزجها بفعل عضلاتها القوية مع العصارة المعدية. العصارة المعدية تحتوي حمض الهيدروكلوريك الذي يقتل الميكروبات ويوفر وسطًا حمضيًا مناسبًا لإنزيم الببسين. الببسين يكسر البروتينات إلى سلاسل أقصر. يبقى الطعام في المعدة من ساعتين إلى أربع ساعات ثم ينتقل إلى الأمعاء الدقيقة.',
+  ex:['انقباض عضلات المعدة يخلط الطعام.','الحمض يقتل الميكروبات ويُنشّط الإنزيم.','الببسين يبدأ تكسير البروتين.'],
+  tr:'ما وظيفة حمض الهيدروكلوريك في المعدة؟ واذكر ضررًا محتملًا يحدث لو زاد إفرازه بشكل مستمر.'},
+ {h:'الأمعاء الدقيقة',d:'الأمعاء الدقيقة أطول جزء في القناة الهضمية، وفيها يتم معظم الهضم الكيميائي وامتصاص الغذاء. تفرز فيها إنزيمات تكمل تكسير النشا والبروتين والدهون، ويصلها عصارة البنكرياس والصفراء من الكبد لمساعدة هضم الدهون. سطحها الداخلي مغطى بالخملات التي تزيد مساحة الامتصاص، وهي مليئة بالشعيرات الدموية التي تنقل الغذاء إلى الدم.',
+  ex:['الغذاء يصل إلى الأمعاء الدقيقة بعد المعدة.','الإنزيمات تكسره إلى جلوكوز وأحماض أمينية وأحماض دهنية.','الخملات تمتصه وتنقله إلى الدم.'],
+  tr:'اشرح كيف يزيد تركيب الأمعاء الدقيقة من كفاءة امتصاص الغذاء، ثم اذكر دور الصفراء في هضم الدهون.'},
+ {h:'الأمعاء الغليظة والكبد',d:'الأمعاء الغليظة تستقبل ما تبقى من الطعام غير المهضوم، فتمتص الماء والأملاح المعدنية، وتجعل الفضلات أكثر صلابة تمهيدًا لخروجها. أما الكبد فهو أكبر غدة في الجسم، ويقوم بوظائف مهمة منها إفراز الصفراء لهضم الدهون، وتخزين الجلوكوز الزائد، والتخلص من المواد السامة. لذلك فإن إصابة الكبد تؤثر في الهضم وفي صحة الجسم كلها.',
+  ex:['الأمعاء الغليظة تمتص الماء من الفضلات.','الكبد يفرز الصفراء التي تستحلب الدهون.','الكبد يخزن الجلوكوز على صورة جليكوجين.'],
+  tr:'اذكر ثلاث وظائف للكبد، ثم اشرح ما يحدث للفضلات لو لم تمتص الأمعاء الغليظة الماء.'}
+],
+force:[
+ {h:'القوة وأنواعها',d:'القوة مؤثر خارجي يغير حالة الجسم من السكون إلى الحركة أو العكس، أو يغير سرعته أو اتجاه حركته، أو يغير شكله. تُقاس القوة بالنيوتن، وهي كمية متجهة لها مقدار واتجاه. من أنواع القوى: قوة الجاذبية التي تجذب الأجسام نحو الأرض، وقوة الاحتكاك التي تقاوم الحركة بين سطحين، وقوة المغناطيس التي تؤثر عن بُعد، وقوة الشد في الحبال والأسلاك.',
+  ex:['دفع عربة ساكنة يجعلها تتحرك: تغيير حالة الحركة.','سحب زنبرك يزيد طوله: تغيير الشكل.','لف الكرة يغير اتجاه حركتها.'],
+  tr:'اذكر ثلاثة آثار مختلفة يمكن أن تحدثها القوة في جسم واحد، واستخدم مثالًا من حياتك اليومية لكل أثر.'},
+ {h:'السرعة',d:'السرعة هي المسافة التي يقطعها الجسم في وحدة الزمن، وتُحسب بقسمة المسافة على الزمن وتُقاس بالمتر لكل ثانية. يمكن أن تكون السرعة منتظمة إذا قطع الجسم مسافات متساوية في أزمنة متساوية، أو غير منتظمة إذا تغيرت. السرعة المتوسطة تُحسب على الرحلة كلها، وهي لا تعني أن الجسم تحرك بهذه السرعة طوال الوقت.',
+  ex:['المعطيات: المسافة ٣٠٠ متر، الزمن ٦٠ ثانية.','القانون: السرعة = المسافة ÷ الزمن.','التعويض: ٣٠٠ ÷ ٦٠ = ٥.','النتيجة: السرعة = ٥ أمتار لكل ثانية.'],
+  tr:'سيارة قطعت ١٥٠ كيلومترًا في ساعتين ونصف. احسب سرعتها المتوسطة، ثم احسب الزمن اللازم لقطع ٦٠ كيلومترًا بنفس السرعة.'},
+ {h:'التسارع',d:'التسارع هو تغير السرعة في وحدة الزمن، ويحدث عند زيادة السرعة أو نقصانها أو تغير اتجاهها. يُحسب بقسمة فرق السرعة على الزمن ويُقاس بالمتر لكل ثانية مربع. التسارع الموجب يعني أن السرعة تزيد، والسالب يعني أنها تقل ويسمى تباطؤًا. الجسم الذي يتحرك بسرعة ثابتة في خط مستقيم تسارعه يساوي صفرًا.',
+  ex:['المعطيات: السرعة الابتدائية ١٠ م/ث، النهائية ٢٢ م/ث، الزمن ٤ ثوانٍ.','القانون: التسارع = (٢٢ − ١٠) ÷ ٤.','التعويض: ١٢ ÷ ٤ = ٣.','النتيجة: التسارع = ٣ أمتار لكل ثانية مربع.'],
+  tr:'بدأت دراجة سرعتها ٢ م/ث وزادت إلى ١٠ م/ث في ٤ ثوانٍ. احسب تسارعها، ثم اذكر ماذا يحدث للتسارع لو زادت الكتلة بنفس القوة.'},
+ {h:'الاحتكاك',d:'الاحتكاك قوة تنشأ بين سطحين متلامسين عند محاولة تحرك أحدهما على الآخر، وهي تعمل دائمًا في اتجاه معاكس للحركة. يفيد الاحتكاك في توقف السيارات عند الفرملة، وفي ثبات أقدامنا على الأرض، وفي إشعال عود الثقاب. لكنه ضار في بعض الأحيان لأنه يسبب تآكل الأجزاء المتحركة وضياع طاقة على صورة حرارة، ولهذا نستخدم الزيوت لتقليله.',
+  ex:['نثر الرمل على أرض مبللة يزيد الاحتكاك فيمنع الانزلاق.','تزييت أجزاء المحرك يقلل الاحتكاك فيقلل التآكل.','النتيجة: الاحتكاك يفيد أو يضر حسب الموقف.'],
+  tr:'اذكر مثالين يفيد فيهما الاحتكاك ومثالين يضر فيهما، ثم اشرح لماذا تضع الشركات الزيوت في محركات السيارات.'},
+ {h:'الوزن والكتلة',d:'الكتلة مقدار ما يحتويه الجسم من مادة وتُقاس بالكيلوجرام، وهي ثابتة في أي مكان. أما الوزن فهو قوة جذب الأرض للجسم، ويُحسب بضرب الكتلة في عجلة الجاذبية، ويُقاس بالنيوتن. لذلك يختلف الوزن من مكان لآخر بينما تبقى الكتلة كما هي. الوزن على القمر يساوي سدس الوزن على الأرض تقريبًا لأن عجلة الجاذبية هناك أقل.',
+  ex:['المعطيات: الكتلة ٥٠ كجم، عجلة الجاذبية ٩٫٨.','القانون: الوزن = الكتلة × عجلة الجاذبية.','التعويض: ٥٠ × ٩٫٨ = ٤٩٠.','النتيجة: الوزن = ٤٩٠ نيوتن.'],
+  tr:'جسم كتلته ٧٠ كجم. احسب وزنه على الأرض، ثم احسب وزنه على القمر إذا كانت عجلة الجاذبية هناك ١٫٦ متر لكل ثانية مربع.'}
+]
+};
+(function(){
+  Object.keys(DEEP3).forEach(function(id){
+    for(var i=0;i<TOPICS.length;i++){
+      if(TOPICS[i].id===id){
+        TOPICS[i].c=DEEP3[id].map(function(o){return [o.h,o.d,o.ex||[],o.tr||'']});
+        TOPICS[i].deep=true;
+      }
+    }
+  });
+})();
+
+/* ==== src/data-deep4.js ==== */
+/* تعميق: عربي إعدادي وثانوي */
+var DEEP4={
+balagha:[
+ {h:'التشبيه وأركانه',d:'التشبيه عقد مقارنة بين طرفين يشتركان في صفة، بأداة تدل على التشابه. أركانه أربعة: المشبه، والمشبه به، وأداة التشبيه مثل الكاف وكأن ومثل، ووجه الشبه وهو الصفة المشتركة. إذا ذُكرت الأداة ووجه الشبه فالتشبيه مرسل مفصل، وإذا حُذفت الأداة فهو مؤكد، وإذا حُذف وجه الشبه فهو مجمل. وإذا حُذفت الأداة ووجه الشبه معًا سمي تشبيهًا بليغًا، وهو أقوى أنواع التشبيه.',
+  ex:['«العلمُ كالنورِ في الهداية»','المشبه: العلم، والمشبه به: النور.','الأداة: الكاف، ووجه الشبه: الهداية.','النوع: تشبيه مرسل مفصل.'],
+  tr:'حلّل التشبيه في قول الشاعر: «كأنّ النجومَ مصابيحُ تُضيء لنا»، ثم بيّن نوعه من حيث ذكر الأداة ووجه الشبه.'},
+ {h:'الاستعارة التصريحية',d:'الاستعارة التصريحية هي تشبيه حُذف منه المشبه وصُرّح بالمشبه به، مع بقاء القرينة التي تدل على المحذوف. فإذا قلنا: «رأيتُ أسدًا يخطب في الناس» فالمقصود رجل شجاع، حُذف الرجل وبقي الأسد. سر جمالها أنها تنقل الصورة إلى الذهن دفعة واحدة، وتمنح المعنى قوة وإيحاءً أكبر من التشبيه المباشر.',
+  ex:['«رأيتُ أسدًا يخطب»','المشبه المحذوف: رجل شجاع.','المشبه به المصرح به: الأسد.','القرينة: يخطب، وهي لا تليق بالأسد الحقيقي.'],
+  tr:'استخرج الاستعارة التصريحية من قول الكاتب: «سالتْ أيدي الكرم في وجه المحتاجين»، وبيّن المشبه المحذوف والقرينة.'},
+ {h:'الاستعارة المكنية',d:'الاستعارة المكنية هي تشبيه حُذف منه المشبه به، وبقيت إحدى صفاته أو أثاره دليلًا عليه. فإذا قلنا: «تبتسم الأيام» فقد شبهنا الأيام بإنسان يبتسم، ثم حذفنا الإنسان وأبقينا الابتسامة. سر جمالها أنها تُضفي الحياة والحركة على الأشياء الجامدة، وتجعل الصورة أكثر تأثيرًا في نفس القارئ.',
+  ex:['«تبتسم الأيامُ»','المشبه: الأيام.','المشبه به المحذوف: الإنسان.','الدليل عليه: الابتسام، وهي صفة إنسانية.'],
+  tr:'اشرح الاستعارة المكنية في قول الشاعر: «وأقبلَ الليلُ يمسحُ عن جبينِ الأرضِ تعبَ النهار»، وحدد المشبه به المحذوف.'},
+ {h:'الكناية',d:'الكناية لفظ يُطلق ويُراد به لازم معناه، مع جواز إرادة المعنى الأصلي. فقولنا: «فلان نقيُّ الثوب» كناية عن البراءة، و«يده مبسوطة» كناية عن الكرم. تختلف عن الاستعارة في أن الاستعارة تعتمد على صورة تشبيه محذوف الطرف، أما الكناية فلا تشبيه فيها أصلًا، بل انتقال من المعنى الظاهر إلى المعنى المراد عن طريق اللزوم. سر جمالها الإيجاز والاحتفاظ بالمعنى مع إثارة الذهن.',
+  ex:['«فلانٌ نقيُّ الثوب»','المعنى الظاهر: نظافة الثوب.','المعنى المراد: البراءة من العيب.','النوع: كناية عن الصفة.'],
+  tr:'فرّق بين الاستعارة والكناية في قولهم: «بينهم جبال من الخلاف» و«فلانٌ طويلُ اليد». ثم بيّن أي التعبيرين استعارة وأيهما كناية.'},
+ {h:'تطبيق على الصور البلاغية',d:'لفهم نص أدبي فهمًا دقيقًا، نبحث أولًا عن الصور التي تربط طرفين: إن ذكر الطرفان بأداة فهو تشبيه، وإن ذكر طرف واحد فقط مع قرينة فهو استعارة، وإن ذكر لازم المعنى دون صورة تشبيه فهو كناية. تحديد النوع يسبق تحديد الجمال، لأن لكل نوع أثرًا مختلفًا في المعنى. كثرة الاستعارات في النص دليل على حيوية اللغة وحضور الخيال.',
+  ex:['«الكتابُ صديقٌ لا يخون» تشبيه بليغ.','«صاح الكتابُ في وجوهنا» استعارة مكنية.','«فلانٌ كثيرُ الرماد» كناية عن الكرم.'],
+  tr:'اقرأ الفقرة الآتية واستخرج منها صورة بلاغية واحدة من كل نوع، ثم اشرح أثرها في المعنى: «كان العلمُ مصباحًا في طريقنا، تتفتح به العقول، ونحن نرى في وجوه معلّمينا بشرى الفجر».'}
+],
+kana:[
+ {h:'عمل كان وأخواتها',d:'كان وأخواتها أفعال ناسخة تدخل على الجملة الاسمية فتغير حكمها: ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها. فجملة «الجوُّ باردٌ» تصبح بعد دخول كان: «كان الجوُّ باردًا». سُميت ناسخة لأنها نسخت حكم المبتدأ والخبر، أي غيّرت إعرابهما. وهي لا تكتفي بالاسم والخبر بل تحتاجهما معًا لتؤدي معناها.',
+  ex:['«الجوُّ باردٌ» مبتدأ وخبر مرفوعان.','دخلت كان: «كان الجوُّ باردًا».','الجوُّ: اسم كان مرفوع.','باردًا: خبر كان منصوب.'],
+  tr:'أدخل كان على الجمل الآتية واضبط الاسم والخبر: «الطالبُ مجتهدٌ»، «الأرضُ خضراءُ»، «المدرسون حاضرون».'},
+ {h:'أخوات كان',d:'لـكان أخوات تعمل عملها، منها ما يدل على وقت محدد مثل أصبح وأضحى وأمسى وظل وبات، ومنها ما يدل على التحول مثل صار، ومنها ما يدل على النفي مثل ليس، ومنها ما يدل على الاستمرار مثل ما زال وما برح وما فتئ وما انفك وما دام. كل هذه الأفعال ترفع الاسم وتنصب الخبر ما دامت شروط عملها متوفرة.',
+  ex:['أصبح: «أصبح الطالبُ نشيطًا».','صار: «صار الماءُ بخارًا».','ليس: «ليس الغنيُّ سعيدًا».','ما زال: «ما زال المطرُ نازلًا».'],
+  tr:'اختر ثلاثًا من أخوات كان وأدخلها على جمل اسمية من عندك، ثم اضبط إعراب الاسم والخبر في كل جملة.'},
+ {h:'إعراب الاسم والخبر',d:'إعراب اسم كان مرفوع دائمًا، وإعراب خبرها منصوب دائمًا، ولا يتغير ذلك بتغير نوع الاسم أو عدده. فتقول: كان الطالبُ مجتهدًا، وكانت الطالبةُ مجتهدةً، وكان الطلابُ مجتهدين. وإذا كان الخبر جملة أو شبه جملة فإنه يكون في محل نصب خبر كان. الضبط الصحيح هو ما يميز الفهم الجيد للنحو.',
+  ex:['كان الطلابُ مجتهدين.','كان: فعل ماض ناقص.','الطلابُ: اسم كان مرفوع بالضمة.','مجتهدين: خبر كان منصوب بالياء لأنه جمع مذكر سالم.'],
+  tr:'أعرب الجملة الآتية إعرابًا كاملًا: «أصبحتِ المدينةُ جميلةً»، ثم بيّن علامة نصب الخبر وسببها.'},
+ {h:'تعدد الخبر وتقديمه',d:'قد يكون لكان أكثر من خبر فيُعرب كل منها خبرًا: «كان زيدٌ كريمًا شجاعًا». وقد يتقدم الخبر على الاسم إذا كان شبه جملة والاسم نكرة: «كان في الدار رجلٌ»، فيكون «في الدار» خبر كان مقدمًا في محل نصب، و«رجلٌ» اسم كان مؤخرًا مرفوعًا. هذا التقديم أسلوب عربي فصيح يخدم المعنى ويحافظ على تنغيم الجملة.',
+  ex:['«كان في الدار رجلٌ».','في الدار: خبر كان مقدم في محل نصب.','رجلٌ: اسم كان مؤخر مرفوع.'],
+  tr:'أعرب: «كان في الحقل فلاحون يعملون»، ثم بيّن نوع الخبر وعلامة إعرابه.'}
+],
+mobtada:[
+ {h:'الجملة الاسمية والمبتدأ',d:'الجملة الاسمية جملة تبدأ باسم، وتتكون من ركنين أساسيين: المبتدأ والخبر. المبتدأ اسم مرفوع نتحدث عنه، ويكون في الأصل معرفة مثل: الطالبُ مجتهدٌ. وقد يكون نكرة إذا وُجد ما يخصصها مثل: رجلٌ كريمٌ جاءنا. المبتدأ لا يحتاج إلى فعل قبله، بل يبدأ به الكلام ويُبنى عليه الخبر.',
+  ex:['«العلمُ نورٌ»','العلمُ: مبتدأ مرفوع بالضمة.','نورٌ: خبر مرفوع بالضمة.','النوع: جملة اسمية.'],
+  tr:'حدد المبتدأ والخبر في الجمل الآتية واضبطهما: «المدرسةُ نظيفةٌ»، «النجاحُ ثمرةُ الجهد»، «في الصف طلابٌ».'},
+ {h:'أنواع الخبر',d:'الخبر ثلاثة أنواع: مفرد وهو ما ليس جملة ولا شبه جملة مثل: الطالبُ مجتهدٌ، وجملة اسمية أو فعلية مثل: الطالبُ أخلاقه حسنة، والطالبُ يذاكر دروسه، وشبه جملة من جار ومجرور أو ظرف مثل: الكتابُ على المكتب، والقلمُ أمامك. الخبر المفرد يُعرب خبرًا مرفوعًا، أما الجملة وشبه الجملة فيُعربان في محل رفع خبر.',
+  ex:['«الطالبُ مجتهدٌ»: خبر مفرد.','«الطالبُ يذاكر»: خبر جملة فعلية.','«الكتابُ على المكتب»: خبر شبه جملة.'],
+  tr:'صنّف الخبر في الجمل الآتية: «السماءُ صافيةٌ»، «الطائرُ يغرد»، «المفتاحُ في الجيب»، «الأمُّ قلبها رحيم».'},
+ {h:'تطابق المبتدأ والخبر',d:'يجب أن يتطابق الخبر مع المبتدأ في النوع والعدد: فإذا كان المبتدأ مفردًا مذكرًا جاء الخبر مفردًا مذكرًا، وإذا كان جمعًا جاء الخبر جمعًا. يظهر هذا التطابق واضحًا في الخبر المشتق مثل اسم الفاعل والصفة. عدم التطابق يعد خطأً نحويًا يفسد المعنى ويجعل الجملة غير فصيحة.',
+  ex:['الطالبُ مجتهدٌ.','الطالبةُ مجتهدةٌ.','الطلابُ مجتهدون.','الطالباتُ مجتهدات.'],
+  tr:'صحح الخطأ في الجمل الآتية مع بيان السبب: «الطلابُ مجتهدٌ»، «الفتاةُ ماهر»، «المعلمون حاضر».'},
+ {h:'تقديم الخبر وتأخيره',d:'الأصل أن يتقدم المبتدأ ويتأخر الخبر، لكن الخبر يتقدم وجوبًا في مواضع منها: إذا كان المبتدأ نكرة والخبر شبه جملة، مثل: «في الدار رجلٌ»، وإذا كان في المبتدأ ضمير يعود على الخبر، مثل: «في المكتبة صاحبُها». تقديم الخبر هنا ليس اختيارًا أسلوبيًا فقط، بل ضرورة نحوية تحفظ صحة التركيب.',
+  ex:['«في الدار رجلٌ».','في الدار: خبر مقدم في محل رفع.','رجلٌ: مبتدأ مؤخر مرفوع.'],
+  tr:'أعرب الجملة: «عندنا ضيفٌ كريم»، ثم اذكر السبب الذي أوجب تقديم الخبر فيها.'}
+],
+fail:[
+ {h:'الفاعل',d:'الفاعل اسم مرفوع يدل على من قام بالفعل أو اتصف به. يكون الفاعل ظاهرًا مثل: كتبَ الطالبُ، أو ضميرًا مستترًا مثل: الطالبُ كتبَ، أو ضميرًا متصلًا مثل: كتبْتُ. الفعل لا يُبنى إلا على فاعل، ولذلك نقول إن الجملة الفعلية تتكون من فعل وفاعل وقد يتعداه إلى مفعول به. علامة رفع الفاعل الضمة أو الألف أو الواو حسب نوعه.',
+  ex:['«كتبَ الطالبُ الدرسَ».','كتبَ: فعل ماض مبني على الفتح.','الطالبُ: فاعل مرفوع بالضمة.'],
+  tr:'استخرج الفاعل في الجمل الآتية وبيّن علامة إعرابه: «حضر المعلمان»، «فاز المجتهدون»، «تلعبُ البناتُ في الملعب».'},
+ {h:'المفعول به',d:'المفعول به اسم منصوب يدل على من وقع عليه فعل الفاعل. لا يوجد إلا مع فعل متعدٍ، ويكون ظاهرًا مثل: قرأتُ الكتابَ، أو ضميرًا مثل: قرأتُه. علامة نصبه الفتحة أو الياء أو الكسرة في جمع المؤنث السالم. تمييز الفاعل من المفعول يعتمد على المعنى أولًا ثم على الإعراب.',
+  ex:['«قرأَ الطالبُ الدرسَ».','الطالبُ: فاعل مرفوع.','الدرسَ: مفعول به منصوب بالفتحة.'],
+  tr:'أعرب: «كافأ المعلمُ الطلابَ المجتهدين»، ثم بيّن علامة نصب المفعول به وسببها.'},
+ {h:'اللازم والمتعدي',d:'الفعل اللازم هو الذي يكتفي بفاعله ولا ينصب مفعولًا به مثل: جلسَ، ذهبَ، نامَ. والفعل المتعدي هو الذي يتجاوز فاعله إلى مفعول به مثل: كتبَ، قرأَ، أكلَ. بعض الأفعال تكون لازمة ومتعدية بحسب المعنى مثل: زاد المالُ، وزاد اللهُ المالَ. معرفة نوع الفعل تساعد في ضبط الجملة وعدم إضافة مفعول لا يحتاجه المعنى.',
+  ex:['«جلسَ الرجلُ»: فعل لازم.','«شربَ الرجلُ الماءَ»: فعل متعدٍ.','«زادَ العلمُ» لازم، «زادَ العلمَ» متعدٍ.'],
+  tr:'صنّف الأفعال الآتية إلى لازمة ومتعدية: نام، فتح، سافر، أكل، ابتسم، كتب. ثم استخدم كل فعل في جملة صحيحة.'},
+ {h:'نائب الفاعل',d:'عندما يُبنى الفعل للمجهول ويُحذف الفاعل، ينوب عنه المفعول به ويسمى نائب الفاعل، ويكون مرفوعًا. فجملة «كتبَ الطالبُ الدرسَ» تصبح في المبني للمجهول: «كُتِبَ الدرسُ»، والدرسُ هنا نائب فاعل مرفوع. يتغير شكل الفعل عند البناء للمجهول: يُضم أوله ويُكسر ما قبل آخره في الماضي، ويُضم أوله في المضارع.',
+  ex:['«كُتِبَ الدرسُ».','كُتِبَ: فعل ماض مبني للمجهول.','الدرسُ: نائب فاعل مرفوع بالضمة.'],
+  tr:'حوّل الجمل الآتية إلى المبني للمجهول واضبط نائب الفاعل: «فتح العاملُ البابَ»، «يقرأ الطلابُ الكتبَ».'}
+],
+hamza:[
+ {h:'همزة القطع',d:'همزة القطع همزة تُنطق دائمًا في أول الكلام وفي وسطه، وتُكتب على صورة (أ) أو (إ) أو (أُ). توجد في الأسماء التي ليست مبدوءة بـ(ال) مثل: أحمد، إبراهيم، وفي الأفعال الرباعية ومصادرها مثل: أَكرمَ إكرامًا، وفي الحروف مثل: إنَّ، إلى. اختبارها السريع أن تضع قبلها واوًا أو فاءً وتنطقها، فإن ظهر صوت الهمزة فهي قطع.',
+  ex:['أحمد، أخذ، إبراهيم: همزة قطع.','أكرمَ، إكرام: همزة قطع.','إنَّ، إلى، أو: همزة قطع.'],
+  tr:'ضع همزة القطع أو همزة الوصل في الفراغ مع التعليل: (…حمد)، (…ستمع)، (…بن)، (…كرام).'},
+ {h:'همزة الوصل',d:'همزة الوصل همزة تُنطق إذا بدأنا بها الكلام، وتسقط إذا وصلناها بما قبلها. تُكتب ألفًا بلا همزة هكذا (ا)، ولا تظهر في النطق عند الوصل. سبب تسميتها بالوصل أنها تصل الكلمة بما قبلها دون أن تحتاج إلى همزة. من الخطأ الشائع كتابتها بهمزة قطع، وهو خطأ إملائي متكرر في الامتحانات.',
+  ex:['«اكتبْ درسَك» تُنطق: كتُبْ درسَك عند الوصل.','«استمعَ» تُنطق: ستمَع عند الوصل.','«الكتاب» تُنطق: لكتاب عند الوصل.'],
+  tr:'بيّن نوع الهمزة في الكلمات الآتية مع ذكر السبب: انتظر، إحسان، اجتهد، أمانة.'},
+ {h:'مواضع همزة الوصل',d:'لهمزة الوصل مواضع محددة: (ال) التعريف مثل: الكتاب، وأمر الفعل الثلاثي مثل: اكتبْ، وماضي الفعل الخماسي والسداسي وأمرهما ومصدرهما مثل: انطلقَ، استخرجَ، انطلاق، استخراج، والأسماء العشرة المشهورة مثل: ابن، اسم، امرؤ، امرأة، اثنان. حفظ هذه المواضع يجعل الكتابة صحيحة دون تردد.',
+  ex:['الكتاب: همزة وصل لأنها (ال) التعريف.','انطلق: ماضي خماسي، همزة وصل.','استخرج: ماضي سداسي، همزة وصل.','ابن: من الأسماء العشرة.'],
+  tr:'استخرج من الفقرة الآتية كل كلمة مبدوءة بهمزة وصل: «استمع الطلاب إلى المعلم، ثم انصرفوا إلى الفصل وهم يحملون الكتب والأقلام».'},
+ {h:'تطبيق ومراجعة',d:'التمييز بين همزتي القطع والوصل مهارة تُبنى بالتدريب لا بالحفظ فقط. الطريقة الأسرع: أدخل واوًا أو فاءً قبل الكلمة وانطقها؛ إن سمعت الهمزة فهي قطع، وإن اختفت فهي وصل. ثم تأكد من مواضع همزة الوصل المحفوظة، فما بقي فهو قطع. الخطأ في الهمزة يغير شكل الكلمة وقد يغير معناها أحيانًا.',
+  ex:['«وأحمد»: الهمزة تُنطق، إذن قطع.','«واقرأ»: الهمزة تسقط، إذن وصل.','النتيجة: الاختبار بالواو يحدد النوع بسرعة.'],
+  tr:'اكتب فقرة من ثلاثة أسطر عن مدرستك تحتوي على خمس كلمات بهمزة وصل وخمس بهمزة قطع، ثم ميّز كل نوع بخط تحت الكلمة.'}
+]
+};
+(function(){
+  Object.keys(DEEP4).forEach(function(id){
+    for(var i=0;i<TOPICS.length;i++){
+      if(TOPICS[i].id===id){
+        TOPICS[i].c=DEEP4[id].map(function(o){return [o.h,o.d,o.ex||[],o.tr||'']});
+        TOPICS[i].deep=true;
+      }
+    }
+  });
+})();
+
+/* ==== src/gen.js ==== */
+/* مولّد المنتج: إعدادات → صفحات */
+function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id&&TOPICS[i].st===arguments[1])return TOPICS[i];return null}
+function findTopic(st,sb,id){for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];if(t.st===st&&t.sb===sb&&t.id===id)return t}return null}
+function topicsFor(st,sb){return TOPICS.filter(function(t){return t.st===st&&t.sb===sb})}
+function kindOf(tp){return tp?tp.kind:'concept'}
+function pad2(n){return n<10?'0'+n:''+n}
+function slugify(s){return String(s||'').trim().replace(/\s+/g,'-').replace(/[^\u0621-\u064Aa-zA-Z0-9\-]/g,'').slice(0,40)||'product'}
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function gradeLabel(cfg){var st=STAGES.filter(function(s){return s.k===cfg.stage})[0];return st?st.n+(cfg.grade&&cfg.grade!=='عام'?' · '+cfg.grade:''):''}
+
+function generateProduct(cfg){
+  var tp=findTopic(cfg.stage,cfg.subject,cfg.topicId);
+  var kind=tp?tp.kind:(cfg.freeKind||'concept');
+  var seed=hashStr((cfg.title||'')+'|'+(cfg.topicId||'')+'|'+(cfg.grade||'')+'|'+cfg.pages);
+  var P={id:cfg.id||(slugify(cfg.title)+'-'+slugify(cfg.grade||'')),title:cfg.title||(tp?tp.t:'منتج'),author:cfg.author||'Osama Fawzy',
+    type:cfg.type,stage:cfg.stage,grade:cfg.grade,subject:cfg.subject,subjectName:SUBJECTS[cfg.subject]||'',
+    topicId:cfg.topicId||'',topicTitle:tp?tp.t:(cfg.freeTopic||''),theme:cfg.theme||'teal',version:cfg.version||'1.0',
+    date:cfg.date||todayISO(),source:cfg.source||'bank',pages:[],notes:cfg.notes||''};
+  var t=THEMES.filter(function(x){return x.k===P.theme})[0]||THEMES[0];P.accent=t.c;
+  var target=Math.max(6,Math.min(80,cfg.pages||16));
+  var content=[],answers=[];
+  if(P.type==='cards')content=cardUnits(target,P,kind);
+  else if(kind==='letters')content=letterUnits(target,P);
+  else if(kind==='numbers')content=numberUnits(target,P);
+  else if(kind==='english')content=englishUnits(target,P);
+  else if(kind==='words')content=wordUnits(target,P,tp);
+  else if(kind==='math'){var r=mathUnits(target,P);content=r.pages;answers=r.answers}
+  else if(kind==='planner')content=plannerUnits(target,P,tp);
+  else {var c=conceptUnits(target,P,tp);content=c.pages;answers=c.answers}
+  P.pages.push(coverPage(P,cfg));
+  if(P.type!=='cards')P.pages.push(introPage(P,cfg,tp));
+  if(P.type==='booklet'&&content.length>4)P.pages.push(tocPage(P,content));
+  var room=target-P.pages.length-(answers.length?Math.ceil(answers.length/28):0);
+  if(content.length>room)content=content.slice(0,Math.max(3,room));
+  P.pages=P.pages.concat(content);
+  if(answers.length)P.pages=P.pages.concat(answersPages(P,answers));
+  var guard=0,lessons=P.pages.filter(function(p){return p.k==='lesson'}),ci=0;
+  while(P.pages.length<target&&guard++<90){
+    if(P.type==='planner')P.pages.push(notesPage(P,'ملاحظات',16));
+    else if(P.type==='cards')P.pages.push(cardsPage(P,'كروت',P.pages.length));
+    else if(lessons.length&&ci<lessons.length){
+      var grp=lessons.slice(ci,ci+4);ci+=4;
+      P.pages.push({k:'cards',title:'كروت مراجعة',items:grp.map(function(l){return {big:l.title,sm:String(l.d||'').split('.')[0].slice(0,44)}})});
+    }
+    else P.pages.push(notesPage(P,'مساحة للكتابة',14));
+  }
+  P.pageCount=P.pages.length;
+  return P;
+}
+function coverPage(P,cfg){
+  var meta=[gradeLabel(cfg),P.subjectName||'مهارات عامة'];
+  if(P.topicTitle&&P.topicTitle!==P.title)meta.push(P.topicTitle);
+  return {k:'cover',title:P.title,sub:cfg.subtitle||'',meta:meta.filter(Boolean),author:P.author,date:P.date,version:P.version};
+}
+function introPage(P,cfg,tp){
+  var lines=[],how=[];
+  if(P.type==='planner'){how=['حدد أهدافك في أول كل أسبوع.','املأ المواعيد والمهام قبل ما تبدأ يومك.','علّم على اللي خلصته في الآخر.','راجع الأسبوع وحاسب نفسك بصراحة.']}
+  else if(P.type==='cards'){how=['اطبع الصفحات على ورق مقوى.','اقص على الخطوط المتقطعة.','استخدم الكروت في المراجعة السريعة.']}
+  else if(P.type==='worksheets'){how=['كل ورقة فيها مهارة واحدة.','اكتب اسمك والتاريخ فوق.','حل التمارين في المساحات الفاضية.','راجع الإجابات في آخر المذكرة.']}
+  else {how=['كل صفحة فيها فكرة واحدة.','اقرأ الشرح الأول.','حل التدريبات في المساحة.','راجع الإجابات في آخر المذكرة.']}
+  if(tp&&tp.d)lines.push(tp.d);
+  lines.push('المنتج ده معمول لـ '+gradeLabel(cfg)+(P.subjectName?' — '+P.subjectName:'')+'، وعدد صفحاته '+cfg.pages+'.');
+  return {k:'intro',title:'كيف تستخدم '+P.title,paras:lines,items:how};
+}
+function tocPage(P,content){
+  var items=content.map(function(p,i){return (i+1)+'. '+(p.title||'')});
+  return {k:'toc',title:'المحتوى',items:items};
+}
+/* ——— الحروف ——— */
+function letterUnits(target,P){
+  var per=1,out=[];
+  for(var i=0;i<AR_L.length;i+=per){
+    var grp=AR_L.slice(i,i+per);
+    if(grp.length===1){var L=grp[0],forms=L[3].split('|'),words=L[2].split('،');
+      out.push({k:'letter',title:'حرف '+L[0]+' — '+L[1],glyph:L[0],name:L[1],
+        forms:[{lb:'منفصل',fm:forms[0]},{lb:'أول',fm:forms[1]||forms[0]},{lb:'وسط',fm:forms[2]||forms[0]},{lb:'آخر',fm:forms[3]||forms[0]}],
+        words:words.map(function(w){return {w:w,l:''}}),
+        trace:L[1].replace(/^/,L[0])+' '+L[0]+' '+L[0]});
+    } else {
+      out.push({k:'lettersgrid',title:'حروف',letters:grp.map(function(L){return {g:L[0],n:L[1],w:L[2].split('،')[0]}})});
+    }
+  }
+  return out;
+}
+function numberUnits(target,P){
+  var per=1,out=[];
+  for(var i=0;i<AR_NUM.length;i+=per){
+    var grp=AR_NUM.slice(i,i+per);
+    if(grp.length===1){var N=grp[0];
+      out.push({k:'number',title:'رقم '+N[0]+' — '+N[1],glyph:N[0],name:N[1],dots:Math.min(20,i),trace:(N[0]+' ').repeat(6).trim()});
+    } else out.push({k:'numgrid',title:'أرقام',nums:grp.map(function(N,i2){return {g:N[0],n:N[1]}})});
+  }
+  return out;
+}
+function englishUnits(target,P){
+  var per=1,out=[];
+  for(var i=0;i<EN_L.length;i+=per){
+    var grp=EN_L.slice(i,i+per);
+    if(grp.length===1){var E=grp[0];
+      out.push({k:'english',title:'Letter '+E[0],glyph:E[0],name:E[0],word:E[1],tr:E[2],trace:(E[0]+' ').repeat(8).trim()});
+    } else out.push({k:'enggrid',title:'English letters',letters:grp.map(function(E){return {g:E[0],n:E[1],tr:E[2]}})});
+  }
+  return out;
+}
+function wordUnits(target,P,tp){
+  var sets=WORD_SETS,out=[],perPage=10;
+  var want=Math.max(1,target-4),pages=Math.min(sets.length,want);
+  for(var i=0;i<pages;i++){
+    var s=sets[i],words=s.w.slice(0,perPage);
+    out.push({k:'words',title:'كلمات '+s.n,items:words.map(function(w){return {w:w,l:''}}),note:'اقرأ الكلمة، اكتبها في المساحة، واحفظها.'});
+  }
+  return out;
+}
+/* ——— مفاهيم + أسئلة ——— */
+function conceptUnits(target,P,tp){
+  if(!tp||!tp.c)return {pages:[],answers:[]};
+  var out=[],ans=[],perPage=5,qaPer=3;
+  var rich0=(tp&&tp.deep);if(rich0)qaPer=2;
+  var cs=tp.c.slice();
+  var rich=cs.some(function(x){return x[2]||x[3]});
+  if(rich){
+    cs.forEach(function(x){out.push({k:'lesson',title:x[0],d:x[1],ex:x[2]||[],tr:x[3]||''})});
+  } else {
+    var np=Math.ceil(cs.length/perPage),each=Math.ceil(cs.length/Math.max(1,np)),pi=0;
+    while(cs.length){pi++;out.push({k:'concept',title:tp.t+(np>1?' — '+(pi===1?'أولاً':'تابع'):''),items:cs.splice(0,each).map(function(x){return {h:x[0],d:x[1]}})});}
+  }
+  var qs=(tp.q||[]).slice();
+  while(qs.length){out.push({k:'qa',title:'تدريبات على '+tp.t,items:qs.splice(0,qaPer).map(function(x){return {q:x[0],a:x[1]}})});}
+  (tp.q||[]).forEach(function(x,i){ans.push({n:arNum(i+1),q:x[0],a:x[1]})});
+  if(P.type==='booklet')out=out.filter(function(p){return p.k==='concept'||p.k==='lesson'}).concat(out.filter(function(p){return p.k==='qa'}));
+  return {pages:out,answers:ans};
+}
+function mathUnits(target,P){
+  var lv=mathLevel(P.stage,P.grade),per=8,pages=[],ans=[],n=0;
+  var want=Math.max(2,target-5);
+  for(var i=0;i<want;i++){
+    var probs=genProblems((hashStr(P.id)+i*97)>>>0,P.stage,P.grade,per);
+    var ex=null,tries=0,cand;
+    for(var k=0;k<12;k++){
+      cand=genProblems((hashStr(P.id)+i*7919+k*104729)>>>0,P.stage,P.grade,1)[0];
+      if(probs.some(function(o){return o.q===cand.q}))continue;
+      if(!ex)ex=cand;
+      if(cand.alg||((cand.a1||0)>=10&&(cand.a2||0)>=10)){ex=cand;break}
+    }
+    if(!ex)ex=genProblems((hashStr(P.id)+i*31337)>>>0,P.stage,P.grade,1)[0];
+    var exm=mathExample(ex);
+    pages.push({k:'math',title:'تمارين '+(i+1),probs:probs,ex:exm});
+    probs.forEach(function(p){n++;ans.push({n:arNum(n),q:p.q,a:arNum(p.a)})});
+  }
+  return {pages:pages,answers:ans};
+}
+/* ——— بلانر ——— */
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var HOURS=['٧','٨','٩','١٠','١١','١٢','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function plannerUnits(target,P,tp){
+  var out=[],mode=(tp&&tp.id)||'tplan';
+  out.push({k:'planner-goals',title:'أهداف الفترة',items:['هدف مهني','هدف مع الطلاب','هدف شخصي']});
+  var i=0;
+  while(out.length<Math.max(3,target-3)){
+    if(mode==='tplan'){
+      out.push({k:'planner-week',title:'خطة الأسبوع',week:'الأسبوع '+(i+1)});
+      out.push({k:'planner-lesson',title:'سجل الحصص',rows:6});
+      out.push({k:'planner-track',title:'متابعة الطلاب',rows:8});
+      i++;
+    } else if(mode==='daily'||P.type==='planner'){
+      out.push({k:'planner-day',title:'يوم',hours:HOURS});
+      out.push({k:'planner-tasks',title:'مهام اليوم',rows:9});
+      i++;
+    } else {
+      out.push({k:'planner-week',title:'خطة الأسبوع',week:'الأسبوع '+(i+1)});
+      out.push({k:'planner-habits',title:'متابعة العادات',rows:7});
+      i++;
+    }
+  }
+  return out;
+}
+function notesPage(P,title,lines){return {k:'notes',title:title,lines:lines||14}}
+function cardUnits(target,P,kind){
+  var bank=[];
+  if(kind==='english'){EN_L.forEach(function(E){bank.push({big:E[0],sm:E[1]})})}
+  else if(kind==='numbers'){AR_NUM.forEach(function(N){bank.push({big:N[0],sm:N[1]})})}
+  else if(kind==='math'){for(var i=1;i<=20;i++)bank.push({big:arNum(i),sm:''});}
+  else{AR_L.forEach(function(L){bank.push({big:L[0],sm:L[2].split('،')[0]})})}
+  var out=[],per=8,n=Math.max(1,Math.min(Math.ceil(bank.length/per),Math.max(2,target-2)));
+  for(var i=0;i<n;i++)out.push({k:'cards',title:'كروت '+(i+1),items:bank.slice(i*per,i*per+per)});
+  return out;
+}
+function cardsPage(P,title,seed){
+  var bank=[],t=(AR_L||[]);
+  if(P.stage==='KG'||P.subject==='arabic'){AR_L.forEach(function(L){bank.push({big:L[0],sm:L[2].split('،')[0]})});AR_NUM.slice(0,10).forEach(function(N){bank.push({big:N[0],sm:N[1]})})}
+  else if(P.subject==='english'){EN_L.forEach(function(E){bank.push({big:E[0],sm:E[1]})})}
+  else if(P.subject==='math'){for(var i=1;i<=12;i++)bank.push({big:arNum(i),sm:'عدّ '+arNum(i)})}
+  else {bank=[{big:'؟',sm:'سؤال'},{big:'!',sm:'مهم'},{big:'١',sm:'تعريف'},{big:'٢',sm:'مثال'},{big:'٣',sm:'تمرين'},{big:'✓',sm:'تذكّر'},{big:'★',sm:'نجم الأسبوع'},{big:'✎',sm:'اكتب'}]}
+  var st=(seed*8)%Math.max(1,bank.length-8),items=bank.slice(st,st+8);
+  while(items.length<8)items.push(bank[items.length%bank.length]);
+  return {k:'cards',title:title,items:items};
+}
+function answersPage(P,answers){return {k:'answers',title:'الإجابات',items:answers.slice(0,28)}}
+function answersPages(P,answers){
+  var out=[],ch=28;
+  for(var i=0;i<answers.length;i+=ch)out.push({k:'answers',title:i?'الإجابات (تابع)':'الإجابات',items:answers.slice(i,i+ch)});
+  return out;
+}
+
+/* ==== src/render.js ==== */
+/* رسم الصفحات إلى HTML */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function rep(s,n){var o='';for(var i=0;i<n;i++)o+=s;return o}
+function pageHead(P,pg){
+  return '<div class="shead"><div class="t">'+esc(P.title)+'</div><div>'+esc(gradeLabel(P))+(P.subjectName?' · '+esc(P.subjectName):'')+'</div></div>';
+}
+function pageFoot(P,idx,total){
+  return '<div class="sfoot"><div class="nm">'+esc(P.author)+'</div><div>'+arNum(idx+1)+' / '+arNum(total)+'</div></div>';
+}
+function wsHead(){
+  return '<div class="wshead"><span>الاسم: ................................</span><span>التاريخ: ................</span><span>الصف: ................</span></div>';
+}
+var EQRE=/[(]?[٠-٩0-9][٠-٩0-9\s+−×÷=.,%/()\-س]*[٠-٩0-9][)]?/g;
+function eqWrap(s){
+  s=String(s==null?'':s);
+  var out='',last=0,m,seg,re=new RegExp(EQRE.source,'g');
+  while((m=re.exec(s))){
+    seg=m[0];
+    if(!/[+−×÷=]/.test(seg))continue;
+    if((seg.match(/[٠-٩0-9]/g)||[]).length<2)continue;
+    out+=esc(s.slice(last,m.index));
+    out+='<span class="eq" dir="ltr">'+esc(seg.replace(/^\s+|\s+$/g,'').replace(/[٠-٩0-9]+/g,function(d){return d+LRM}))+'</span>';
+    last=m.index+seg.length;
+  }
+  out+=esc(s.slice(last));
+  return out;
+}
+function exStep(x){
+  if(typeof x==='string')return eqWrap(x);
+  var t=eqWrap(x.tx||'');
+  if(x.eq&&x.eq.length)t+=(t?' ':'')+x.eq.map(function(e){return '<span class="eq" dir="ltr">'+esc(e)+'</span>'}).join(' <span class="eqsep">،</span> ');
+  return t;
+}
+function bodyOf(P,pg,idx){
+  var k=pg.k,h='';
+  if(k==='intro'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<div class="box tint"><div class="items">'+pg.paras.map(function(p){return '<div class="item"><span class="b">•</span><div>'+esc(p)+'</div></div>'}).join('')+'</div></div>';
+    h+='<div class="box" style="flex:1 1 auto"><div style="font-size:12pt;font-weight:700;margin-bottom:2mm">خطوات الاستخدام</div><div class="items">'+pg.items.map(function(p,i){return '<div class="item"><span class="b">'+arNum(i+1)+'</span><div>'+esc(p)+'</div></div>'}).join('')+'</div></div>';
+    h+='<div class="box tint"><div class="kv" style="border-color:#e2dcc9"><span>المنتج</span><b>'+esc(P.title)+'</b></div>'
+      +'<div class="kv" style="border-color:#e2dcc9"><span>المرحلة</span><b>'+esc(gradeLabel(P))+'</b></div>'
+      +'<div class="kv" style="border-color:#e2dcc9"><span>المادة</span><b>'+esc(P.subjectName||'مهارات عامة')+'</b></div>'
+      +'<div class="kv" style="border:0"><span>عدد الصفحات</span><b>'+arNum(P.pages?P.pages.length:0)+' صفحة · إصدار '+esc(P.version)+'</b></div></div>';
+    return h;
+  }
+  if(k==='toc'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="box" style="flex:1"><div class="items" style="gap:1.5mm">';
+    h+=pg.items.slice(0,26).map(function(t){return '<div class="item" style="font-size:11pt"><div>'+esc(t)+'</div></div>'}).join('');
+    return h+'</div></div>';
+  }
+  if(k==='letter'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<div class="glyphwrap"><div class="glyph"><span class="g">'+esc(pg.glyph)+'</span></div><div class="forms">';
+    pg.forms.forEach(function(f){h+='<div class="frow"><span class="lb">'+esc(f.lb)+'</span>'+(f.fm==='—'?'<span class="fm nc">لا يتصل</span>':'<span class="fm">'+esc(f.fm)+'</span>')+'</div>'});
+    h+='</div></div>';
+    h+='<div class="trace">'+rep('<div class="tr">'+esc(pg.glyph)+' '+esc(pg.glyph)+' '+esc(pg.glyph)+'</div>',2)+'</div>';
+    h+='<div class="words">'+pg.words.map(function(w){return '<div class="word"><div class="w">'+esc(w.w)+'</div><div class="l">'+esc(w.l)+'</div></div>'}).join('')+'</div>';
+    h+='<div class="write"></div>';
+    return h;
+  }
+  if(k==='number'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<div class="glyphwrap"><div class="glyph"><span class="num">'+esc(pg.glyph)+'</span></div>';
+    h+='<div class="forms"><div class="frow"><span class="lb">الاسم</span><span class="fm" style="font-size:20pt">'+esc(pg.name)+'</span></div>';
+    h+='<div class="frow" style="border:0"><span class="lb">عدّ</span><span class="dots">'+rep('<i></i>',pg.dots)+'</span></div></div></div>';
+    h+='<div class="trace">'+rep('<div class="tr">'+esc(pg.glyph)+' '+esc(pg.glyph)+' '+esc(pg.glyph)+' '+esc(pg.glyph)+'</div>',2)+'</div>';
+    h+='<div class="write"></div>';
+    return h;
+  }
+  if(k==='english'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<div class="glyphwrap"><div class="glyph"><span class="g" style="direction:ltr">'+esc(pg.glyph)+'</span></div>';
+    h+='<div class="forms"><div class="frow"><span class="lb">Word</span><span class="fm" style="direction:ltr;font-family:var(--ui)">'+esc(pg.word)+'</span></div>';
+    h+='<div class="frow" style="border:0"><span class="lb">المعنى</span><span class="fm" style="font-size:18pt">'+esc(pg.tr)+'</span></div></div></div>';
+    h+='<div class="trace">'+rep('<div class="tr" style="direction:ltr;letter-spacing:8mm">'+esc(pg.trace)+'</div>',2)+'</div>';
+    h+='<div class="write"></div>';
+    return h;
+  }
+  if(k==='lettersgrid'||k==='numgrid'||k==='enggrid'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="mini-grid">';
+    var arr=pg.letters||pg.nums||[];
+    arr.forEach(function(o){
+      h+='<div class="mini-c"><div class="mg">'+esc(o.g)+'</div><div class="mn">'+esc(o.n)+'</div>'+(o.w?'<div class="mw">'+esc(o.w)+'</div>':'')+(o.tr?'<div class="mw" style="direction:ltr">'+esc(o.tr)+'</div>':'')+'<div class="mtrace">'+esc(o.g)+' '+esc(o.g)+' '+esc(o.g)+'</div></div>';
+    });
+    return h+'</div><div class="write" style="min-height:22mm"></div>';
+  }
+  if(k==='words'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    if(pg.note)h+='<p class="lead" style="font-size:11pt;color:#5a6863">'+esc(pg.note)+'</p>';
+    h+='<div class="wlist">'+pg.items.map(function(o){return '<div class="wrow"><div class="ww">'+esc(o.w)+'</div><div class="wln"></div></div>'}).join('')+'</div>';
+    return h;
+  }
+  if(k==='concept'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<div class="cgrid">';
+    pg.items.forEach(function(o){
+      h+='<div class="box cbox">'+(o.h?'<div class="ch">'+esc(o.h)+'</div>':'')+'<div class="cd2">'+eqWrap(o.d)+'</div></div>';
+    });
+    h+='<div class="fill"><div class="fillh">خلاصة الصفحة</div><div class="lines">'+rep('<div class="line" style="height:10mm"></div>',4)+'</div></div>';
+    return h+'</div>';
+  }
+  if(k==='lesson'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<div class="lead2">'+eqWrap(pg.d)+'</div>';
+    if(pg.ex&&pg.ex.length){
+      h+='<div class="exbox"><div class="exh">مثال محلول</div><div class="exl">'+pg.ex.map(function(x,i){return '<div class="exr"><span class="exn">'+arNum(i+1)+'</span><div>'+exStep(x)+'</div></div>'}).join('')+'</div></div>';
+    }
+    if(pg.tr){
+      h+='<div class="trbox"><div class="exh">تدريب</div><div class="trt">'+eqWrap(pg.tr)+'</div><div class="lines">'+rep('<div class="line" style="height:10mm"></div>',4)+'</div></div>';
+    }
+    return h;
+  }
+  if(k==='qa'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    if(P.type==='worksheets')h+=wsHead();
+    h+='<div class="qalist">';
+    pg.items.forEach(function(o,i){
+      h+='<div class="qa"><div class="q">'+esc(o.q)+'</div><div class="al"></div><div class="al"></div></div>';
+    });
+    return h+'</div>';
+  }
+  if(k==='math'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    if(P.type==='worksheets')h+=wsHead();
+    if(pg.ex){
+      h+='<div class="exbox mex'+(pg.ex.steps&&pg.ex.steps.length>4?' tall':'')+'"><div class="exh">مثال محلول</div><div class="mexq" dir="ltr">'+esc(pg.ex.q)+'</div><div class="exl">'+pg.ex.steps.map(function(x,i){return '<div class="exr"><span class="exn">'+arNum(i+1)+'</span><div>'+exStep(x)+'</div></div>'}).join('')+'</div></div>';
+    }
+    h+='<div class="mathgrid">';
+    pg.probs.forEach(function(p){
+      h+='<div class="mcard"><div class="prob" dir="ltr">'+esc(p.q)+'</div><div class="ansline"></div></div>';
+    });
+    return h+'</div>';
+  }
+  if(k==='answers'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="box" style="flex:1"><div class="ansgrid">';
+    h+=pg.items.map(function(o){return '<div class="ansrow"><span class="an">'+(o.n?esc(o.n)+'.':'')+'</span><span class="aq" dir="ltr">'+esc(o.q)+'</span><span class="aa">'+esc(o.a)+'</span></div>'}).join('');
+    return h+'</div></div>';
+  }
+  if(k==='cards'){
+    h+='<div class="cards">';
+    pg.items.forEach(function(o){h+='<div class="cd"><div class="big">'+esc(o.big)+'</div><div class="sm">'+esc(o.sm)+'</div></div>'});
+    return h+'</div>';
+  }
+  if(k==='notes'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="lines">'+rep('<div class="line"></div>',pg.lines||14)+'</div>';
+    return h;
+  }
+  if(k==='planner-goals'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<div class="cgrid">'+pg.items.map(function(t){return '<div class="box cbox"><div class="ch">'+esc(t)+'</div><div class="lines">'+rep('<div class="line" style="height:11mm"></div>',3)+'</div></div>'}).join('')+'</div>';
+    return h;
+  }
+  if(k==='planner-week'){
+    h+='<h2 class="pt">'+esc(pg.title)+' <span style="font-size:11pt;color:#7b8782">'+esc(pg.week||'')+'</span></h2><div class="rule"></div>';
+    h+='<div class="wgrid">'+DAYS.map(function(d){return '<div class="wd"><div class="hd">'+esc(d)+'</div><div class="bd"></div></div>'}).join('')+'</div>';
+    h+='<div class="box" style="margin-top:3mm"><div style="font-size:10.5pt;font-weight:700">أهم ٣ حاجات الأسبوع ده</div><div class="lines" style="min-height:22mm">'+rep('<div class="line" style="height:9mm"></div>',2)+'</div></div>';
+    return h;
+  }
+  if(k==='planner-day'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="pday">';
+    pg.hours.forEach(function(hr){h+='<div class="prow"><div class="tm">'+esc(hr)+':00</div><div class="ln"></div></div>'});
+    return h+'</div>';
+  }
+  if(k==='planner-lesson'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<table class="tbl"><thead><tr><th>الحصة</th><th>الصف</th><th>الموضوع</th><th>الواجب</th><th>ملاحظات</th></tr></thead><tbody>';
+    for(var i=0;i<(pg.rows||6);i++)h+='<tr><td>'+(i+1)+'</td><td></td><td></td><td></td><td></td></tr>';
+    return h+'</tbody></table>';
+  }
+  if(k==='planner-track'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<table class="tbl"><thead><tr><th>الطالب</th><th>الحضور</th><th>الواجب</th><th>المستوى</th><th>ملاحظة</th></tr></thead><tbody>';
+    for(var j=0;j<(pg.rows||8);j++)h+='<tr><td></td><td></td><td></td><td></td><td></td></tr>';
+    return h+'</tbody></table>';
+  }
+  if(k==='planner-tasks'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div><div class="tasks">';
+    for(var t=0;t<(pg.rows||9);t++)h+='<div class="task"><span class="cb"></span><span class="tl"></span></div>';
+    return h+'</div>';
+  }
+  if(k==='planner-habits'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    h+='<table class="tbl"><thead><tr><th>العادة</th>'+DAYS.map(function(d){return '<th style="width:12mm;font-size:8pt">'+d.slice(0,3)+'</th>'}).join('')+'</tr></thead><tbody>';
+    for(var r=0;r<(pg.rows||7);r++)h+='<tr><td></td>'+DAYS.map(function(){return '<td></td>'}).join('')+'</tr>';
+    return h+'</tbody></table>';
+  }
+  return '<h2 class="pt">'+esc(pg.title||'')+'</h2><div class="rule"></div>';
+}
+function renderPage(P,pg,idx,total){
+  if(pg.k==='cover'){
+    var meta=(pg.meta||[]).map(function(m){return '<span class="pill">'+esc(m)+'</span>'}).join('');
+    return '<section class="sheet cover" style="--pa:'+P.accent+'" data-pg="'+idx+'">'
+      +'<div class="cband"><div class="cpat"></div><div class="cin"><div class="kick">'+esc(P.subjectName||'منتج تعليمي')+'</div>'
+      +'<h1 class="ctitle">'+esc(pg.title)+'</h1>'+(pg.sub?'<div class="csub">'+esc(pg.sub)+'</div>':'')+'</div></div>'
+      +'<div class="cmeta">'+meta+'</div>'
+      +'<div class="cauthor"><div class="lbl">إعداد</div><div class="nm">'+esc(pg.author)+'</div></div>'
+      +'<div class="cver">الإصدار '+esc(pg.version||'1.0')+' · '+esc(pg.date||'')+'</div></section>';
+  }
+  return '<section class="sheet" style="--pa:'+P.accent+'" data-pg="'+idx+'">'+pageHead(P,pg)
+    +'<div class="sbody">'+bodyOf(P,pg,idx)+'</div>'+pageFoot(P,idx,total)+'</section>';
+}
+function renderProduct(P){
+  var total=P.pages.length;
+  return P.pages.map(function(pg,i){return renderPage(P,pg,i,total)}).join('');
+}
+
+/* ==== src/export.js ==== */
+/* بناء ملف المنتج المستقل + الإصدارات */
+var VERSIONS_URL='https://ofawzy371.github.io/factory/versions.json';
+var PRODUCT_BASE='https://ofawzy371.github.io/factory/p/';
+function verCmp(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var x=parseInt(a[i]||0,10),y=parseInt(b[i]||0,10);if(x!==y)return x>y?1:-1}return 0}
+function productFileScript(P){
+  return '(function(){var ID='+JSON.stringify(P.id)+',V='+JSON.stringify(P.version)+',URL='+JSON.stringify(VERSIONS_URL)+';'
+  +'function cmp(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<3;i++){var x=parseInt(a[i]||0,10),y=parseInt(b[i]||0,10);if(x!==y)return x>y?1:-1}return 0}'
+  +'var btn=document.getElementById("pfchk"),out=document.getElementById("pfout");if(!btn)return;'
+  +'btn.addEventListener("click",function(){out.className="pfout on";out.textContent="بيدور على التحديث…";'
+  +'if(!navigator.onLine){out.textContent="مفيش نت دلوقتي — النسخة اللي عندك شغالة عادي بدون نت.";return}'
+  +'fetch(URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()}).then(function(j){'
+  +'var rec=(j&&j.products)?j.products[ID]:null;if(!rec){out.textContent="مفيش سجل تحديث للمنتج ده لحد الآن.";return}'
+  +'var stopped=rec.stopped&&rec.stopped.indexOf(V)>-1;'
+  +'if(rec.latest&&cmp(rec.latest,V)>0){out.innerHTML="فيه نسخة أحدث: <b>"+rec.latest+"</b>"+(rec.date?" ("+rec.date+")":"")+" — <a href=\\""+rec.url+"\\" target=\\"_blank\\" rel=\\"noopener\\">حمّلها من هنا</a>";}'
+  +'else{out.textContent="النسخة اللي عندك ("+V+") هي الأحدث.";}'
+  +'if(stopped)out.textContent+=" — ملاحظة: النسخة دي متوقفة، حدّث للمتابعة.";'
+  +'}).catch(function(){out.textContent="معرفتش أوصل لملف الإصدارات — النسخة اللي عندك شغالة عادي.";});});'
+  +'var pb=document.getElementById("pfprint");if(pb)pb.addEventListener("click",function(){window.print()});})();';
+}
+function buildProductFile(P,css){
+  var pages=renderProduct(P);
+  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+   +'<meta name="viewport" content="width=device-width,initial-scale=1">'
+   +'<title>'+esc(P.title)+'</title><style>'+css+'</style></head><body class="pfile">'
+   +'<div class="pbar noprint"><div class="pinfo"><b>'+esc(P.title)+'</b><span>الإصدار '+esc(P.version)+' · '+esc(P.date)+' · '+esc(P.author)+'</span></div>'
+   +'<div class="pacts"><button id="pfprint" class="pbtn">طباعة / حفظ PDF</button><button id="pfchk" class="pbtn ghost">تحقق من التحديث</button></div>'
+   +'<div id="pfout" class="pfout">المنتج شغال بدون نت. زرار التحديث بيحتاج نت بس.</div></div>'
+   +'<div class="pages">'+pages+'</div>'
+   +'<script>'+productFileScript(P)+'<\/script></body></html>';
+}
+function productCss(css){
+  return css+'\n.pfile{background:#e8e2d5;margin:0;padding:0}\n'
+  +'.pbar{position:sticky;top:0;z-index:9;background:#12211f;color:#fff;padding:10px 14px;font-family:var(--ui);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}\n'
+  +'.pbar .pinfo{font-size:13px;line-height:1.5}.pbar .pinfo span{display:block;font-size:11px;opacity:.75}\n'
+  +'.pbar .pacts{display:flex;gap:8px}.pbtn{border:0;border-radius:10px;padding:10px 14px;font-family:var(--ui);font-size:13px;font-weight:700;background:#c79a45;color:#1a1305;cursor:pointer}\n'
+  +'.pbtn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}\n'
+  +'.pfout{flex:1 0 100%;font-size:11.5px;color:#cfd8d4;line-height:1.7}.pfout.on{color:#ffe9b8}\n'
+  +'.pfout a{color:#ffe9b8}\n'
+  +'.pages{padding:16px 0}\n'
+  +'@media print{.pbar{display:none!important}.pfile{background:#fff}.pages{padding:0}}';
+}
+function productUrl(id){return PRODUCT_BASE+id+'.html'}
+
+/* ==== src/ai.js ==== */
+/* المسار الأونلاين: مزوّد واحد، مفتاح اختياري، مسار بديل بزرار */
+var AI_PROV={
+ kilo:{url:'https://api.kilo.ai/api/gateway/chat/completions',n:'Kilo',free:true},
+ freeai:{url:'https://api.free.ai/v1/chat/completions',n:'Free.ai',free:true},
+ flm:{url:'https://flm.stonech.at/v1/chat/completions',n:'flm',free:true},
+ openrouter:{url:'https://openrouter.ai/api/v1/chat/completions',n:'OpenRouter',free:false}
+};
+var AI_ORDER=['kilo','freeai','flm'];
+function aiPrompt(cfg){
+  return 'انت بتجهز محتوى منتج تعليمي عربي مطبوع بيتاخد ويتباع.\n'
+  +'الموضوع: '+(cfg.topic||cfg.title)+'\n'
+  +'المرحلة: '+gradeLabel(cfg)+'\n'
+  +'المادة: '+(SUBJECTS[cfg.subject]||'عام')+'\n'
+  +'عدد الصفحات المطلوب: '+cfg.pages+'\n\n'
+  +'اكتب بالعربي الفصيح البسيط المناسب للسن. كل صفحة فكرة واحدة مش أكتر.\n'
+  +'رجّع JSON بس بالشكل ده بالحرف:\n'
+  +'{"title":"عنوان المنتج","pages":[{"title":"عنوان الصفحة","items":[{"h":"عنوان قصير","d":"شرح في سطرين"}],"qs":[{"q":"سؤال","a":"إجابة قصيرة"}]}]}\n\n'
+  +'قواعد:\n'
+  +'- من ٦ لـ ١٢ صفحة.\n'
+  +'- كل صفحة من ٢ لـ ٤ عناصر، كل شرح أقل من ٢٥٠ حرف.\n'
+  +'- كل صفحة فيها ٢ أو ٣ أسئلة بإجابات قصيرة.\n'
+  +'- ممنوع: HTML أو أكواد أو روابط أو إيميلات أو حقوق نشر أو أسماء ناس أو شركات أو علامات تجارية.\n'
+  +'- ممنوع كلام حشو زي "في هذا الدرس سوف نتعرف". ادخل في الموضوع.\n'
+  +'- رد بـ JSON فقط، بدون أي كلام قبله أو بعده وبدون ``` .';
+}
+function extractJSON(txt){
+  var t=String(txt||'').replace(/```json/gi,'').replace(/```/g,'').trim();
+  var i=t.indexOf('{'),j=t.lastIndexOf('}');
+  if(i<0||j<=i)throw new Error('مفيش JSON في رد الموديل');
+  return JSON.parse(t.slice(i,j+1));
+}
+var BAD_TOKENS=[/<\s*[a-z\/]/i,/https?:\/\//i,/www\./i,/[\w.+-]+@[\w-]+\.[\w.]+/,/©|copyright|جميع الحقوق|حقوق محفوظة/i,/openrouter|chatgpt|gpt-|instinct|kilo\.ai|free\.ai|stonech/i,/بقلم\s+\S+/];
+function checkText(s){
+  s=String(s||'').trim();
+  if(!s)return 'نص فاضي';
+  if(s.length>400)return 'نص طويل زيادة';
+  for(var i=0;i<BAD_TOKENS.length;i++)if(BAD_TOKENS[i].test(s))return 'نص فيه حاجة ممنوعة';
+  if(/[<>{}]/.test(s))return 'نص فيه رموز كود';
+  return '';
+}
+function arabicRatio(s){var m=String(s).match(/[\u0621-\u064A]/g);return m?m.length/Math.max(1,String(s).replace(/\s/g,'').length):0}
+function buildFromAI(json,cfg,P){
+  if(!json||!Array.isArray(json.pages)||!json.pages.length)throw new Error('الرد مفيهوش صفحات');
+  var pages=[],ans=[],qi=1;
+  json.pages.slice(0,24).forEach(function(pg){
+    var title=String(pg.title||'').trim();
+    if(checkText(title))throw new Error('عنوان صفحة مرفوض: '+checkText(title));
+    var items=(pg.items||[]).map(function(it){
+      if(typeof it==='string')return {h:'',d:it};
+      return {h:String(it.h||'').trim(),d:String(it.d||'').trim()};
+    }).filter(function(it){return it.d});
+    if(!items.length)return;
+    items=items.slice(0,4);
+    items.forEach(function(it){
+      var e=checkText(it.d)||checkText(it.h);
+      if(e)throw new Error('محتوى مرفوض: '+e);
+    });
+    pages.push({k:'concept',title:title||cfg.topicTitle||P.title,items:items});
+    var qs=(pg.qs||pg.q||[]).slice(0,3).filter(function(q){return q&&q.q});
+    if(qs.length){
+      pages.push({k:'qa',title:'تدريبات',items:qs.map(function(q){
+        var qq=String(q.q).trim(),aa=String(q.a||'').trim();
+        if(checkText(qq)||checkText(aa))throw new Error('سؤال مرفوض');
+        ans.push({q:(qi++)+'. '+qq,a:aa});
+        return {q:qq,a:aa};
+      })});
+    }
+  });
+  if(!pages.length)throw new Error('مفيش صفحات صالحة في الرد');
+  var all=pages.map(function(p){return p.title+p.items.map(function(i){return i.d}).join('')}).join(' ');
+  if(cfg.subject!=='english'&&arabicRatio(all)<0.5)throw new Error('الرد مش عربي واضح');
+  return {pages:pages,answers:ans,title:String(json.title||'').trim().slice(0,80)};
+}
+function callAI(cfg){
+  var prov=cfg.provider,conf=AI_PROV[prov],hdr={'Content-Type':'application/json'};
+  var body={messages:[{role:'user',content:aiPrompt(cfg)}],temperature:0.5};
+  if(prov==='openrouter'){
+    if(!cfg.key)return Promise.reject(new Error('محتاج تحط مفتاح OpenRouter الأول'));
+    body.model=cfg.model||'deepseek/deepseek-chat-v3-0324:free';
+    hdr['Authorization']='Bearer '+cfg.key;
+    hdr['HTTP-Referer']='https://ofawzy371.github.io/factory/';
+    hdr['X-Title']='Product Factory';
+  }
+  return fetch(conf.url,{method:'POST',headers:hdr,body:JSON.stringify(body),signal:AbortSignal.timeout(60000)})
+    .then(function(r){return r.text().then(function(t){
+      if(!r.ok)throw new Error('المزوّد رجّع خطأ '+r.status+(t?' — '+String(t).slice(0,120):''));
+      var j;try{j=JSON.parse(t)}catch(e){throw new Error('رد المزوّد مش JSON')}
+      var c=j.choices&&j.choices[0];
+      var txt=c?(c.message&&c.message.content)||c.text||'':'';
+      if(!txt)throw new Error('رد المزوّد فاضي');
+      return txt;
+    })});
+}
+
+/* ==== src/ui1.js ==== */
+/* الواجهة — الحالة والخطوات */
+var LS_D='pf_draft_v1',LS_A='pf_ai_v1',LS_V='pf_versions_v1';
+var S={step:1,type:'workbook',title:'',author:'Osama Fawzy',stage:'KG',grade:'KG1',subject:'arabic',topicId:'letters',
+  customTopic:'',pages:20,theme:'teal',version:'1.0',source:'bank',ai:{provider:'kilo',key:'',model:'deepseek/deepseek-chat-v3-0324:free'},product:null,aiResult:null,aiError:'',aiNote:'',busy:false,cur:0,ver:false};
+function save(){try{var d={};['step','type','title','author','stage','grade','subject','topicId','customTopic','pages','theme','version','source'].forEach(function(k){d[k]=S[k]});localStorage.setItem(LS_D,JSON.stringify(d))}catch(e){}}
+function load(){
+  try{var d=JSON.parse(localStorage.getItem(LS_D)||'null');if(d&&typeof d==='object'){Object.keys(d).forEach(function(k){if(d[k]!==undefined&&S[k]!==undefined)S[k]=d[k]})}}catch(e){}
+  try{var a=JSON.parse(localStorage.getItem(LS_A)||'null');if(a&&typeof a==='object'){S.ai=Object.assign(S.ai,a)}}catch(e){}
+  S.product=null;
+}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function toast(m){var t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.classList.remove('on')},2600)}
+function stageObj(k){return STAGES.filter(function(s){return s.k===k})[0]}
+function curTopic(){return findTopic(S.stage,S.subject,S.topicId)}
+function autoTitle(){
+  var tp=curTopic(),st=stageObj(S.stage);
+  if(S.customTopic)return S.customTopic.slice(0,60);
+  if(!tp)return '';
+  var g=S.grade&&S.grade!=='عام'?' '+S.grade:'';
+  var map={booklet:'كتاب',workbook:'مذكرة تدريبات',planner:'بلانر',worksheets:'أوراق عمل',cards:'كروت'};
+  var w=map[S.type]||'منتج';
+  var base=tp.t.indexOf(w)===0?tp.t:w+' '+tp.t;
+  return (base+(g?' — '+g:'')).replace(/\s+/g,' ').trim();
+}
+function stepsHTML(){
+  var names=['النوع','السنة والمادة','المحتوى','المعاينة'];
+  return names.map(function(n,i){var k=i+1;var cls=S.step===k?'on':(S.step>k?'done':'');return '<div class="st '+cls+'"><b>'+(S.step>k?'✓':k)+'</b>'+n+'</div>'}).join('');
+}
+function go(n){S.step=n;save();render();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){
+  $('#steps').innerHTML=stepsHTML();
+  $('#app').innerHTML=S.ver?versionsScreen():(S.step===1?step1():S.step===2?step2():S.step===3?step3():step4());
+  wire();
+  if(S.step===4&&!S.ver)afterPreview();
+}
+function wire(){
+  var app=$('#app');
+  app.onclick=function(e){
+    var t=e.target.closest('[data-act]');if(!t)return;
+    var act=t.getAttribute('data-act'),v=t.getAttribute('data-v');
+    if(act==='type'){S.type=v;S.title=S.title||'';save();render()}
+    else if(act==='pages'){S.pages=+v;save();render()}
+    else if(act==='theme'){S.theme=v;save();render()}
+    else if(act==='stage'){S.stage=v;S.grade=stageObj(v).g[0];S.subject=SUBJ_BY_STAGE[v][0];var t0=topicsFor(S.stage,S.subject)[0];S.topicId=t0?t0.id:'';save();render()}
+    else if(act==='grade'){S.grade=v;save();render()}
+    else if(act==='subject'){S.subject=v;var t1=topicsFor(S.stage,S.subject)[0];S.topicId=t1?t1.id:'';save();render()}
+    else if(act==='topic'){S.topicId=v;S.customTopic='';S.source='bank';S.title=autoTitle();save();render()}
+    else if(act==='source'){S.source=v;save();render()}
+    else if(act==='next'){go(Math.min(4,S.step+1))}
+    else if(act==='back'){go(Math.max(1,S.step-1))}
+    else if(act==='gen'){makeProduct()}
+    else if(act==='ai'){runAI()}
+    else if(act==='print'){window.print()}
+    else if(act==='dl'){downloadProduct()}
+    else if(act==='edit'){openEdit(+v)}
+    else if(act==='del'){delPage(+v)}
+    else if(act==='jump'){jumpPage()}
+    else if(act==='pg'){S.cur=+v;jumpPage()}
+    else if(act==='versions'){S.ver=true;render()}
+    else if(act==='closever'){S.ver=false;render()}
+    else if(act==='vjson'){downloadVersions()}
+    else if(act==='vcopy'){copyVersions()}
+    else if(act==='vreg'){registerProduct()}
+    else if(act==='vbump'){bumpVersion(v)}
+    else if(act==='vstop'){stopVersion(v)}
+    else if(act==='vdel'){delVersion(v)}
+    else if(act==='vnew'){newProductEntry()}
+  };
+  app.onchange=function(e){
+    var t=e.target;
+    if(t.id==='title'){S.title=t.value.trim();save()}
+    if(t.id==='author'){S.author=t.value.trim()||'Osama Fawzy';save()}
+    if(t.id==='cTopic'){S.customTopic=t.value;S.source=t.value.trim()?'ai':'bank';if(t.value.trim())S.title=t.value.trim();save()}
+    if(t.id==='verInput'){S.version=t.value.trim()||'1.0';save()}
+    if(t.id==='aiProv'){S.ai.provider=t.value;save();render()}
+    if(t.id==='aiKey'){S.ai.key=t.value.trim();saveAI()}
+    if(t.id==='aiModel'){S.ai.model=t.value.trim();saveAI()}
+  };
+}
+function saveAI(){try{localStorage.setItem(LS_A,JSON.stringify(S.ai))}catch(e){}}
+/* ——— خطوة ١ ——— */
+function step1(){
+  var pg=[8,12,16,20,28,36,48];
+  return '<h1 class="h">إيه اللي هتعمله؟</h1><p class="sub">اختار النوع، حدد عدد الصفحات واللون، وبعدها السنة والمادة.</p>'
+  +'<div class="card"><h2><span class="n">١</span> نوع المنتج</h2><div class="types">'
+  +TYPES.map(function(t){return '<button class="type '+(S.type===t.k?'on':'')+'" data-act="type" data-v="'+t.k+'"><span class="ic">'+t.ic+'</span><b>'+t.n+'</b><span>'+t.d+'</span></button>'}).join('')
+  +'</div></div>'
+  +'<div class="card"><h2><span class="n">٢</span> بيانات المنتج</h2>'
+  +'<label class="f">عنوان المنتج</label><input type="text" id="title" value="'+esc(S.title||autoTitle())+'" placeholder="مثال: مذكرة تدريبات حروف KG1">'
+  +'<label class="f">الاسم اللي يظهر على الغلاف والتذييل</label><input type="text" id="author" value="'+esc(S.author)+'">'
+  +'<div class="hint">اسمك انت بس. مفيش أي علامة أو حقوق لحد تاني في المنتج.</div>'
+  +'<label class="f">عدد الصفحات</label><div class="chips">'+pg.map(function(n){return '<button class="chip '+(S.pages===n?'on':'')+'" data-act="pages" data-v="'+n+'">'+arNum(n)+'</button>'}).join('')+'</div>'
+  +'<label class="f">لون المنتج</label><div class="swatches">'+THEMES.map(function(t){return '<div class="sw '+(S.theme===t.k?'on':'')+'" style="background:'+t.c+'" title="'+t.n+'" data-act="theme" data-v="'+t.k+'"></div>'}).join('')+'</div>'
+  +'</div>'
+  +'<button class="btn" data-act="next">التالي: السنة والمادة</button>';
+}
+/* ——— خطوة ٢ ——— */
+function step2(){
+  var st=stageObj(S.stage),subs=SUBJ_BY_STAGE[S.stage]||['general'],tps=topicsFor(S.stage,S.subject);
+  var h='<h1 class="h">لمين المنتج؟</h1><p class="sub">المرحلة ← السنة ← المادة ← الموضوع. المحتوى المدمج مضمون، وأي موضوع تاني يتولد بالموديل.</p>';
+  h+='<div class="card"><h2><span class="n">١</span> المرحلة</h2><div class="chips">'
+    +STAGES.map(function(s){return '<button class="chip '+(S.stage===s.k?'on':'')+'" data-act="stage" data-v="'+s.k+'">'+s.n+'</button>'}).join('')+'</div>';
+  h+='<label class="f">السنة / الصف</label><div class="chips">'
+    +st.g.map(function(g){return '<button class="chip '+(S.grade===g?'on':'')+'" data-act="grade" data-v="'+g+'">'+g+'</button>'}).join('')+'</div></div>';
+  h+='<div class="card"><h2><span class="n">٢</span> المادة</h2><div class="chips">'
+    +subs.map(function(k){return '<button class="chip '+(S.subject===k?'on':'')+'" data-act="subject" data-v="'+k+'">'+SUBJECTS[k]+'</button>'}).join('')+'</div></div>';
+  h+='<div class="card"><h2><span class="n">٣</span> الموضوع</h2>';
+  if(tps.length){
+    h+='<div class="items-list">'+tps.map(function(t){
+      return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.t)+'</b><span>'+esc(t.d||'')+'</span></button>';
+    }).join('')+'</div>';
+  } else {
+    h+='<div class="note">مفيش محتوى مدمج للمادة دي في المرحلة دي — هيتولد بالموديل.</div>';
+  }
+  h+='<label class="f">أو اكتب موضوع تاني</label><input type="text" id="cTopic" value="'+esc(S.customTopic)+'" placeholder="مثال: الجهاز التنفسي — شرح وتدريبات">'
+  +'<div class="hint">لو كتبت موضوع، المنتج هيتبني بالموديل ومحتواه «مسودة» تراجعها قبل البيع.</div></div>'
+  +'<div class="row"><button class="btn alt" data-act="back">رجوع</button><button class="btn" data-act="next">التالي: المحتوى</button></div>';
+  return h;
+}
+
+/* ==== src/ui2.js ==== */
+/* الواجهة — المحتوى والمعاينة والإصدارات */
+function step3(){
+  var tp=curTopic(),kind=tp?tp.kind:'ai',bank=!!tp&&!S.customTopic;
+  var h='<h1 class="h">المحتوى</h1><p class="sub">المحتوى المدمج مضمون ومظبوط كل مرة. الموديل بيكتب «مسودة» تراجعها قبل البيع.</p>';
+  h+='<div class="card"><h2><span class="n">١</span> ملخص المنتج</h2>'
+   +'<div class="kv"><span>النوع</span><b>'+(TYPES.filter(function(t){return t.k===S.type})[0]||{}).n+'</b></div>'
+   +'<div class="kv"><span>المرحلة</span><b>'+gradeLabel(S)+'</b></div>'
+   +'<div class="kv"><span>المادة</span><b>'+esc(SUBJECTS[S.subject]||'عام')+'</b></div>'
+   +'<div class="kv"><span>الموضوع</span><b>'+esc(S.customTopic||(tp?tp.t:'—'))+'</b></div>'
+   +'<div class="kv"><span>الصفحات</span><b>'+arNum(S.pages)+'</b></div></div>';
+  h+='<div class="card"><h2><span class="n">٢</span> مصدر المحتوى</h2><div class="chips">'
+   +'<button class="chip '+(S.source==='bank'?'on':'')+'" data-act="source" data-v="bank">محتوى مدمج (مضمون)</button>'
+   +'<button class="chip '+(S.source==='ai'?'on':'')+'" data-act="source" data-v="ai">بالموديل (مسودة)</button></div>';
+  if(S.source==='bank'){
+    if(!bank)h+='<div class="note" style="margin-top:10px">الموضوع اللي اخترته مش في المحتوى المدمج. حوّل لـ «بالموديل» أو اختار موضوع تاني.</div>';
+    else h+='<div class="note ok" style="margin-top:10px">المحتوى ده جاهز عندي ('
+      +({letters:'٢٨ حرف',numbers:'٢١ رقم',english:'٢٦ حرف',words:'قوائم كلمات',math:'تمارين محسوبة',concept:'شرح وتدريبات',planner:'صفحات بلانر'}[kind]||'محتوى')+') — مفيش أي موديل في الطريق، والناتج ثابت كل مرة.</div>';
+  } else {
+    h+='<div class="note" style="margin-top:10px">اللي بيكتبه الموديل مسودة. راجع كل صفحة قبل ما تطبع أو تبيع.</div>';
+    h+='<label class="f">المزوّد</label><select id="aiProv">'
+      +Object.keys(AI_PROV).map(function(k){return '<option value="'+k+'" '+(S.ai.provider===k?'selected':'')+'>'+AI_PROV[k].n+'</option>'}).join('')+'</select>';
+    h+='<div class="route" style="font-size:12px;color:#6d5312;background:#fdf7e6;border:1px solid #ecdfb8;border-radius:10px;padding:9px 11px;margin-top:10px">طلبك هيروح لـ <b>'+AI_PROV[S.ai.provider].n+'</b>'+(S.ai.provider==='openrouter'?' بمفتاحك المحفوظ على جهازك':' — مسار عام بدون مفتاح')+'. مفيش أي مزوّد تاني بياخد الطلب من غير ما تدوس «جرّب مسار بديل».</div>';
+    if(S.ai.provider==='openrouter'){
+      h+='<label class="f">مفتاح OpenRouter (بيتحفظ على جهازك بس)</label><input type="text" id="aiKey" value="'+esc(S.ai.key)+'" placeholder="sk-or-...">'
+       +'<label class="f">الموديل</label><input type="text" id="aiModel" value="'+esc(S.ai.model)+'">';
+    }
+    h+='<div style="margin-top:12px"><button class="btn gold" data-act="ai" '+(S.busy?'disabled':'')+'>'+(S.busy?'بيتولّد…':'ابنِ المحتوى بالموديل')+'</button></div>';
+    if(S.aiError)h+='<div class="note err" style="margin-top:10px">'+esc(S.aiError)+'</div><div style="margin-top:8px"><button class="btn alt sm" data-act="ai">جرّب مسار بديل</button></div>';
+    if(S.aiResult)h+='<div class="note ok" style="margin-top:10px">المحتوى جاهز: '+arNum(S.aiResult.pages.length)+' صفحة من الموديل — مسودة.</div>';
+  }
+  h+='</div>';
+  h+='<div class="row"><button class="btn alt" data-act="back">رجوع</button><button class="btn" data-act="gen">اعمل المعاينة</button></div>';
+  return h;
+}
+function makeProduct(){
+  if(S.source==='ai'&&!S.aiResult){toast('ابنِ المحتوى بالموديل الأول');return}
+  var cfg={id:slugify(S.title||autoTitle())+'-'+slugify(S.grade||''),title:(S.title||autoTitle()).replace(/\s+/g,' ').trim(),author:S.author||'Osama Fawzy',
+    type:S.type,stage:S.stage,grade:S.grade,subject:S.subject,topicId:S.topicId,theme:S.theme,pages:+S.pages,
+    version:S.version,source:S.source,freeTopic:S.customTopic};
+  var P=generateProduct(cfg);
+  if(S.source==='ai'&&S.aiResult){
+    var fixed=P.pages.filter(function(p){return p.k==='cover'||p.k==='intro'||p.k==='toc'});
+    P.pages=fixed.concat(S.aiResult.pages);
+    if(S.aiResult.answers.length)P.pages.push({k:'answers',title:'الإجابات',items:S.aiResult.answers});
+    P.source='ai';P.pages=P.pages.map(function(p){return p});
+    P.pageCount=P.pages.length;
+    P.draft=true;
+  }
+  S.product=P;S.cur=0;S.ver=false;go(4);
+}
+function step4(){
+  var P=S.product;if(!P)return '<h1 class="h">مفيش منتج</h1><button class="btn" data-act="back">رجوع</button>';
+  var h='<h1 class="h">'+esc(P.title)+'</h1><p class="sub">'+arNum(P.pageCount)+' صفحة · A4 · '+esc(P.author)+' · الإصدار '+esc(P.version)+(P.source==='ai'?' · <span class="badge gold">مسودة</span>':' · <span class="badge">محتوى مضمون</span>')+'</p>';
+  if(P.source==='ai')h+='<div class="note" style="margin-bottom:8px">المحتوى ده من الموديل — راجع كل صفحة (تعديل/حذف) قبل الطباعة والبيع.</div>';
+  h+='<div class="card" id="prevCard" style="padding:12px"><div class="pgtop">'
+   +'<button class="iconbtn" data-act="jump" data-v="-1">‹ السابق</button>'
+   +'<div class="pgmid">صفحة <input type="number" id="jump" min="1" max="'+P.pageCount+'" value="'+(S.cur+1)+'"> من '+arNum(P.pageCount)+'</div>'
+   +'<button class="iconbtn" data-act="jump" data-v="1">التالي ›</button></div>'
+   +'<div class="thumbs" id="thumbs">'+P.pages.map(function(pg,i){return '<div class="thumb '+(i===S.cur?'on':'')+'" data-act="pg" data-v="'+i+'"><div class="box"><div class="tbar" style="background:'+(pg.k==='cover'?P.accent:'#fff')+';border-bottom:1px solid #eee"></div><div class="ttl">'+esc((pg.title||'').slice(0,26))+'</div></div><span>'+arNum(i+1)+'</span></div>'}).join('')+'</div>'
+   +'<div class="stagewrap" id="stage">'+P.pages.map(function(pg,i){return '<div class="sheetwrap" id="sw'+i+'">'+renderPage(P,pg,i,P.pageCount)
+     +'<div class="pgact"><button data-act="edit" data-v="'+i+'">تعديل</button>'+(pg.k!=='cover'?'<button data-act="del" data-v="'+i+'">حذف</button>':'')+'</div></div>'}).join('')+'</div></div>';
+  h+='<div class="card"><h2>الإصدار</h2>'
+   +'<label class="f" style="margin-top:0">رقم الإصدار اللي هيظهر في المنتج</label><input type="text" id="verInput" value="'+esc(P.version)+'">'
+   +'<div class="kv" style="margin-top:8px"><span>التاريخ</span><b>'+esc(P.date)+'</b></div>'
+   +'<div class="kv"><span>مسار المنتج</span><b class="ltr" style="font-size:11px;word-break:break-all">'+esc(productUrl(P.id))+'</b></div></div>';
+  h+='<div class="row"><button class="btn alt" data-act="back">رجوع للتعديل</button><button class="btn" data-act="dl">نزّل المنتج</button></div>'
+   +'<button class="btn gold" data-act="print" style="margin-top:10px">طباعة / حفظ PDF (A4)</button>'
+   +'<div class="hint" style="text-align:center;margin-top:8px">من نافذة الطباعة اختار «حفظ كـ PDF» وورق A4 وهوامش «بلا» (Default).</div>';
+  return h;
+}
+function afterPreview(){
+  fitSheets();
+  window.onresize=fitSheets;
+  jumpTo(S.cur,false);
+}
+function fitSheets(){
+  var wrap=$('#stage');if(!wrap)return;
+  var avail=wrap.clientWidth-20,s=Math.min(1,avail/794);
+  $$('.sheetwrap',wrap).forEach(function(w){
+    w.style.width=(794*s)+'px';w.style.height=(1123*s)+'px';
+    var sh=$('.sheet',w);if(sh){sh.style.transform='scale('+s+')';sh.style.transformOrigin='top right'}
+  });
+}
+function jumpTo(i,scroll){
+  var P=S.product;if(!P)return;
+  i=Math.max(0,Math.min(P.pageCount-1,i));S.cur=i;
+  $$('.thumb').forEach(function(t,k){t.classList.toggle('on',k===i)});
+  var inp=$('#jump');if(inp)inp.value=i+1;
+  if(scroll!==false){var el=$('#sw'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+function jumpPage(){
+  var P=S.product;if(!P)return;
+  var inp=$('#jump');var v=parseInt((inp&&inp.value)||'1',10)-1;
+  jumpTo(v,true);
+}
+function openEdit(i){
+  var P=S.product,pg=P.pages[i];if(!pg)return;
+  var lines=(pg.items||[]).map(function(it){return it.h?it.h+' | '+it.d:(it.q?it.q+' | '+it.a:(it.w||it.d||it.big||it))}).join('\n');
+  var box=document.createElement('div');box.className='modal';box.id='editModal';
+  box.innerHTML='<div class="box"><h3>تعديل الصفحة '+arNum(i+1)+'</h3>'
+   +'<label class="f">عنوان الصفحة</label><input type="text" id="eTitle" value="'+esc(pg.title||'')+'">'
+   +((pg.items&&pg.items.length)?'<label class="f">العناصر (كل سطر عنصر — للشرح اكتب: العنوان | الشرح)</label><textarea id="eItems" style="min-height:150px">'+esc(lines)+'</textarea>':'')
+   +'<div class="row" style="margin-top:14px"><button class="btn alt" id="eCancel">إلغاء</button><button class="btn" id="eSave">حفظ</button></div></div>';
+  document.body.appendChild(box);
+  $('#eCancel').onclick=function(){box.remove()};
+  $('#eSave').onclick=function(){
+    pg.title=$('#eTitle').value.trim()||pg.title;
+    var ta=$('#eItems');
+    if(ta){
+      var rows=ta.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+      if(pg.items&&pg.items.length&&typeof pg.items[0]==='object'){
+        pg.items=rows.map(function(r){
+          var p=r.split('|');
+          if(p.length>1){
+            if(pg.items[0].q!==undefined)return {q:p[0].trim(),a:p[1].trim()};
+            return {h:p[0].trim(),d:p.slice(1).join('|').trim()};
+          }
+          if(pg.items[0].q!==undefined)return {q:r,a:''};
+          if(pg.items[0].w!==undefined)return {w:r,l:''};
+          if(pg.items[0].big!==undefined)return {big:r,sm:''};
+          return {h:'',d:r};
+        });
+      } else pg.items=rows;
+    }
+    P.edited=true;box.remove();render();
+  };
+}
+function delPage(i){
+  var P=S.product;if(!P||P.pages.length<3)return;
+  P.pages.splice(i,1);P.pageCount=P.pages.length;S.cur=Math.max(0,i-1);toast('الصفحة اتشالت');render();
+}
+function downloadProduct(){
+  var P=S.product;if(!P)return;
+  P.version=$('#verInput')?($('#verInput').value.trim()||P.version):P.version;
+  var css=productCss($('#appcss').textContent);
+  var html=buildProductFile(P,css);
+  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=(P.title||'product').replace(/[\\\/:*?"<>|]/g,'-')+'-v'+P.version+'.html';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+  toast('المنتج اتنزّل — ارفعه على مساره');
+}
+/* ——— الإصدارات ——— */
+function getVersions(){try{var v=JSON.parse(localStorage.getItem(LS_V)||'null');if(v&&v.products)return v}catch(e){}return {updated:todayISO(),products:{}}}
+function setVersions(v){v.updated=todayISO();localStorage.setItem(LS_V,JSON.stringify(v))}
+function versionsScreen(){
+  var V=getVersions(),ids=Object.keys(V.products);
+  var h='<h1 class="h">الإصدارات</h1><p class="sub">كل منتج ليه رقم إصدار، والمنتج نفسه بيسأل على آخر نسخة من الملف ده. الرابط اللي بيتقرأ منه: <b style="direction:ltr;display:inline-block">'+VERSIONS_URL+'</b></p>';
+  h+='<div class="card"><h2>المنتجات المسجلة</h2>';
+  if(!ids.length)h+='<div class="mini">مفيش منتجات مسجلة. اعمل منتج من الخطوات وبعدها «سجّل المنتج ده».</div>';
+  ids.forEach(function(id){
+    var p=V.products[id];
+    h+='<div style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px">'
+     +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:13.5px">'+esc(p.title)+'</b><span class="badge">'+esc(p.latest)+'</span></div>'
+     +'<div class="mini" style="direction:ltr;text-align:left;word-break:break-all">'+esc(id)+'</div>'
+     +'<div class="mini">آخر نسخة: '+esc(p.latest)+' · '+esc(p.date||'')+(p.stopped&&p.stopped.length?' · متوقف: '+esc(p.stopped.join(', ')):'')+'</div>'
+     +'<div class="row" style="margin-top:8px;gap:6px"><button class="btn alt sm" data-act="vbump" data-v="'+esc(id)+'">نسخة جديدة</button>'
+     +'<button class="btn alt sm" data-act="vstop" data-v="'+esc(id)+'">وقف نسخة</button>'
+     +'<button class="btn alt sm" data-act="vdel" data-v="'+esc(id)+'">حذف</button></div></div>';
+  });
+  h+='</div>';
+  if(S.product)h+='<button class="btn" data-act="vreg">سجّل المنتج الحالي ('+esc(S.product.version)+')</button>';
+  h+='<button class="btn gold" data-act="vjson" style="margin-top:10px">نزّل versions.json</button>'
+   +'<button class="btn alt" data-act="vcopy" style="margin-top:8px">انسخ محتوى الملف</button>'
+   +'<div class="note" style="margin-top:12px">الخطوة الأخيرة بإيدك: ارفع <b>versions.json</b> في ريبو <b>factory</b> (root)، وارفع ملف المنتج في <b>factory/p/&lt;id&gt;.html</b> بنفس الـ id اللي فوق. بعدها أي نسخة قديمة عند حد هتلاقي التحديث.</div>'
+   +'<button class="btn alt" data-act="closever" style="margin-top:12px">رجوع للمصنع</button>';
+  return h;
+}
+function registerProduct(){
+  var P=S.product;if(!P)return;var V=getVersions();
+  V.products[P.id]={title:P.title,latest:P.version,date:P.date,url:productUrl(P.id),stopped:(V.products[P.id]||{}).stopped||[]};
+  setVersions(V);toast('اتسجل: '+P.id);render();
+}
+function bumpVersion(id){
+  var V=getVersions(),p=V.products[id];if(!p)return;
+  var nv=prompt('رقم النسخة الجديدة',bump(p.latest));if(!nv)return;
+  p.latest=nv.trim();p.date=todayISO();setVersions(V);toast('بقى '+p.latest);render();
+}
+function bump(v){var a=String(v||'1.0').split('.');a[1]=String(parseInt(a[1]||0,10)+1);return a.join('.')}
+function stopVersion(id){
+  var V=getVersions(),p=V.products[id];if(!p)return;
+  var sv=prompt('النسخة اللي عايز توقفها',p.latest);if(!sv)return;
+  p.stopped=p.stopped||[];if(p.stopped.indexOf(sv.trim())<0)p.stopped.push(sv.trim());
+  setVersions(V);toast('اتوقفت '+sv);render();
+}
+function delVersion(id){var V=getVersions();delete V.products[id];setVersions(V);render()}
+function versionsJSON(){var V=getVersions();return JSON.stringify(V,null,2)}
+function downloadVersions(){
+  var blob=new Blob([versionsJSON()],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='versions.json';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1200);toast('versions.json اتنزّل');
+}
+function copyVersions(){
+  var t=versionsJSON();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('اتنسخ')},function(){toast('النسخ مش متاح — استخدم التنزيل')});
+  else toast('النسخ مش متاح — استخدم التنزيل');
+}
+/* ——— الموديل ——— */
+function runAI(){
+  var cfg={topic:S.customTopic||(curTopic()?curTopic().t:''),title:S.title||autoTitle(),stage:S.stage,grade:S.grade,subject:S.subject,pages:S.pages,provider:S.ai.provider,key:S.ai.key,model:S.ai.model};
+  S.busy=true;S.aiError='';render();
+  callAI(cfg).then(function(txt){
+    var json=extractJSON(txt);
+    var P={title:cfg.title,subjectName:SUBJECTS[S.subject]||''};
+    S.aiResult=buildFromAI(json,cfg,P);
+    S.busy=false;render();toast('المحتوى جاهز — مسودة');
+  }).catch(function(e){
+    S.busy=false;S.aiError=(e&&e.message)?e.message:'مشكلة اتصال';
+    if(/failed to fetch|networkerror|load failed|timeout/i.test(S.aiError))S.aiError='مفيش اتصال بالمزوّد';
+    render();
+  });
+}
+window.addEventListener('load',function(){
+  load();render();
+  var bv=$('#btnVer');if(bv)bv.onclick=function(){S.ver=!S.ver;render()};
+  var fv=$('#fver');if(fv)fv.textContent='الإصدار 1.0';
+  window.__pf={S:S,make:makeProduct,gen:generateProduct,render:render};
+});
+</script>
+</body>
+</html>
