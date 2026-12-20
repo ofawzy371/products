@@ -2181,8 +2181,8 @@ function step3(){
   h+='<div class="card"><h2><span class="n">١</span> ملخص المنتج</h2>'
    +'<div class="kv"><span>النوع</span><b>'+(TYPES.filter(function(t){return t.k===S.type})[0]||{}).n+'</b></div>'
    +'<div class="kv"><span>المرحلة</span><b>'+gradeLabel(S)+'</b></div>'
-   +'<div class="kv"><span>المادة</span><b>'+esc(SUBJECTS[S.subject]||'عام')+'</b></div>'
-   +'<div class="kv"><span>الموضوع</span><b>'+esc(S.customTopic||(tp?tp.t:'—'))+'</b></div>'
+   +'<div class="kv"><span>المادة</span><b>'+esc(S.subjectName||SUBJECTS[S.subject]||'عام')+'</b></div>'
+   +'<div class="kv"><span>الموضوع</span><b>'+esc(S.customTopic||(tp?((window.pfTitleFor?pfTitleFor(S.stage,S.grade,S.track,S.subjectName,tp.t):tp.t)):'—'))+'</b></div>'
    +'<div class="kv"><span>الصفحات</span><b>'+arNum(S.pages)+'</b></div></div>';
   h+='<div class="card"><h2><span class="n">٢</span> مصدر المحتوى</h2><div class="chips">'
    +'<button class="chip '+(S.source==='bank'?'on':'')+'" data-act="source" data-v="bank">محتوى مدمج (مضمون)</button>'
@@ -10597,7 +10597,7 @@ function step2(){
   h+='<div class="card"><h2><span class="n">'+(num+1)+'</span> الموضوع</h2>';
   if(tps.length){
     h+='<div class="items-list">'+tps.map(function(t){
-      return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.t)+'</b><span>'+esc(t.d||'')+(t.gradeTopic?' — '+arNum((t.c||[]).length)+' وحدات · التغطية الكاملة '+arNum(needPages(t))+' صفحة':'')+'</span></button>';
+      return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.gradeTopic&&window.pfTitleFor?pfTitleFor(S.stage,S.grade,S.track,S.subjectName,t.t):t.t)+'</b><span>'+esc(t.d||'')+(t.gradeTopic?' — '+arNum((t.c||[]).length)+' وحدات · التغطية الكاملة '+arNum(needPages(t))+' صفحة':'')+'</span></button>';
     }).join('')+'</div>';
   } else {
     h+='<div class="note">مفيش محتوى مدمج للمادة دي في السنة دي — اكتب موضوعًا أو استخدم الموديل.</div>';
@@ -12443,7 +12443,7 @@ genGradeProduct=function(cfg,tp){
   var DB={
    'الجين والكروموسوم':{steps:['عرّف الجين.','عرّف الكروموسوم.','حدد العلاقة بينهما.','اذكر عدد الكروموسومات.','اربط بالصفة.'],
     mistakes:'الخطأ الشائع الخلط بين الجين والكروموسوم، أو الظن أن كل كروموسوم يحمل جينًا واحدًا، أو نسيان الأليل.',
-    map:[{a:'الجين',b:'قطعة DNA'},{a:'الكروموسوم',b:'يحمل جينات'},{a:'الأليل',b:'صورة الجين'},{a:'الزوج',b:'٢٦ في الإنسان'}],
+    map:[{a:'الجين',b:'قطعة DNA'},{a:'الكروموسوم',b:'يحمل جينات'},{a:'الأليل',b:'صورة الجين'},{a:'الزوج',b:'٢٣ زوجًا في الإنسان'}],
     ex2:['صفة لون العين.','يحملها جين على كروموسوم.','النتيجة: لكل شخص أليلان.'],
     tr2:'اشرح العلاقة بين الجين والكروموسوم.',
     q:[
@@ -13317,12 +13317,30 @@ genGradeProduct=function(cfg,tp){
   var RA=new RegExp('(['+AR+'])(['+DG+'])','g'),RB=new RegExp('(['+DG+'])(['+AR+'])','g');
   var UN=/(ضلع|طول|عرض|نق|قطر|ارتفاع|مساحة|محيط|حجم|وتر|قاعدة|سم|كم|دسم|مل|لتر|م)([٢٣])(?![0-9\u0660-\u0669])/g;
   function nz(s){return String(s).replace(UN,function(_,u,d){return u+(d==='٢'?'²':'³')}).replace(RA,'$1\u00A0$2').replace(RB,'$1\u00A0$2')}
-  function walk(v){
-    if(typeof v==='string')return nz(v);
-    if(Array.isArray(v))return v.map(walk);
-    if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){o[k]=walk(v[k])});return o}
+  function walk(v,f){
+    if(typeof v==='string')return nz(f?f(v):v);
+    if(Array.isArray(v))return v.map(function(x){return walk(x,f)});
+    if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){o[k]=walk(v[k],f)});return o}
     return v;
   }
+  function scrub(s,cfg,tp,title){
+    s=String(s==null?'':s);
+    var raw=(tp&&tp.t)||'';
+    if(raw&&s.indexOf(raw)>=0)s=s.split(raw).join(title||subjLabel(cfg,tp));
+    if(cfg.stage==='S'){
+      var tr=cfg.track||(typeof S!=='undefined'?(S.track||''):'');
+      if(/^gen-/.test(tr||'')){
+        s=s.replace(/\s*\(مستوى متقدم\)/g,'')
+           .replace(/\s*—\s*الصف[^—·]*بكالوريا/g,'')
+           .replace(/بكالوريا\s*—\s*[^·]*/g,'')
+           .replace(/بكالوريا/g,'');
+      }
+    }
+    return s;
+  }
+  window.pfTitleFor=function(stage,grade,track,subjectName,topicTitle){
+    try{return buildTitle({stage:stage,grade:grade,track:track,subjectName:subjectName},{t:topicTitle||''})}catch(e){return subjectName||topicTitle||''}
+  };
   var GENP=genGradeProduct;
   genGradeProduct=function(cfg,tp){
     var P=GENP(cfg,tp);
@@ -13382,7 +13400,9 @@ genGradeProduct=function(cfg,tp){
       }
       else break;
     }
-    P.pages=P.pages.map(walk);
+    var f=(title?function(x){return scrub(x,cfg,tp,title)}:null);
+    P.pages=P.pages.map(function(x){return walk(x,f)});
+    if(title)P.topicTitle=subjLabel(cfg,tp);
     P.pageCount=P.pages.length;
     return P;
   };
