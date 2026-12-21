@@ -2243,7 +2243,7 @@ function step3(){
     }
     h+='<div style="margin-top:12px"><button class="btn gold" data-act="ai" '+(S.busy?'disabled':'')+'>'+(S.busy?'بيتولّد…':'ابنِ المحتوى بالموديل')+'</button></div>';
     if(S.aiError)h+='<div class="note err" style="margin-top:10px">'+esc(S.aiError)+'</div><div style="margin-top:8px"><button class="btn alt sm" data-act="ai">جرّب مسار بديل</button></div>';
-    if(S.aiResult)h+='<div class="note ok" style="margin-top:10px">المحتوى جاهز: '+arNum(S.aiResult.pages.length)+' صفحة من الموديل — مسودة.</div>';
+    if(S.aiResult)h+='<div class="note ok" style="margin-top:10px">المحتوى جاهز: '+(window.pfPlural?pfPlural(S.aiResult.pages.length,"page"):arNum(S.aiResult.pages.length)+' صفحة')+' من الموديل — مسودة.</div>';
   }
   h+='</div>';
   h+='<div class="row"><button class="btn alt" data-act="back">رجوع</button><button class="btn" data-act="gen">اعمل المعاينة</button></div>';
@@ -2273,7 +2273,7 @@ function makeProduct(){
 }
 function step4(){
   var P=S.product;if(!P)return '<h1 class="h">مفيش منتج</h1><button class="btn" data-act="back">رجوع</button>';
-  var h='<h1 class="h">'+esc(P.title)+'</h1><p class="sub">'+arNum(P.pageCount)+' صفحة · A4 · '+esc(P.author)+' · الإصدار '+esc(P.version)+(P.source==='ai'?' · <span class="badge gold">مسودة</span>':' · <span class="badge">محتوى مضمون</span>')+'</p>';
+  var h='<h1 class="h">'+esc(P.title)+'</h1><p class="sub">'+(window.pfPlural?pfPlural(P.pageCount,"page"):arNum(P.pageCount)+' صفحة')+' · A4 · '+esc(P.author)+' · الإصدار '+esc(P.version)+(P.source==='ai'?' · <span class="badge gold">مسودة</span>':' · <span class="badge">محتوى مضمون</span>')+'</p>';
   if(P.source==='ai')h+='<div class="note" style="margin-bottom:8px">المحتوى ده من الموديل — راجع كل صفحة (تعديل/حذف) قبل الطباعة والبيع.</div>';
   h+='<div class="card" id="prevCard" style="padding:12px"><div class="pgtop">'
    +'<button class="iconbtn" data-act="jump" data-v="-1">‹ السابق</button>'
@@ -10653,7 +10653,7 @@ function step2(){
   h+='<div class="card"><h2><span class="n">'+(num+1)+'</span> الموضوع</h2>';
   if(tps.length){
     h+='<div class="items-list">'+tps.map(function(t){
-      return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.lang==='en'?t.t:(t.gradeTopic&&window.pfTitleFor?pfTitleFor(S.stage,S.grade,S.track,S.subjectName,t.t):t.t))+'</b><span>'+esc(t.d||'')+(t.gradeTopic?' — '+arNum((t.c||[]).length)+' وحدات · التغطية الكاملة '+arNum(needPages(t))+' صفحة':'')+'</span></button>';
+      return '<button class="type '+(S.topicId===t.id?'on':'')+'" data-act="topic" data-v="'+t.id+'" style="margin-bottom:8px;width:100%"><b>'+esc(t.lang==='en'?t.t:(t.gradeTopic&&window.pfTitleFor?pfTitleFor(S.stage,S.grade,S.track,S.subjectName,t.t):t.t))+'</b><span>'+esc(t.d||'')+(t.gradeTopic?' — '+pfPlural((t.c||[]).length,"unit")+' · التغطية الكاملة '+pfPlural(needPages(t),"page"):'')+'</span></button>';
     }).join('')+'</div>';
   } else {
     h+='<div class="note">مفيش محتوى مدمج للمادة دي في السنة دي — اكتب موضوعًا أو استخدم الموديل.</div>';
@@ -10675,7 +10675,7 @@ function genGradeProduct(cfg,tp){
   var target=Math.max(6,Math.min(120,cfg.pages||16));
   var _need=needPages(tp);if(target<_need)target=_need;
   P.pages.push(coverPage(P,cfg));
-  P.pages[0].meta=(P.pages[0].meta||[]).concat(['تغطية: '+arNum((tp.c||[]).length)+' من '+arNum((tp.units||[]).length)+' وحدة']);
+  P.pages[0].meta=(P.pages[0].meta||[]).concat(['تغطية: '+arNum((tp.c||[]).length)+' من '+(window.pfPlural?pfPlural((tp.units||[]).length,"unit"):arNum((tp.units||[]).length)+' وحدة')]);
   if(tp.units&&tp.units.length>=9){
     P.pages.push({k:'map',title:'خطة المقرر',groups:[{ch:tp.t,term:'',lessons:tp.units.map(function(u,i){return {id:arNum(i+1),n:u}})}]});
   }
@@ -13407,7 +13407,7 @@ genGradeProduct=function(cfg,tp){
     if(title){
       P.title=title;
       P.pages.forEach(function(x){
-        if(x.k==='cover'){x.title=title;x.meta=[(STN[cfg.stage]||'')+' · '+(cfg.grade||''),subjLabel(cfg,tp)].filter(Boolean);
+        if(x.k==='cover'){x.title=title;x.meta=[((STN[cfg.stage]||'')+' '+(cfg.grade||'')).trim(),subjLabel(cfg,tp)].filter(Boolean);
           x.sub='تدريب مبني على منهج '+((STN[cfg.stage]||'')+' '+(cfg.grade||''))+' — مش بنك أسئلة صادر من الوزارة، وأي مطابقة للمنهج غير مؤكدة إن لم يُذكر مصدرها.';}
         if(x.k==='intro')x.title='كيف تستخدم '+title;
       });
@@ -13501,7 +13501,7 @@ genGradeProduct=function(cfg,tp){
       if(uniq.length){
         cov.list=uniq;
         var qn=P.pages.filter(function(x){return x.k==='exam'}).reduce(function(a,x){return a+((x.items||[]).length)},0);
-        cov.listNote=arNum(uniq.length)+' دروس · '+arNum(qn)+' سؤالًا';
+        cov.listNote=(window.pfPlural?window.pfPlural(uniq.length,'lesson'):arNum(uniq.length)+' دروس')+' · '+(window.pfPlural?window.pfPlural(qn,'question'):arNum(qn)+' سؤالًا');
       }
     })();
     var f=(title?function(x){return scrub(x,cfg,tp,title)}:null);
@@ -17135,7 +17135,7 @@ genGradeProduct=function(cfg,tp){
   window.pfTabs=function(){
     var cur=S.mode||'ar';
     function t(k,title,sub){return '<button class="tab '+(cur===k?'on':'')+'" data-act="mode" data-v="'+k+'"><b>'+title+'</b><span>'+sub+'</span></button>'}
-    return '<div class="tabs">'+t('ar','مسار عربي','منهج عربي كامل — ١٤٥ منتج')
+    return '<div class="tabs">'+t('ar','مسار عربي','منهج عربي كامل — ١٤٥ منتجًا')
       +t('en','مسار لغات — English','Math / Science / ICT / Social / History / Geography / English')
       +t('drill','كتب تدريب الوزارة','تمارين متدرجة + مراجعة + امتحان على نمط الوزارة + QR للكتاب الرسمي')+'</div>';
   };
@@ -17172,6 +17172,18 @@ genGradeProduct=function(cfg,tp){
     var txt=names[S.wmName||'osama']||names.osama;
     var logo=S.wmLogo?'<img class="lg" src="'+S.wmLogo+'" alt="">':'';
     return '<div class="wmark" aria-hidden="true"><div>'+logo+esc(txt)+'</div></div>';
+  }
+  function dedupeTitle(s){
+    s=String(s==null?'':s);
+    if(s.indexOf(' — ')<0)return s;
+    var seen={},out=[];
+    s.split(' — ').forEach(function(x){
+      var k=x.replace(/\s+/g,' ').trim();
+      if(!k)return;
+      if(seen[k])return;
+      seen[k]=1;out.push(x.trim());
+    });
+    return out.join(' — ');
   }
   function arDig(s){return s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
   var RP=renderPage;
@@ -17575,6 +17587,67 @@ genGradeProduct=function(cfg,tp){
       saveBlob(new Blob([bytes],{type:'application/pdf'}),'batch-'+all.length+'-products.pdf');
       setOut('batchout','تم — '+all.length+' منتج · '+imgs.length+' صفحة · '+(bytes.length/1048576).toFixed(1)+' ميجا');
     }catch(e){setOut('batchout','فشل: '+(e&&e.message))}
+  };
+})();
+
+
+/* ==== zz4-dedupe.js ==== */
+/* ==== src/zz4-dedupe.js ==== */
+/* منع تكرار أي جزء في عنوان المنتج أو الغلاف */
+(function(){
+  if(typeof generateProduct!=='function')return;
+  function dedupeTitle(s){
+    s=String(s==null?'':s);
+    if(s.indexOf(' — ')<0)return s;
+    var seen={},out=[];
+    s.split(' — ').forEach(function(x){
+      var k=x.replace(/\s+/g,' ').trim();
+      if(!k)return;
+      if(seen[k])return;
+      seen[k]=1;out.push(x.trim());
+    });
+    return out.join(' — ');
+  }
+  window.pfDedupeTitle=dedupeTitle;
+  var GENW=generateProduct;
+  generateProduct=function(cfg){
+    var P=GENW(cfg);
+    try{
+      if(P&&P.pages){
+        P.title=dedupeTitle(P.title);
+        P.pages.forEach(function(pg){if(pg&&typeof pg.title==='string')pg.title=dedupeTitle(pg.title)});
+      }
+    }catch(e){}
+    return P;
+  };
+})();
+
+
+/* ==== zz5-plural.js ==== */
+/* ==== src/zz5-plural.js ==== */
+/* صياغة العدّ بالأرقام العربية: ١ درس / ٢ درسان / ٣–١٠ دروس / ١١+ درسًا */
+(function(){
+  function num(n){n=Math.abs(Math.floor(+n||0));return (typeof arNum==='function')?arNum(n):String(n)}
+  var AR={
+    lesson:{one:'درس',two:'درسان',few:'دروس',many:'درسًا'},
+    question:{one:'سؤال',two:'سؤالان',few:'أسئلة',many:'سؤالًا'},
+    page:{one:'صفحة',two:'صفحتان',few:'صفحات',many:'صفحة'},
+    session:{one:'جلسة',two:'جلستان',few:'جلسات',many:'جلسة'},
+    product:{one:'منتج',two:'منتجان',few:'منتجات',many:'منتجًا'},
+    unit:{one:'وحدة',two:'وحدتان',few:'وحدات',many:'وحدة'},
+    exercise:{one:'تمرين',two:'تمرينان',few:'تمارين',many:'تمرينًا'}
+  };
+  var EN={lesson:['lesson','lessons'],question:['question','questions'],page:['page','pages'],session:['session','sessions'],product:['product','products'],unit:['unit','units'],exercise:['exercise','exercises']};
+  window.pfPlural=function(n,kind){
+    var f=AR[kind]||null;n=Math.floor(+n||0);
+    if(!f)return num(n);
+    if(n===0)return num(0)+' '+f.few;
+    var w=(n===1)?f.one:(n===2)?f.two:(n<=10)?f.few:f.many;
+    return num(n)+' '+w;
+  };
+  window.pfPluralEn=function(n,kind){
+    var f=EN[kind]||[kind,kind+'s'];n=Math.floor(+n||0);
+    return n+' '+(n===1?f[0]:f[1]);
   };
 })();
 
