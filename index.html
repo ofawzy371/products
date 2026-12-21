@@ -1702,6 +1702,14 @@ function exStep(x){
 }
 function bodyOf(P,pg,idx){
   var k=pg.k,h='';
+  if(k==='gloss'){
+    h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
+    if(pg.note)h+='<div class="enote">'+esc(pg.note)+'</div>';
+    h+='<div class="clist2" style="position:static;border:.3mm solid #e3dccb;border-radius:3mm;padding:4mm 5mm;margin-top:4mm">'
+      +pg.rows.map(function(r,i){return '<div class="cli"><span>'+(i+1)+'. '+esc(r.en||'')+'</span><b dir="rtl" style="font-weight:600">'+esc(r.ar)+'</b></div>'}).join('')
+      +'</div>';
+    return h;
+  }
   if(k==='intro'){
     h+='<div class="iintro">';
     h+='<h2 class="pt">'+esc(pg.title)+'</h2><div class="rule"></div>';
@@ -1728,7 +1736,7 @@ function bodyOf(P,pg,idx){
     pg.items.forEach(function(q,i){
       h+='<div class="exq"><div class="exqh"><span class="exn">'+arNum(i+1)+'</span><span class="ext">'+esc(q.type)+'</span><span class="exm">'+arNum(q.mark)+' درجة</span></div>';
       h+='<div class="exqt" dir="auto">'+qBody(q.q)+'</div>';
-      if(q.choices)h+='<div class="exch">'+q.choices.map(function(c,j){return '<div class="exci"><span class="cir">'+['أ','ب','ج','د'][j]+'</span><div dir="auto">'+esc(c)+'</div></div>'}).join('')+'</div>';
+      if(q.choices)h+='<div class="exch">'+q.choices.map(function(c,j){return '<div class="exci"><span class="cir">'+(P.lang==='en'?['A','B','C','D']:['أ','ب','ج','د'])[j]+'</span><div dir="auto">'+esc(c)+'</div></div>'}).join('')+'</div>';
       if(q.type==='صح وغلط')h+='<div class="extf"><span>صح ☐</span><span>غلط ☐</span></div>';
       if(q.lines)h+='<div class="exln">'+rep('<div class="line" style="height:7mm"></div>',q.lines)+'</div>';
       h+='</div>';
@@ -13728,6 +13736,7 @@ genGradeProduct=function(cfg,tp){
             var _cov=P.pages[0];
             _cov.listTitle='In this book';
           }
+          try{P=window.__enScrub(P)}catch(e){}
           P.pageCount=P.pages.length;
           return P;
         }
@@ -13736,6 +13745,65 @@ genGradeProduct=function(cfg,tp){
     };
   }
 
+
+  /* إزالة المصطلحات العربية من صفحات الدروس ونقلها لقاموس آخر الكتاب */
+  window.__enScrub=function(P){
+    var AR=/[\u0621-\u064A]/,pairs=[],seen={};
+    function addPair(en,ar){ar=(ar||'').trim();en=(en||'').trim();if(en)en=en.charAt(0).toUpperCase()+en.slice(1);if(!ar||!en)return;var k2=ar+'|'+en;if(seen[k2])return;seen[k2]=1;pairs.push({en:en,ar:ar})}
+    function clean(s,ctx){
+      if(typeof s!=='string'||!AR.test(s))return s;
+      try{if(typeof DICT!=='undefined')DICT.forEach(function(pr){s=s.split(pr[0]).join(pr[1])})}catch(e){}
+      if(!AR.test(s))return s;
+      s=s.replace(/((?:[A-Za-z\u2019][A-Za-z\u2019'\-]*\s+){0,2}[A-Za-z\u2019][A-Za-z\u2019'\-]*)\s*\(([^()]*[\u0621-\u064A][^()]*)\)/g,function(m,phrase,ar){
+        var STOP={'a':1,'an':1,'the':1,'of':1,'and':1,'or':1,'that':1,'which':1,'in':1,'to':1,'for':1,'with':1,'as':1,'by':1,'from':1,'on':1,'this':1,'these':1,'its':1,'their':1,'s':1};
+        var VERB={'is':1,'are':1,'was':1,'were':1,'called':1,'means':1,'has':1,'have':1,'be':1};
+        var w=phrase.trim().split(/\s+/),cut=-1;
+        for(var i2=0;i2<w.length;i2++){var lw2=w[i2].toLowerCase().replace(/[\u2019']s$/,'');if(VERB[lw2])cut=i2}
+        if(cut>=0)w=w.slice(cut+1);
+        while(w.length&&STOP[(w[0]||'').toLowerCase().replace(/[\u2019']/g,'')])w.shift();
+        var term=w.join(' ').trim();
+        if(term)addPair(term,ar);
+        return term||'';
+      });
+      s=s.replace(/\(([^()]*[\u0621-\u064A][^()]*)\)/g,'');
+      s=s.replace(/[\u0621-\u064A][\u0621-\u064A\s\u064B-\u0652\u0660-\u0669]*/g,'');
+      return s.replace(/\s{2,}/g,' ').replace(/\s+([.,;:)])/g,'$1').replace(/\(\s*\)/g,'').trim();
+    }
+    function walk(o,ctx){
+      if(Array.isArray(o)){o.forEach(function(x,i){walk(x,ctx)});return}
+      if(o&&typeof o==='object'){
+        if(o.map&&Array.isArray(o.map)){o.map.forEach(function(e){
+          if(!e||typeof e!=='object')return;
+          ['a','b'].forEach(function(kk){
+            var v=e[kk];if(typeof v!=='string'||!AR.test(v))return;
+            var m=v.match(/^([^()]*?)\s*\(([^()]*[\u0621-\u064A][^()]*)\)\s*$/);
+            if(m){addPair(m[1].trim(),m[2]);e[kk]=m[1].trim();return}
+            e[kk]=clean(v,null);
+          });
+        });}
+        Object.keys(o).forEach(function(k2){
+          if(k2==='map')return;
+          var v=o[k2];
+          if(typeof v==='string'){var en=clean(v,ctx);if(k2==='a'&&en)o[k2]=en;else o[k2]=en}
+          else walk(v,ctx);
+        });
+        return;
+      }
+    }
+    P.pages.forEach(function(pg){
+      if(pg.k==='lesson'||pg.k==='lesson2'||pg.k==='practice2'||pg.k==='qa'||pg.k==='map')walk(pg,pg.title||'');
+    });
+    /* عناوين الدروس نفسها لو فيها عربي */
+    P.pages.forEach(function(pg){if(pg.title&&AR.test(pg.title))pg.title=clean(pg.title,null)});
+    if(pairs.length){
+      var best={};pairs.forEach(function(pr){var cur=best[pr.ar];if(!cur||(!cur.en&&pr.en)||(pr.en&&cur.en&&pr.en.length>cur.en.length))best[pr.ar]=pr});
+      var rows=Object.keys(best).map(function(k3){return best[k3]}).filter(function(r){return r.en&&r.en.split(/\s+/).length<=3}).slice(0,40);
+      var gp={k:'gloss',title:'Glossary — Arabic terms',note:'The Arabic term for each key concept, kept here so the lessons stay fully in English.',rows:rows};
+      var ak=-1;for(var i=0;i<P.pages.length;i++)if(P.pages[i].k==='answerkey')ak=i;
+      if(ak>=0)P.pages.splice(ak,0,gp);else P.pages.push(gp);
+    }
+    return P;
+  };
   /* تعريب/تغريب واجهة الصفحات: تسميات إنجليزية واتجاه LTR وأرقام لاتينية */
   var DICT=[
     ['خطوات مرتبة','Steps in order'],['أخطاء شائعة','Common mistakes'],['خريطة المفاهيم','Concept map'],
